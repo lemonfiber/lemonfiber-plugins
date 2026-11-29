@@ -338,9 +338,10 @@ last_release = "2026-09-12"
 [[plugin]]
 id           = "gluetun"
 origin       = "https://github.com/lemonfiber/plugin-gluetun"
-revision     = "5bc83addce5bb220d4c62f25ea84b3ad7729472d"
-manifest     = "sha256:d65595df8e16576bb2fcfeabb47b2985f6db053c978665ba03ea6c20b4a03ec9"
-tree         = "sha256:8cd4525b3493351bb6166593c7a8bd8af9e38fe33ec5304c9bca662ec8c39cf7"
+release      = "0.18.0"
+revision     = "db1510f2e5577a05447c10e7e52dab3fd12b17ce"
+manifest     = "sha256:32b67ce0e3d432810ece709703bd715704b56ad1307f1f1e21fb984d821cec39"
+tree         = "sha256:250ebeda7d49b3b1d37b5727a4a7a5c62b2e569fa6206c61e962435856f92cf3"
 fills        = ["network.egress-guard"]
 stage        = "installed"
 profile      = "torrent"
