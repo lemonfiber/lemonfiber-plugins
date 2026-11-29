@@ -414,9 +414,10 @@ last_release = "2026-09-16"
 [[plugin]]
 id           = "qbittorrent"
 origin       = "https://github.com/lemonfiber/plugin-qbittorrent"
-revision     = "aad9f89b418063b8d6575c6c19c7660c8c8db165"
-manifest     = "sha256:5e6aa4ab157f4ca0b87fbac6015ae64001ca76616ad34de17b80c186b87de6d7"
-tree         = "sha256:fc23d37cd0f510702685bc0b68f13578bd22c2574054df4af44ade09c0e00868"
+release      = "0.18.0"
+revision     = "4050d7fc247b2510280c9f25cb84cd794ef91cf4"
+manifest     = "sha256:5a549a111d75ac31656a27d8bcefd3967041e967326b0d88f49cc864acb62d2d"
+tree         = "sha256:da718e810fed97266654299c2ec803eafbf7b54d023cac4821965d65783b06c9"
 fills        = ["download.torrent"]
 stage        = "installed"
 profile      = "torrent"
