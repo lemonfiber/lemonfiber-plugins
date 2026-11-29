@@ -326,9 +326,10 @@ last_release = "2026-10-03"
 [[plugin]]
 id           = "flaresolverr"
 origin       = "https://github.com/lemonfiber/plugin-flaresolverr"
-revision     = "968fc665c7dd1fe7aae003d8f8700d26b9a436a4"
-manifest     = "sha256:714ed602952e0340a6aeddd4f9de81aaceede1a28459b64353d4102c92730c74"
-tree         = "sha256:0ad90030eaa0ae97c3910563a4195c079cc4698ad821e611bfd047aca20e19d0"
+release      = "0.18.0"
+revision     = "b03312dea4c16f23212516d388f843bf45c6dbac"
+manifest     = "sha256:619daeeddcca9c08c0e9a5667a02e7c060f4ad471dd4addcf1259e6cb2d2557c"
+tree         = "sha256:415fc01a7a7eaf075d69b44e0dc40b22533cdaf93696f0a946d74b4296128bdf"
 fills        = ["indexer.proxy"]
 stage        = "installed"
 profile      = "search"
