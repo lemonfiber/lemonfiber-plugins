@@ -538,9 +538,9 @@ last_release = "2026-10-20"
 [[offered]]
 id           = "medusa"
 origin       = "https://github.com/lemonfiber/plugin-medusa"
-revision     = "f2fe4f82ca5f7b2dd4c9ab9c7c9eacfc79f0b508"
-manifest     = "sha256:5ed302494afea8c4e23535491818fbec2746d5bfc1eaea6d44d4f73ff6c23fff"
-tree         = "sha256:74627b40a61583ef20933ef955e32c8b7d924fc1d16a9776d2316ac439647886"
+revision     = "3cc353f15983a571c950c5085b3cd89f6e880c77"
+manifest     = "sha256:c619fba8ec896d4477a50c7da41f8e97178d28877bbcd191794a61b1a7d620e6"
+tree         = "sha256:b8b073d4dfec543b63ccfc0f2508ac84a5e0874d139e505dc3cd48ce99e0ac83"
 profile      = "tv"
 last_release = "2026-10-18"
 
