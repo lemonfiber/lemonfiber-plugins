@@ -403,9 +403,10 @@ last_release = "2026-09-24"
 [[plugin]]
 id           = "prowlarr"
 origin       = "https://github.com/lemonfiber/plugin-prowlarr"
-revision     = "c59aa2845bcce800dd417b73c634c56c9060e1c4"
-manifest     = "sha256:c9821020e2e8c3fb38bc0f70db791afc7ec22afcbc13c9b3e408f83c0826f0be"
-tree         = "sha256:dadb3c4e5a0d6dcb903a22c98bde0e864a1e41b78863b12f637e0107158a83c0"
+release      = "0.18.0"
+revision     = "97ae386c4559f119d530f454ab53df912d2e0d99"
+manifest     = "sha256:9f7c64abccbed6a807250b368faf5144d262dc62cdd052cdee1b9716a8bdd400"
+tree         = "sha256:f5d80e0e13ba2e6320c1549c4b40fef9e933e534b118bb3c42aa699cfa31c38f"
 fills        = ["indexer.search"]
 stage        = "installed"
 profile      = "search"
