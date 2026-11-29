@@ -271,9 +271,10 @@ last_release = "2026-09-26"
 [[plugin]]
 id           = "bindery"
 origin       = "https://github.com/lemonfiber/plugin-bindery"
-revision     = "09954f75527f3d4dd41ee5bb67b0248578c6895a"
-manifest     = "sha256:bba4e8c5a5634b73151eed9a5495dc76e302d81884a50bc3497e4c4095847e45"
-tree         = "sha256:028756bb1f6ce461af18729532680b09df2b4a24addefe44c98e344e6b358296"
+release      = "0.18.0"
+revision     = "feb52734a9919873b3ceda929c2479774a9c6a51"
+manifest     = "sha256:3ce96561684060e7768e6e3e6d854dd9e5bd4df957844b03eda870b5d0c2a532"
+tree         = "sha256:c7ce610025047076448d344bf3ca9656e180c03db4e78b53daa1f857110f1429"
 fills        = ["books.curate", "library.curate"]
 stage        = "installed"
 profile      = "books"
