@@ -511,9 +511,10 @@ last_release = "2026-11-05"
 [[offered]]
 id           = "configarr"
 origin       = "https://github.com/lemonfiber/plugin-configarr"
-revision     = "16be4ea4e636001b08c986765f5efeb468ef5366"
-manifest     = "sha256:747b3325f611f37fb572cab3b3042f6dc592c41ad3844500385c881af13143f8"
-tree         = "sha256:aff9c9eda8ab2c6d9bc3cdf14d896b96c21897d64c925d3a8d1e2ad2cecff724"
+release      = "0.18.0"
+revision     = "7cffd631850513064cb2191aabdb0eaf8c10820a"
+manifest     = "sha256:b647b0c3d35fb320d4e4d558f1c4432e1c0672b7b9e54cf2315460a78303f259"
+tree         = "sha256:2a43a8b1bf1e7aefe3965400874e0d8ba7659a7512c6a7c1e9aed635465c9a27"
 profile      = "tuning"
 last_release = "2026-11-16"
 
