@@ -243,8 +243,8 @@ replaced_by = "bindery"
 
 [fence]
 image  = "ghcr.io/lemonfiber/fence"
-tag    = "main-f06c79a4bf30"
-digest = "sha256:48473b4a43bdeb3aa44f0ef78bfa9ac51f01120d5f106be5cf9dcc88ba15ae6a"
+tag    = "0.18.0"
+digest = "sha256:062c98d7b56cdf6b3f99c84fd21b2db5712ec9b145e71a885b1997c8811dfc29"
 
 [[plugin]]
 id           = "audiobookshelf"
