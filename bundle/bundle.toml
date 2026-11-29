@@ -469,9 +469,9 @@ last_release = "2026-09-08"
 [[plugin]]
 id           = "seerr"
 origin       = "https://github.com/lemonfiber/plugin-seerr"
-revision     = "d095f466111671383f2e8c5b50d3540459f7c2e9"
-manifest     = "sha256:53720dae1b677178f37271b4817ac22229145e2fc9db0eaa5cf093fab3a7773c"
-tree         = "sha256:be4d0348df3d110db299bb2b8553cdea8f7258d187e713de77de45c4f16d08bf"
+revision     = "3850a26f6d4859a2e4dffa2afa3550a482f6dea0"
+manifest     = "sha256:77abbe2aa51f27a921f9f8230297784b642c0320c815c8033d28548c5f88104f"
+tree         = "sha256:23fdeb41a61e430c7c1f044c1c19b63b389600428a3682a2fd863a941d9b2e3f"
 fills        = ["request.intake"]
 stage        = "installed"
 profile      = "media"
