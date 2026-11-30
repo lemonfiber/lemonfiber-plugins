@@ -389,9 +389,10 @@ last_release = "2026-10-26"
 [[plugin]]
 id           = "navidrome"
 origin       = "https://github.com/lemonfiber/plugin-navidrome"
-revision     = "6b8b17863002c68f7eef084fdde2d2a21f0052ce"
-manifest     = "sha256:76506a692b6baf255946cb2852ecbb8d58f53b9a08d0e23b5d58529ee6c6fc0c"
-tree         = "sha256:b67b738a4fb2514b8a2f2fd70a29c29a3ba62d0a96f48415de583b098382a4ba"
+release      = "0.18.0"
+revision     = "734c658b28e71572531e93edcb9dfe294e4c8ec2"
+manifest     = "sha256:6b462def694f182eb1718edb39a9e25d3b4a5932fd66fde729fbd731e2aff148"
+tree         = "sha256:8f602b9a1eabbcdcc756ae72684ff15574eb4300748d8fa6cac6954c58e1f544"
 fills        = ["media.serve"]
 stage        = "installed"
 profile      = "media"
