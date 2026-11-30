@@ -296,9 +296,10 @@ last_release = "2026-10-03"
 [[plugin]]
 id           = "calibre-web-automated"
 origin       = "https://github.com/lemonfiber/plugin-calibre-web-automated"
-revision     = "a9a2e159e4020c8614b8c4e98362c241f5e35c8b"
-manifest     = "sha256:db8380a3e56960797f3477ac8b79144d019579e0fe4b5a738749f77786262585"
-tree         = "sha256:bda8be3c4e256995f7ef87dcb7b472702252e1e9a9a39beb7eee94defbc9fe91"
+release      = "0.18.0"
+revision     = "212fd8931c063ed5b22b9e2b58a8838479f8b0b7"
+manifest     = "sha256:73e16dabb82cfb9ac1749e64e038fc0746098194d3c83ec932299a6c594a6a8f"
+tree         = "sha256:ddc556a486ed37b2777c988f97691087b34d5da02a9a97e8c863c5e65b91e577"
 fills        = ["media.serve"]
 stage        = "installed"
 profile      = "media"
