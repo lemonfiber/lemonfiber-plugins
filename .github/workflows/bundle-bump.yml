@@ -12,10 +12,11 @@
 #
 # No move is lost. Runs for one plugin queue behind each other, and a newer one
 # waiting replaces an older one waiting, because the newer merge supersedes it. Runs
-# for different plugins run side by side: each builds its commit on the rolling
-# branch's head, carrying the moves already there, and moves the branch only as a
-# fast-forward from that head, so a run that lost the race builds again on the head
-# that won.
+# for different plugins run side by side: each attempt puts the tree at `main` as it
+# is then, not as the run's checkout found it (`registry/rolling.py`), builds its
+# commit on the rolling branch's head, carrying the moves already there, and moves
+# the branch only as a fast-forward from that head, so a run that lost the race
+# builds again on the head that won and on the `main` that holds every merged move.
 #
 # Only the release App dispatches it, from a plugin's own release, and only against
 # main: a run asked for or re-run by anyone else, or from another ref, is refused
@@ -137,14 +138,12 @@ jobs:
             || { echo "::error::'${REVISION}' is not a full commit"; exit 1; }
           [[ "$ORIGIN" =~ ^https://[A-Za-z0-9.-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]] \
             || { echo "::error::'${ORIGIN}' is not a repository address"; exit 1; }
-          python3 registry/bundle.py --self-test
-          main="$(git rev-parse HEAD)"
           staging="${BRANCH}-${PLUGIN}-staging"
 
           for attempt in $(seq "$ATTEMPTS"); do
-            git reset --quiet -- bundle
-            git checkout --quiet -- bundle
-            git clean -fdq -- bundle
+            main="$(python3 registry/rolling.py --newest-main)"
+            [[ "$main" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::main named '${main}'"; exit 1; }
+            python3 registry/bundle.py --self-test
 
             # The rolling branch's head, if it has one: what this run carries and
             # builds on. Absent, the run builds on main.

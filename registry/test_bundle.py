@@ -921,13 +921,14 @@ def first_pins() -> list[Case]:
 def self_test() -> int:
     """Each rule, against the shape it exists to refuse."""
     import test_proxied
+    import test_rolling
     import test_stack
     import test_targets
 
     failures = 0
     for what, expected, got in (*shapes(), *pairs(), *held_copies(), *moves(), *bindings(), *vector(), *escapes(),
                                 *test_stack.cases(), *fence_shapes(), *trees_held(), *test_proxied.cases(), *tree_moves(), *tree_apply(),
-                                *test_targets.cases(), *first_pins()):
+                                *test_targets.cases(), *first_pins(), *test_rolling.cases()):
         print(f"  {'ok  ' if expected == got else 'FAIL'} {what}")
         failures += expected != got
     print("\nself-test passed." if not failures else f"\n{failures} rule(s) did not refuse.")
