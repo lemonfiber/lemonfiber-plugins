@@ -150,7 +150,10 @@ and the tree digest is
 The release train moves the pin of a plugin that builds an image. When a
 first-party plugin's pin pull request merges, its repository dispatches
 `bundle-bump.yml` with the merge commit and its own address, and the bump moves
-that pin and its copy on one rolling pull request, `release/bundle-pins`. Only
+that pin and its copy on one rolling pull request, `release/bundle-pins`. Each
+attempt builds on `main` as it is at that attempt, fetched again rather than
+taken from the run's checkout, so a move never carries a copy a merge since
+replaced. Only
 the release App dispatches it, and only against `main`; it refuses a repository
 asking to move a pin the bundle holds from another origin, and commits no copy
 that is not what its pin names. At schema 2 it refuses to move a plugin that
