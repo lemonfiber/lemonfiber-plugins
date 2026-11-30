@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/ec4b88684f89800a0b5be485ea3c8fedb5e64dce/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/cea723ebe8dbe1c4accd07be9b6a1bfb4a57122e/contract/plugin-manifest.schema.json
 # Emby, as a lemonfiber plugin.
 #
 # Contract: https://github.com/lemonfiber/spec/blob/main/20-architecture/contracts/plugin-manifest.md
@@ -24,8 +24,8 @@ forms       = ["library", "full"]
 id          = "emby"
 name        = "Emby"
 image       = "docker.io/emby/embyserver"
-digest      = "sha256:7082c63b10a2fcb3805a7eaebba407d5723bc57c085c9f0b29b7d0a702765cc1"
-tag         = "4.10.2.0"
+digest      = "sha256:cc19db1b53db4874143d4356bb5e1cdd6dac590f2818c02898d346dee3e460c7"
+tag         = "4.11.0.19"
 port        = 8097
 bind        = "loopback"
 health      = { kind = "http", path = "/System/Info/Public", timeout_s = 120 }
@@ -44,8 +44,8 @@ native      = "emby"
 id          = "emby-adapter"
 name        = "Emby adapter"
 image       = "ghcr.io/lemonfiber/emby-adapter"
-digest      = "sha256:04bd7af27b91370260408fac8930498c193752ee3194224df889f4e716ad6d01"
-tag         = "main-519aa3ddcdbc"
+digest      = "sha256:e382b9b4fa3b07be2531fb8cc0b4e1a496fcb7750620aee914154b900ca20bd5"
+tag         = "0.18.0"
 criticality = "important"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's media.serve and identity.source contracts by calling Emby, beside it, with the administrator's account lemonfiber minted for it."
