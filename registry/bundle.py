@@ -695,16 +695,17 @@ def held_to_origin(pin: dict, copy: bytes | pathlib.Path) -> tuple[bool, list[st
         return holds, ["the copy is the origin's tree at the pinned revision", *said]
 
 
-def released(manifest: bytes, schema: int = 1) -> str:
-    """The release a manifest's adapter services (schema 1) or built images (schema 2) are tagged at."""
+def released(manifest: bytes, pin: dict | None = None) -> str:
+    """The release a manifest's adapter services (schema 1, no pin) or the images its pin's own
+    repository publishes (schema 2) are tagged at."""
     services = parts.services_of(parsed(manifest))
-    tagged = parts.adapters_of(services) if schema == 1 else parts.built_of(services)
+    tagged = parts.adapters_of(services) if pin is None else parts.published_of(pin, services)
     tags = {str(one.get("tag")) for one in tagged}
-    what = "adapter services" if schema == 1 else "images it builds"
+    what = "adapter services" if pin is None else "images it builds"
     if not tagged:
         raise Refusal(
             f"the manifest has no {what}, so nothing in it is tagged at a release"
-            + ("" if schema == 1 else "; a plugin that builds none is moved by a person's pull request")
+            + ("" if pin is None else "; a plugin that builds none is moved by a person's pull request")
         )
     if len(tags) != 1:
         raise Refusal(f"the manifest's {what} are tagged {sorted(tags)}, not at one release")
@@ -728,7 +729,7 @@ def moved_tree(pin: dict, revision: str, source: pathlib.Path, bundle: Bundle) -
     """A schema 2 pin at `revision`, whose tree is in `source`, with that tree, or a refusal."""
     entries_module.revision(revision, pin["id"])
     manifest = tree.contained(source, tree.MANIFEST).read_bytes()
-    release = released(manifest, 2)
+    release = released(manifest, pin)
     try:
         files = tree.read(source, parsed(manifest))
     except tree.Unreadable as unread:

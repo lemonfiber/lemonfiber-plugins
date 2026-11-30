@@ -685,6 +685,37 @@ def tree_refusals() -> list[tuple[str, str, tuple[str, dict]]]:
     ]
 
 
+UPSTREAM_BUILT = (b'image = "docker.io/library/caddy"\ntag = "2.11.6"',
+                  b'image = "ghcr.io/lemonfiber/caddy"\ntag = "main-0123456789ab"')
+
+
+def upstream_built(adapter: bool, **fields: object) -> tuple[str, dict[str, dict[str, bytes]]]:
+    """The bundle and its copies with Caddy running the image `lemonfiber-caddy` builds for it, at
+    a commit, beside its adapter at the release or alone, its pin naming the release (OPS-R93)."""
+    trees = {key: dict(files) for key, files in TREES.items()}
+    trees["caddy"]["plugin.toml"] = (trees["caddy"]["plugin.toml"].replace(*UPSTREAM_BUILT)
+                                     + (b'replaces = "caddy"\n' + CADDY_ADAPTER if adapter else b""))
+    kept = {key: value for key, value in PINS["caddy"].items() if key not in ("manifest", "tree", "id")}
+    pin = pinned("caddy", trees["caddy"], **{**kept, "release": "0.18.0", "stage": "installed", **fields})
+    return stack_of({**PINS, "caddy": pin}), trees
+
+
+def upstream_held() -> list[Case]:
+    """The image a repository of its own builds for a plugin is pinned at a commit under the
+    plugin's release, and the image of the plugin's id is held to it where that repository is
+    the plugin's origin (OPS-R86, OPS-R93)."""
+    own = {"origin": "https://github.com/lemonfiber/lemonfiber-caddy"}
+    return [
+        ("a release holds beside the image a repository of its own builds, at a commit", True,
+         offline(*upstream_built(True)) == []),
+        ("the image of its id is held to the release where its origin builds it", True,
+         any("the image service 'caddy' is tagged 'main-0123456789ab'" in line
+             for line in offline(*upstream_built(True, **own)))),
+        ("a plugin running only the image a repository of its own builds builds no image", True,
+         any("it builds no image" in line for line in offline(*upstream_built(False)))),
+    ]
+
+
 def trees_held() -> list[Case]:
     """Each schema 2 copy against its pin and the contract, offline (ARCH-R266, ARCH-R267, ARCH-R269)."""
     good = stack_of(PINS)
@@ -711,6 +742,7 @@ def trees_held() -> list[Case]:
         ("a release names a plugin that builds an image", True, bool(offline(*unbuilt_jelly))),
         ("a copy no pin names refused", True,
          bool(offline(stack_of({k: v for k, v in PINS.items() if k != "caddy"})))),
+        *upstream_held(),
         *fenced_held(),
     ]
 
@@ -737,6 +769,10 @@ def tree_moves() -> list[Case]:
         laid(source, {"jellyfin": TREES["jellyfin"], "caddy": TREES["caddy"]})
         to, files = bundle.moved_tree(PINS["jellyfin"], "f" * 40, source / "jellyfin", read)
         unbuilt = refuses(lambda: bundle.moved_tree(PINS["caddy"], "f" * 40, source / "caddy", read))
+        text, trees = upstream_built(True)
+        laid(source / "beside", {"caddy": trees["caddy"]})
+        moving = next(pin for pin in bundle.read(text).pins if pin["id"] == "caddy")
+        beside, _ = bundle.moved_tree(moving, "f" * 40, source / "beside" / "caddy", read)
     return [
         ("a move takes the release from the images the plugin builds", True, to["release"] == "0.18.0"),
         ("a move takes the revision and both digests", True,
@@ -744,6 +780,8 @@ def tree_moves() -> list[Case]:
                                                           PINS["jellyfin"]["tree"])),
         ("a move carries the tree", True, [path for path, _ in files] == sorted(TREES["jellyfin"])),
         ("a plugin that builds no image is not moved by the train", True, unbuilt),
+        ("a move takes the release from its adapter, not the image a repository of its own builds",
+         True, beside["release"] == "0.18.0"),
     ]
 
 
