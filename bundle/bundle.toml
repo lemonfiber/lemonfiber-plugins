@@ -520,9 +520,10 @@ last_release = "2026-08-31"
 [[offered]]
 id           = "byparr"
 origin       = "https://github.com/lemonfiber/plugin-byparr"
-revision     = "2bb08ab4a4a3e733da3681f07972cad19e304630"
-manifest     = "sha256:f577e5e1bbe2e2f275784bafee99cc019010924fe3f4f2d33f378f53ecaa5ef9"
-tree         = "sha256:7bc5999a01da2a52f760fa978203e392cf9be102567cc328937ef50cf4b5dc92"
+release      = "0.18.0"
+revision     = "7cf94648c9e2fd7c9ae9e133a76d38e03900aa89"
+manifest     = "sha256:cc0498237895bdc895557c9d1bba44e7e027d2e9bc0421a55bd2abf9cde383b8"
+tree         = "sha256:1de405c166ab3173fba83943fc51f6c0184cf471f964e47843bd8c6146746313"
 profile      = "search"
 last_release = "2026-11-05"
 
