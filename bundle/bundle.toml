@@ -360,9 +360,10 @@ last_release = "2026-09-17"
 [[plugin]]
 id           = "jellyfin"
 origin       = "https://github.com/lemonfiber/plugin-jellyfin"
-revision     = "84e87c1c71030d2ccac8e0a69833246c4af7367e"
-manifest     = "sha256:438c68b61a54a55889535ca1cad0cbdded2bc6efb8ff2363bdf34bd8b6b24b7e"
-tree         = "sha256:646cadba2cec34942390d625220821de412e71ad85d287944a50ea2fbe8aa4e1"
+release      = "0.18.0"
+revision     = "a44999ce70d5cbe2d2ee4d7eebb9e7458055e31d"
+manifest     = "sha256:9b08dadb9184dbab78cb31dc25effc9d9d9a878080fbe7aae7b90ddde6b9a408"
+tree         = "sha256:9b06b3d452cd14d4af6739002f6ecea189a3038a00a8286102f026c68a3e48b0"
 fills        = ["identity.source", "media.serve"]
 stage        = "installed"
 profile      = "media"
