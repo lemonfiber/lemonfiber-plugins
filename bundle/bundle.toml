@@ -351,9 +351,10 @@ last_release = "2026-07-30"
 [[plugin]]
 id           = "homepage"
 origin       = "https://github.com/lemonfiber/plugin-homepage"
-revision     = "97fa97538f58cd34d2fc12715699b648ccbdccb4"
-manifest     = "sha256:5c36594e9b80832d3c79d8a2b4bbae29b29ba9e362b52c4341fe89c5c6c3ae81"
-tree         = "sha256:7b4d9198f5605f63ed90e7a03f0b285cf9e9a997a73e50d1d419293f6c50507a"
+release      = "0.18.0"
+revision     = "947c50045fe7767cd4bbf5834f2b04e728f7984d"
+manifest     = "sha256:67f3502003024dcee5091f8111e72800c6d114063c6dc8fa2448699ab1300b10"
+tree         = "sha256:5902cf4bb718adc553563dc3da525bf0013827bb5cc7e492f723b29d1fafc6be"
 fills        = ["dashboard.show"]
 stage        = "installed"
 profile      = "dash"
