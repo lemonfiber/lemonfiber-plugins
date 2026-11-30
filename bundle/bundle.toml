@@ -495,9 +495,10 @@ last_release = "2026-09-28"
 [[plugin]]
 id           = "sonarr"
 origin       = "https://github.com/lemonfiber/plugin-sonarr"
-revision     = "a8a7acb7e570d486fa0f46afd868cda17700b92a"
-manifest     = "sha256:9602b3fc69c0855a50f46b66ba1e960bf7f9d839acc896e5f6cf61a5af2e08a8"
-tree         = "sha256:b12fe2db2580c876239fed4c7fbd1039f584a567d91c0fc8a78e87e9403e5dd9"
+release      = "0.18.0"
+revision     = "7868d8867bbe2fe3c8a4b5d4de1453823f8dafb3"
+manifest     = "sha256:01a0a6c373f2d453a17fb5beeacc9ae86bde9974468b37ca005e64a3db7ebf6b"
+tree         = "sha256:3f18efa2713919d10d31707be58c2a5665644cf8524095a5535144876a188363"
 fills        = ["library.curate"]
 stage        = "installed"
 profile      = "tv"
