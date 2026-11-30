@@ -261,9 +261,10 @@ last_release = "2026-09-29"
 [[plugin]]
 id           = "bazarr"
 origin       = "https://github.com/lemonfiber/plugin-bazarr"
-revision     = "22ce2515ba47cd633ecb365778cf7ee816fa01d7"
-manifest     = "sha256:15c6ef62139baa4c496e0a64c1275458af23914ebbd141e92a26e1f189655087"
-tree         = "sha256:be52aa16fffada0efdf7b8a72a8694f06d36f63c4dd9c4943fe6f0c7591bf99c"
+release      = "0.18.0"
+revision     = "b5b53c0733e5c5514c3b59c7b047ece9f8208939"
+manifest     = "sha256:9931ec3a719a1575d3be2ee3c9f1862a2012b57777a5f048fffe0a75c746947a"
+tree         = "sha256:a4d576b378ccdfa43c717fc95d9fc7cfe728f6cf0cbbbd091cec40e1b9ddf850"
 fills        = ["subtitles.fetch"]
 stage        = "installed"
 profile      = "subs"
