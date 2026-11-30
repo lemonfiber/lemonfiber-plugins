@@ -507,9 +507,10 @@ last_release = "2026-09-16"
 [[plugin]]
 id           = "unpackerr"
 origin       = "https://github.com/lemonfiber/plugin-unpackerr"
-revision     = "0b239bcaa98e0546d3ecb26e8663bcd3700a8e57"
-manifest     = "sha256:6bfa0c1fb0d18faf9cebc13b69770435a267ee01a386908ba83ec49a988e50c1"
-tree         = "sha256:d72833858f529f61d6d7643bafd1f5f75006831c71d999cfd9b06b1c00a70a77"
+release      = "0.18.0"
+revision     = "c5fdec251feac4a8cc78acd49ac72d86fa79e8af"
+manifest     = "sha256:d0f569efbdbf2c5c50187f46f184c6bb43d41842b29f7b5272ed5ecd5096050f"
+tree         = "sha256:0f5db0d175baa2738a269c64d35d9d248448ba41d55350dba039c4b04d33d420"
 fills        = ["archive.extract"]
 stage        = "installed"
 profile      = "tuning"
