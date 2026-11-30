@@ -585,9 +585,10 @@ last_release = "2026-08-27"
 [[offered]]
 id           = "traefik"
 origin       = "https://github.com/lemonfiber/plugin-traefik"
-revision     = "546a0a0c742d4b926b488aa161b21f794d9a9359"
-manifest     = "sha256:339699802506fe6b1efba418d732214ac11bd039cc6ef8c47393a3546684440a"
-tree         = "sha256:187c593ca42117292cb36df380580f536831f26b2c60fcc377b8b3384fc6955d"
+release      = "0.18.0"
+revision     = "df66dca65d4de9295887a1add6160061284f7bc7"
+manifest     = "sha256:d893902b012c245ac31d4d5157b762499379ce9e1f987cd1294302bfa5a95a82"
+tree         = "sha256:01b02d285a50c9b206b7f4cba198b8b68ed8540207f08592e60391c11b2c2468"
 profile      = "proxy"
 last_release = "2026-11-13"
 
