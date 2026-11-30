@@ -282,9 +282,10 @@ last_release = "2026-11-16"
 [[plugin]]
 id           = "caddy"
 origin       = "https://github.com/lemonfiber/plugin-caddy"
-revision     = "1236bbdd1e68d8a366d6cc1e03bd027484d168ba"
-manifest     = "sha256:6fc178af1b5d12863790ba645a36d9937dd8737cb708458d8cb19db0521f8cf4"
-tree         = "sha256:e5b163583b234d3e0d9dbdf6d5d981bea87c795e3b3fcc874d51dc793e94c921"
+release      = "0.18.0"
+revision     = "dc7fe627423bb270683f725677519e7368c36e39"
+manifest     = "sha256:0af220ba9f97b8dd94afaea41b96d2ddd013cfecbe362d26796d3d836da73483"
+tree         = "sha256:1c0fb459819819c52447a4a79651ddf08f86fd2b60f5c16d25edc9a237cc638b"
 fills        = ["proxy.front"]
 stage        = "installed"
 profile      = "proxy"
