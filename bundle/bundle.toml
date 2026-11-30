@@ -435,9 +435,10 @@ last_release = "2026-09-28"
 [[plugin]]
 id           = "radarr"
 origin       = "https://github.com/lemonfiber/plugin-radarr"
-revision     = "254dcb49f42f1a78bc113b85c2f59bdf8221fffc"
-manifest     = "sha256:5ee2a454069be9619acd7b89e6494ca2bb3fa13e99fcd60fdbcdf1fd607ff42d"
-tree         = "sha256:2e2fa7c0e76df553f61fa0f0c5f90c1c07d5d70ae97b5655a7de4a387dadbb99"
+release      = "0.18.0"
+revision     = "4f59ef0b01ba1f0921bc7c62ba8bfd8dd8ae02b9"
+manifest     = "sha256:de0f7f36ce5b58c64b1719faf050eab33b24013dbbff94e50386f3dc86606d40"
+tree         = "sha256:a4c9ab9f4ecd85a89e9bc145f94eb265e519f7d17d8ada58768c040ca031a00e"
 fills        = ["library.curate"]
 stage        = "installed"
 profile      = "movies"
