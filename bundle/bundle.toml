@@ -464,9 +464,10 @@ last_release = "2026-10-06"
 [[plugin]]
 id           = "sabnzbd"
 origin       = "https://github.com/lemonfiber/plugin-sabnzbd"
-revision     = "c98c030eecd9a73f66e4ac54899c3fa9e217261c"
-manifest     = "sha256:6fd425b6f7a7f025cd5b9cc5fcfd56f3746099519b5cd570b9243d8fc64c1c4d"
-tree         = "sha256:85003a5b7eb2d48d4f0a3273838c01cafcb4e3f0e1125131675edf6a679ee17d"
+release      = "0.18.0"
+revision     = "fbbf000cd57801b896c728775c752cf86547ea00"
+manifest     = "sha256:9972aad2d0b82ff8c8d5b65132697ff60dddea46ec87d8dc4c7e9158b33ca9ec"
+tree         = "sha256:7707b3d5cca5349492effb5ac610f929cc40be984763ee274ac5458281c7959e"
 fills        = ["download.usenet"]
 stage        = "installed"
 profile      = "usenet"
