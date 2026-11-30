@@ -374,9 +374,10 @@ last_release = "2026-09-15"
 [[plugin]]
 id           = "lidarr"
 origin       = "https://github.com/lemonfiber/plugin-lidarr"
-revision     = "2ab8afc04e6c01293e8ec61d09360d5f470bd99d"
-manifest     = "sha256:e086c04358778d2ef364286400f69dd9fa1118015303457885af33c0e7071c44"
-tree         = "sha256:4867a01b719c8ed3b7aee1de2adc4d6c259a82ab4a9d136ff13e5e1a5371453a"
+release      = "0.18.0"
+revision     = "986a5a05c46405be1b50d7805984e4f4296c403d"
+manifest     = "sha256:b306ad63852a6d9b7573ed90db4344dc3ccb5e649d54fa6091c54a205fec5a60"
+tree         = "sha256:3c3967d2eac7a6494f03cec98a4d4b4c27a44bb758254ca8faee120611b3df01"
 fills        = ["library.curate", "music.curate"]
 stage        = "installed"
 profile      = "music"
