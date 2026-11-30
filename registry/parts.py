@@ -24,6 +24,7 @@ ASSEMBLED = "assembled"
 OFFERED = "offered"
 OWN_ORIGINS = "https://github.com/lemonfiber/"
 OWN_IMAGES = "ghcr.io/lemonfiber/"
+IMAGE_REPOSITORY = "lemonfiber-"
 OWN_LICENCE = "Hippocratic-3.0"
 OSI = pathlib.Path(__file__).resolve().parent / "spdx_osi.txt"
 CRITICAL = "critical"
@@ -60,6 +61,16 @@ def adapters_of(services: list[dict]) -> list[dict]:
 def built_of(services: list[dict]) -> list[dict]:
     """The services running an image lemonfiber builds: what makes a plugin one that builds an image."""
     return [one for one in services if str(one.get("image", "")).startswith(OWN_IMAGES)]
+
+
+def published_of(pin: dict, services: list[dict]) -> list[dict]:
+    """The services running an image the plugin's own repository publishes at its tag: each image
+    lemonfiber builds but `ghcr.io/lemonfiber/<id>`, which the repository `lemonfiber-<id>`
+    builds, a plugin's own only where that repository is its origin (OPS-R86, OPS-R93)."""
+    name = pin["id"]
+    upstream = f"{OWN_IMAGES}{name}"
+    own = pin["origin"] == f"{OWN_ORIGINS}{IMAGE_REPOSITORY}{name}"
+    return [one for one in built_of(services) if own or one.get("image") != upstream]
 
 
 def filled_by(services: list[dict]) -> set[str]:
@@ -193,15 +204,17 @@ def licence_problems(plugin: dict, built: list[dict]) -> list[str]:
     return [] if licence in osi() else [f"its licence {licence!r} is not an OSI identifier"]
 
 
-def release_problems(pin: dict, built: list[dict]) -> list[str]:
-    """A release only on a part that builds an image, every image it builds tagged at it (OPS-R86)."""
+def release_problems(pin: dict, services: list[dict]) -> list[str]:
+    """A release only on a part that builds an image, every image its own repository publishes
+    tagged at it (OPS-R86, OPS-R93)."""
     if "release" not in pin:
         return []
-    said = [] if built else [f"it names release {pin['release']}, and it builds no image, so the train never tags it"]
+    published = published_of(pin, services)
+    said = [] if published else [f"it names release {pin['release']}, and it builds no image, so the train never tags it"]
     return said + [
         f"the image service {service.get('id')!r} is tagged {service.get('tag')!r}, not the pinned "
         f"release {pin['release']!r}"
-        for service in built
+        for service in published
         if service.get("tag") != pin["release"]
     ]
 
@@ -230,7 +243,7 @@ def part_problems(pin: dict, manifest: dict, forms: list[dict], profiles: list[d
     said += [f"fills {it!r}, which no service of the copy provides or speaks" for it in pin["fills"]
              if it not in filled]
     licensed = [] if pin["stage"] == OFFERED else licence_problems(plugin, built)
-    return [*said, *forms_problems(pin, plugin, forms, profiles), *licensed, *release_problems(pin, built)]
+    return [*said, *forms_problems(pin, plugin, forms, profiles), *licensed, *release_problems(pin, services)]
 
 
 def fenced_problems(manifest: dict, fence: dict | None) -> list[str]:

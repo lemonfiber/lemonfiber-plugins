@@ -685,6 +685,37 @@ def tree_refusals() -> list[tuple[str, str, tuple[str, dict]]]:
     ]
 
 
+UPSTREAM_BUILT = (b'image = "docker.io/library/caddy"\ntag = "2.11.6"',
+                  b'image = "ghcr.io/lemonfiber/caddy"\ntag = "main-0123456789ab"')
+
+
+def upstream_built(adapter: bool, **fields: object) -> tuple[str, dict[str, dict[str, bytes]]]:
+    """The bundle and its copies with Caddy running the image `lemonfiber-caddy` builds for it, at
+    a commit, beside its adapter at the release or alone, its pin naming the release (OPS-R93)."""
+    trees = {key: dict(files) for key, files in TREES.items()}
+    trees["caddy"]["plugin.toml"] = (trees["caddy"]["plugin.toml"].replace(*UPSTREAM_BUILT)
+                                     + (b'replaces = "caddy"\n' + CADDY_ADAPTER if adapter else b""))
+    kept = {key: value for key, value in PINS["caddy"].items() if key not in ("manifest", "tree", "id")}
+    pin = pinned("caddy", trees["caddy"], **{**kept, "release": "0.18.0", "stage": "installed", **fields})
+    return stack_of({**PINS, "caddy": pin}), trees
+
+
+def upstream_held() -> list[Case]:
+    """The image a repository of its own builds for a plugin is pinned at a commit under the
+    plugin's release, and the image of the plugin's id is held to it where that repository is
+    the plugin's origin (OPS-R86, OPS-R93)."""
+    own = {"origin": "https://github.com/lemonfiber/lemonfiber-caddy"}
+    return [
+        ("a release holds beside the image a repository of its own builds, at a commit", True,
+         offline(*upstream_built(True)) == []),
+        ("the image of its id is held to the release where its origin builds it", True,
+         any("the image service 'caddy' is tagged 'main-0123456789ab'" in line
+             for line in offline(*upstream_built(True, **own)))),
+        ("a plugin running only the image a repository of its own builds builds no image", True,
+         any("it builds no image" in line for line in offline(*upstream_built(False)))),
+    ]
+
+
 def trees_held() -> list[Case]:
     """Each schema 2 copy against its pin and the contract, offline (ARCH-R266, ARCH-R267, ARCH-R269)."""
     good = stack_of(PINS)
@@ -711,6 +742,7 @@ def trees_held() -> list[Case]:
         ("a release names a plugin that builds an image", True, bool(offline(*unbuilt_jelly))),
         ("a copy no pin names refused", True,
          bool(offline(stack_of({k: v for k, v in PINS.items() if k != "caddy"})))),
+        *upstream_held(),
         *fenced_held(),
     ]
 
@@ -737,6 +769,10 @@ def tree_moves() -> list[Case]:
         laid(source, {"jellyfin": TREES["jellyfin"], "caddy": TREES["caddy"]})
         to, files = bundle.moved_tree(PINS["jellyfin"], "f" * 40, source / "jellyfin", read)
         unbuilt = refuses(lambda: bundle.moved_tree(PINS["caddy"], "f" * 40, source / "caddy", read))
+        text, trees = upstream_built(True)
+        laid(source / "beside", {"caddy": trees["caddy"]})
+        moving = next(pin for pin in bundle.read(text).pins if pin["id"] == "caddy")
+        beside, _ = bundle.moved_tree(moving, "f" * 40, source / "beside" / "caddy", read)
     return [
         ("a move takes the release from the images the plugin builds", True, to["release"] == "0.18.0"),
         ("a move takes the revision and both digests", True,
@@ -744,6 +780,8 @@ def tree_moves() -> list[Case]:
                                                           PINS["jellyfin"]["tree"])),
         ("a move carries the tree", True, [path for path, _ in files] == sorted(TREES["jellyfin"])),
         ("a plugin that builds no image is not moved by the train", True, unbuilt),
+        ("a move takes the release from its adapter, not the image a repository of its own builds",
+         True, beside["release"] == "0.18.0"),
     ]
 
 
@@ -829,76 +867,6 @@ def tree_apply() -> list[Case]:
     ]
 
 
-def target_shapes() -> list[Case]:
-    """`check.target` takes a release or a full commit of lemonfiber's main, and refuses
-    anything else (`REPO-R56`)."""
-    commit = A_COMMIT
-    said = {
-        "a release taken": ('lemonfiber = "0.17.0"\n', False),
-        "a full commit of main taken": (f'commit = "{commit}"\n', False),
-        "a short commit refused": (f'commit = "{commit[:12]}"\n', True),
-        "a commit in capitals refused": (f'commit = "{commit.upper()}"\n', True),
-        "a release and a commit both refused": (f'lemonfiber = "0.17.0"\ncommit = "{commit}"\n', True),
-        "neither a release nor a commit refused": ('note = "nothing"\n', True),
-        "a release that is not text refused": ("lemonfiber = 17\n", True),
-        "a targets.toml that is not TOML refused": ("lemonfiber = \n", True),
-    }
-    cases: list[Case] = []
-    kept = check.reader.TARGETS
-    with tempfile.TemporaryDirectory() as box:
-        check.reader.TARGETS = pathlib.Path(box) / "targets.toml"
-        try:
-            for what, (text, refused) in said.items():
-                check.reader.TARGETS.write_text(text, encoding="utf-8")
-                cases.append((what, refused, refuses(check.target, check.Unaskable)))
-        finally:
-            check.reader.TARGETS = kept
-    named = check.reader.Target(commit, commit=True)
-    cases.append(("a commit reported as main's", True, check.described(named) == f"lemonfiber at {commit}"))
-    cases.append(("a release reported by its number", True,
-                  check.described(check.reader.Target("0.17.0", commit=False)) == "lemonfiber 0.17.0"))
-    return cases
-
-
-def template_targets() -> list[Case]:
-    """The template is asked under its own `targets.toml` while this catalogue targets a
-    commit, and under this catalogue's otherwise; a registration always under this
-    catalogue's (`REPO-R56`)."""
-    commit = f'commit = "{A_COMMIT}"\n'
-    release = 'lemonfiber = "0.16.0"\n'
-    cases: list[Case] = []
-    kept = check.reader.TARGETS, check.reader.CACHE
-    with tempfile.TemporaryDirectory() as box:
-        root = pathlib.Path(box)
-        check.reader.TARGETS, check.reader.CACHE = root / "ours.toml", root / "cache"
-        check.reader.CACHE.mkdir()
-        try:
-            for ours, template_own in ((commit, True), (release, False)):
-                check.reader.TARGETS.write_text(ours, encoding="utf-8")
-                said = "a commit" if template_own else "a release"
-                asked = "its own" if template_own else "this catalogue's"
-                cases.append((f"the template asked under {asked} targets.toml where this catalogue targets {said}",
-                              template_own, check.asked_under_its_own(True)))
-                cases.append((f"a registration asked under this catalogue's where it targets {said}",
-                              False, check.asked_under_its_own(False)))
-            source = root / "source"
-            source.mkdir()
-            (source / "plugin.toml").write_text('schema_version = 1\n', encoding="utf-8")
-            (source / "targets.toml").write_text(release, encoding="utf-8")
-            check.reader.TARGETS.write_text(commit, encoding="utf-8")
-            for which, targets, expected in (("its own", source / "targets.toml", release),
-                                             ("this catalogue's", check.reader.TARGETS, commit)):
-                work = root / f"work-{len(cases)}"
-                work.mkdir()
-                check.assembled(source, work, [], targets)
-                cases.append((f"the reader is handed {which} targets.toml", True,
-                              (work / "targets.toml").read_text(encoding="utf-8") == expected
-                              and (work / check.THEIRS).read_text(encoding="utf-8") == release))
-        finally:
-            check.reader.TARGETS, check.reader.CACHE = kept
-    return cases
-
-
 UPSTREAM_DIGEST = "sha256:" + "3a" * 32
 BUILT_ON_UPSTREAM = f"FROM docker.io/jellyfin/jellyfin:10.10.7@{UPSTREAM_DIGEST}\nUSER 1000:1000\n".encode()
 BUILT_ON_A_BASE = f"FROM gcr.io/distroless/static@{UPSTREAM_DIGEST}\n".encode()
@@ -954,11 +922,12 @@ def self_test() -> int:
     """Each rule, against the shape it exists to refuse."""
     import test_proxied
     import test_stack
+    import test_targets
 
     failures = 0
     for what, expected, got in (*shapes(), *pairs(), *held_copies(), *moves(), *bindings(), *vector(), *escapes(),
                                 *test_stack.cases(), *fence_shapes(), *trees_held(), *test_proxied.cases(), *tree_moves(), *tree_apply(),
-                                *target_shapes(), *template_targets(), *first_pins()):
+                                *test_targets.cases(), *first_pins()):
         print(f"  {'ok  ' if expected == got else 'FAIL'} {what}")
         failures += expected != got
     print("\nself-test passed." if not failures else f"\n{failures} rule(s) did not refuse.")
