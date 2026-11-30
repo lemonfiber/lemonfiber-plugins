@@ -461,9 +461,10 @@ last_release = "2026-10-05"
 [[plugin]]
 id           = "request-gate"
 origin       = "https://github.com/lemonfiber/lemonfiber-request-gate"
-revision     = "cd8763241c2fee6bca83d44a800960a55d265dcd"
-manifest     = "sha256:943e45c3e6c2051be81ebd5e54e7a0be622db1385af686e254ab727354b1952a"
-tree         = "sha256:e87589e4193e9d243f0fb2e37ad58ba78166cdf3f6b689af8e12fc1ac4cb89b9"
+release      = "0.18.0"
+revision     = "4a4497d37fdae3e361f65c3ea8f6db19a66a6a93"
+manifest     = "sha256:5a836c134008b02c32bc6e6f96063354a64765b04fe5ec5c253e8320007736d9"
+tree         = "sha256:e5a6acd031727f7b70a3502ed92cafc34b3ded07fd725f26b248a3d03ed0a7b5"
 fills        = ["request.gate"]
 stage        = "installed"
 profile      = "media"
