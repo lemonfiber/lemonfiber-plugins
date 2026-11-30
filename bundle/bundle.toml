@@ -249,9 +249,10 @@ digest = "sha256:062c98d7b56cdf6b3f99c84fd21b2db5712ec9b145e71a885b1997c8811dfc2
 [[plugin]]
 id           = "audiobookshelf"
 origin       = "https://github.com/lemonfiber/plugin-audiobookshelf"
-revision     = "14dfdcf314658d5555c9ee0e9d206cd7d3de7af2"
-manifest     = "sha256:95810407f31eeb31dffdd4807e839752499c864d812139695c01660ed95db44d"
-tree         = "sha256:4fbabf8542a8c094105bab06416d5623c74403a73bf2d422dc6e05815f60921d"
+release      = "0.18.0"
+revision     = "f76ac2ee4368f50c35bc84e7ca46f4f669faa594"
+manifest     = "sha256:4bcc8ac1088e56732aa112eb229a861d39eb4a7d28dec78e054506a98648c05a"
+tree         = "sha256:c0a970f5dec156eeabc508142e23389da0c85b597e388de4fde8b277a927da09"
 fills        = ["media.serve"]
 stage        = "installed"
 profile      = "media"

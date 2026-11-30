@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/advplyr/audiobookshelf@sha256:581d68b2a6fc7ebf58d81c878a9f387cbbc0d88ac9d37b298b9cee10168af85b",
+  "recorded_from": "ghcr.io/advplyr/audiobookshelf@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3",
   "note": "Asked after the claim: the minted root signs in, so the part is ours.",
   "request": {"method": "POST", "path": "/lemonfiber/owner.claim/v1/owner", "accept": "application/json"},
   "response": {

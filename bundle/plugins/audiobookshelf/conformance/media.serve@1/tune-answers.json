@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/advplyr/audiobookshelf@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3",
+  "note": "Audiobookshelf has no live TV, so this is unsupported.",
+  "request": {"method": "POST", "path": "/lemonfiber/media.serve/v1/tune", "accept": "application/json"},
+  "response": {
+    "status": 500,
+    "headers": {"content-type": "application/problem+json"},
+    "json": {"detail": "it speaks no identity.source@1, which identity.source@1/household-answers is a case of", "type": "unsupported"}
+  }
+}
