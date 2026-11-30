@@ -395,9 +395,10 @@ last_release = "2026-09-24"
 [[plugin]]
 id           = "nzbhydra2"
 origin       = "https://github.com/lemonfiber/plugin-nzbhydra2"
-revision     = "c9793f121624f9f81f4b49045945002b534b7513"
-manifest     = "sha256:f02a814f9b5dce32556a05a32cb7f08a0084d026c522c2570545750cecdc79f4"
-tree         = "sha256:24a79403c5ddb261e970dd13a14a56a2025be08bb75f7d0055592628289f3515"
+release      = "0.18.0"
+revision     = "4a13cea9743ec03eb87441912027b5cf5808f960"
+manifest     = "sha256:cbaa877579258d1d85b97ed0d93d432e9df827cbfb613aadfb64fb14152bfbfc"
+tree         = "sha256:995bdff099a9b14000a1228d3b5d478368567a0d820d110a83f022ebda02d9dc"
 fills        = ["indexer.search"]
 stage        = "installed"
 profile      = "search"
