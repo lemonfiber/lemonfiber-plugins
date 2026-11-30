@@ -145,6 +145,33 @@ def fetched(origin: str, revision: str, into: pathlib.Path) -> str | None:
     return None
 
 
+def target_of(targets: pathlib.Path) -> reader.Target | None:
+    """The release or commit a `targets.toml` names, or nothing where it names neither."""
+    kept = reader.TARGETS
+    reader.TARGETS = targets
+    try:
+        return reader.targeted()
+    except (reader.Unasked, OSError, tomllib.TOMLDecodeError):
+        return None
+    finally:
+        reader.TARGETS = kept
+
+
+def schema_asked(manifest: pathlib.Path, theirs: pathlib.Path, asked: pathlib.Path) -> None:
+    """The manifest's schema line, where it names the schema of the author's own
+    `targets.toml`, made to name the schema of the lemonfiber it is asked under.
+
+    The line is held to the author's `targets.toml` (`F10-R17`), and a plugin proved
+    against another lemonfiber than these checks run is not at fault for it (`OPS-R89`).
+    A line naming anything else is left as it is, for the reader to refuse.
+    """
+    own, ours = target_of(theirs), target_of(asked)
+    lines = manifest.read_text(encoding="utf-8").split("\n", 1)
+    if own is None or ours is None or lines[0].strip() != f"{reader.DIRECTIVE}{reader.schema_for(own)}":
+        return
+    manifest.write_text("\n".join([f"{reader.DIRECTIVE}{reader.schema_for(ours)}", *lines[1:]]), encoding="utf-8")
+
+
 def assembled(
     source: pathlib.Path, into: pathlib.Path, carried: list[str] | None = None, targets: pathlib.Path = OURS
 ) -> str | None:
@@ -168,6 +195,7 @@ def assembled(
         if not tree.held_file(source, name):
             return f"the revision read has no {name} at its root"
         shutil.copy2(tree.contained(source, name), into / (THEIRS if name == TARGETS else name))
+    schema_asked(into / tree.MANIFEST, into / THEIRS, targets)
     if carried is not None:
         for path in carried:
             (into / path).parent.mkdir(parents=True, exist_ok=True)

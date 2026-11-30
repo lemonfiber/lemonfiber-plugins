@@ -932,6 +932,19 @@ def template_targets() -> list[Case]:
                 cases.append((f"the reader is handed {which} targets.toml", True,
                               (work / "targets.toml").read_text(encoding="utf-8") == expected
                               and (work / check.THEIRS).read_text(encoding="utf-8") == release))
+            own = check.reader.schema_for(check.reader.Target("0.16.0", commit=False))
+            ours = check.reader.schema_for(check.reader.Target(A_COMMIT, commit=True))
+            for what, line, asked in (("its own targets.toml's schema", own, ours),
+                                      ("another schema", ours.replace(A_COMMIT, "0" * 40), None)):
+                (source / "plugin.toml").write_text(f"{check.reader.DIRECTIVE}{line}\nschema_version = 1\n",
+                                                    encoding="utf-8")
+                work = root / f"work-{len(cases)}"
+                work.mkdir()
+                check.assembled(source, work, [], check.reader.TARGETS)
+                first, rest = (work / "plugin.toml").read_text(encoding="utf-8").split("\n", 1)
+                cases.append((f"a schema line naming {what} is "
+                              + ("asked as the schema of the lemonfiber asked" if asked else "left for the reader"),
+                              True, first == f"{check.reader.DIRECTIVE}{asked or line}" and rest == "schema_version = 1\n"))
         finally:
             check.reader.TARGETS, check.reader.CACHE = kept
     return cases
