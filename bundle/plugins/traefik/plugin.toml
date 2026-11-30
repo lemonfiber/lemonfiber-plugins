@@ -3,7 +3,7 @@ schema_version = 1
 [plugin]
 id          = "traefik"
 name        = "Traefik"
-version     = "0.1.0"
+version     = "0.18.0"
 description = "Friendly hostnames instead of ports"
 without_it  = "Use localhost:8989 and friends"
 upstream    = "https://github.com/traefik/traefik"
@@ -14,8 +14,8 @@ forms       = ["proxy"]
 id          = "traefik"
 name        = "Traefik"
 image       = "docker.io/library/traefik"
-digest      = "sha256:a6c0194dda77bcb804824580f36fa7edc56e315b1acfe933366c8b52844a78a4"
-tag         = "v3.7.19"
+digest      = "sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17"
+tag         = "v3.8.0"
 port        = 8080
 bind        = "lan"
 listens     = 8080
@@ -36,8 +36,8 @@ listens = 8443
 id            = "traefik-adapter"
 name          = "Traefik adapter"
 image         = "ghcr.io/lemonfiber/traefik-adapter"
-digest        = "sha256:df1a01404b84f0a1c28d980c0babca98dad104ca7989d43070f21a219738e11e"
-tag           = "main-e728b3b375bb"
+digest        = "sha256:66872b311a2b8f29fb3ba405bb731cab2585966b9d9457c7bf91c0c2f695fd78"
+tag           = "0.18.0"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's proxy.front contract by writing the routes lemonfiber hands it into the dynamic configuration Traefik, beside it, watches and takes up at once."
@@ -97,7 +97,7 @@ id      = "traefik.version"
 service = "traefik"
 title   = "The image's own Traefik says which release it is"
 run     = { args = ["sh", "-c", "set -o pipefail; traefik version | grep '^Version:'"] }
-expect  = { exit = 0, stdout_starts_with = "Version:      3.7.19\n" }
+expect  = { exit = 0, stdout_starts_with = "Version:      3.8.0\n" }
 fixture = "recordings/traefik/version.json"
 why     = """
 A redirect is a status the configuration chose, which another server could give
