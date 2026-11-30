@@ -306,9 +306,10 @@ last_release = "2026-02-04"
 [[plugin]]
 id           = "decline"
 origin       = "https://github.com/lemonfiber/lemonfiber-decline"
-revision     = "71ac00af31235db25c098b76d5eb303b3092d20f"
-manifest     = "sha256:8e2c7e1eecdbdf5463f9d80f6ddf462bfaaa283496f97588b570ff8912e66a48"
-tree         = "sha256:0af051baae5272620a14caa91f2558788ee8ab6197e0f8f95074e1c89db10481"
+release      = "0.18.0"
+revision     = "ae0788bd6f429946f38e30c49871d4e96cd79a89"
+manifest     = "sha256:ab2dc926c17d69492b68100e09815a1a86e830bfb5380c0fe926c6deb87ec670"
+tree         = "sha256:9a66c1e0fa11a96c9e4068762177b41a3d67c3273b7aed9e9257b796eab42021"
 fills        = ["invite.decline"]
 stage        = "installed"
 profile      = "media"
