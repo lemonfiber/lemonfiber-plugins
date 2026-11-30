@@ -529,9 +529,10 @@ last_release = "2026-11-16"
 [[offered]]
 id           = "emby"
 origin       = "https://github.com/lemonfiber/plugin-emby"
-revision     = "1bdfb74636ddd4e6a975268d4b3ad7a599945a27"
-manifest     = "sha256:d41a8224a1fe4b388c43a970a95a967d1fea7e4ef764844eeb11410018a88a6e"
-tree         = "sha256:b9256c7b0781ea61abeb6a2b9c51111abd85eedabf2517f7391bd0b325f658a5"
+release      = "0.18.0"
+revision     = "110148f375ee6bef0e73822b481156586277bdf0"
+manifest     = "sha256:febede92a656a57c5e05d77eb94d1f47734c396096a0c9864efd3421fd319f7a"
+tree         = "sha256:4f0240e891540a5e4276ecb2aa7bfcba3d6df6ed8e0dfda344282eabd00bfe2f"
 profile      = "media"
 last_release = "2026-10-20"
 
