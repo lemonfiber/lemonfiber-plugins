@@ -575,9 +575,10 @@ last_release = "2026-11-04"
 [[offered]]
 id           = "nzbget"
 origin       = "https://github.com/lemonfiber/plugin-nzbget"
-revision     = "c1844f8ec99f2f416be2b794918b87c21f060b90"
-manifest     = "sha256:81cf60a5dc2a9e35dfb5223a5aa2e2cae4614ca4fc1952b7508c5a4865f9a008"
-tree         = "sha256:f7af50a869746c9ac608ff66b08e442c0fbd1bf17186003d9a93467a82448318"
+release      = "0.18.0"
+revision     = "e5c600411e9e336e626851c2d8a34a7a684811bb"
+manifest     = "sha256:55852ea8da01539784ab41db1e3dd145972d2b00b8c661d81c40353501b84017"
+tree         = "sha256:337473cb725c791e55610975b5be0bf5cc330400451f98d825bd32e670a0aca4"
 profile      = "usenet"
 last_release = "2026-08-27"
 
