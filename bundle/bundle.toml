@@ -452,10 +452,9 @@ last_release = "2026-11-16"
 [[plugin]]
 id           = "recyclarr"
 origin       = "https://github.com/lemonfiber/plugin-recyclarr"
-release      = "0.18.0"
-revision     = "1f741e9c72ce49cf3303c4e7cd7dd3612628c349"
-manifest     = "sha256:3c6e7b25ff06713d753e635030549647e38f0139d03125d3fa31ffb20a8459a6"
-tree         = "sha256:8e97abbf9c82f804b4c58f6be53202b945cd564a71cdfb8bfb5824a02307da79"
+revision     = "0fff23cea3d39f63d30eb7c35ec0c29d8fb8c4ec"
+manifest     = "sha256:58ff54d122a13b76172920fd9c2d5f0e8410638aafe9d411e43bdb2074ee570b"
+tree         = "sha256:b5e795a656de8430cac2088159386e69c43227dce4fbd2fa4890e9fd87c0f92b"
 fills        = ["quality.sync"]
 stage        = "installed"
 profile      = "tuning"
