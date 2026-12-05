@@ -303,7 +303,7 @@ jobs:
     if: needs.bump.outputs.head != ''
     permissions:
       contents: read
-    uses: lemonfiber/spec/.github/workflows/rolling-pull-request.yml@cc2ed68d5d9ada79b3cc6f98a46ca28ae29ac28c # v1.0.176
+    uses: lemonfiber/spec/.github/workflows/rolling-pull-request.yml@f1e8607823e36a986e7f6eb2a9a1482d3016eed0 # v1.0.183
     with:
       branch: ${{ needs.bump.outputs.branch }}
       head: ${{ needs.bump.outputs.head }}
