@@ -274,6 +274,56 @@ subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/release.
 GOOD_FILE = f"{tomllib.loads(GOOD)['plugin']['id']}.toml"
 
 
+def key_refusals() -> int:
+    """Each key an entry may not name, refused for the reason its refusal says; the
+    number that were not."""
+    import tempfile
+
+    failures = 0
+    unreadable: list[tuple[str, str, str]] = [
+        ("a key given as a string refused", GOOD + 'key = "anything"\n',
+         "[plugin].key must be [[plugin.key]] tables"),
+        ("a key saying both a pem and an identity refused",
+         KEYED.replace("[[plugin.key]]\nissuer", "issuer", 1),
+         "[[plugin.key]] 1 says issuer, pem, subject"),
+        ("a key with an issuer and no subject refused",
+         KEYED.replace('subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/'
+                       'release.yml@refs/heads/main"\n', ""),
+         "[[plugin.key]] 2 says issuer;"),
+        ("a key saying nothing lemonfiber reads refused",
+         GOOD + '\n[[plugin.key]]\nfingerprint = "abc"\n', "[[plugin.key]] 1 says fingerprint;"),
+        ("a pem that is no PEM block refused", KEYED.replace("-----BEGIN PUBLIC KEY-----", ""),
+         "[[plugin.key]] 1: pem is not a PEM block"),
+        ("a pem whose base64 does not decode refused", KEYED.replace("MFkwEwYH", "MFkw!wYH"),
+         "[[plugin.key]] 1: pem's base64 does not decode"),
+        ("a pem on another curve refused", KEYED.replace(TEST_PEM, TEST_P384),
+         "[[plugin.key]] 1: pem is not a public key on the P-256 curve"),
+        ("an issuer that is not https refused",
+         KEYED.replace('issuer  = "https://', 'issuer  = "ftp://'),
+         "[[plugin.key]] 2: issuer 'ftp://token.actions.githubusercontent.com' is not an https URL"),
+        ("an empty subject refused",
+         KEYED.replace('"https://github.com/lemonfiber/plugin-komga/.github/workflows/release.yml'
+                       '@refs/heads/main"', '""'),
+         "[[plugin.key]] 2: subject '' names no one"),
+    ]
+    for what, text, because in unreadable:
+        with tempfile.TemporaryDirectory() as box:
+            path = pathlib.Path(box) / GOOD_FILE
+            path.write_text(text, encoding="utf-8")
+            try:
+                read(path)
+                said = ""
+            except Refusal as refused:
+                said = str(refused)
+        if said.startswith(f"{GOOD_FILE}: {because}"):
+            print(f"  ok   {what}")
+        else:
+            print(f"  FAIL {what}: {said or 'read'}")
+            failures += 1
+
+    return failures
+
+
 def self_test() -> int:
     """Each rule, against the shape it exists to refuse."""
     import tempfile
@@ -320,47 +370,7 @@ def self_test() -> int:
             print(f"  FAIL {what}")
             failures += 1
 
-    #: Each key an entry may not name, and what its refusal says about it.
-    unreadable: list[tuple[str, str, str]] = [
-        ("a key given as a string refused", GOOD + 'key = "anything"\n',
-         "[plugin].key must be [[plugin.key]] tables"),
-        ("a key saying both a pem and an identity refused",
-         KEYED.replace("[[plugin.key]]\nissuer", "issuer", 1),
-         "[[plugin.key]] 1 says issuer, pem, subject"),
-        ("a key with an issuer and no subject refused",
-         KEYED.replace('subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/'
-                       'release.yml@refs/heads/main"\n', ""),
-         "[[plugin.key]] 2 says issuer;"),
-        ("a key saying nothing lemonfiber reads refused",
-         GOOD + '\n[[plugin.key]]\nfingerprint = "abc"\n', "[[plugin.key]] 1 says fingerprint;"),
-        ("a pem that is no PEM block refused", KEYED.replace("-----BEGIN PUBLIC KEY-----", ""),
-         "[[plugin.key]] 1: pem is not a PEM block"),
-        ("a pem whose base64 does not decode refused", KEYED.replace("MFkwEwYH", "MFkw!wYH"),
-         "[[plugin.key]] 1: pem's base64 does not decode"),
-        ("a pem on another curve refused", KEYED.replace(TEST_PEM, TEST_P384),
-         "[[plugin.key]] 1: pem is not a public key on the P-256 curve"),
-        ("an issuer that is not https refused",
-         KEYED.replace("https://token.actions", "http://token.actions"),
-         "[[plugin.key]] 2: issuer 'http://token.actions.githubusercontent.com' is not an https URL"),
-        ("an empty subject refused",
-         KEYED.replace('"https://github.com/lemonfiber/plugin-komga/.github/workflows/release.yml'
-                       '@refs/heads/main"', '""'),
-         "[[plugin.key]] 2: subject '' names no one"),
-    ]
-    for what, text, because in unreadable:
-        with tempfile.TemporaryDirectory() as box:
-            path = pathlib.Path(box) / GOOD_FILE
-            path.write_text(text, encoding="utf-8")
-            try:
-                read(path)
-                said = ""
-            except Refusal as refused:
-                said = str(refused)
-        if said.startswith(f"{GOOD_FILE}: {because}"):
-            print(f"  ok   {what}")
-        else:
-            print(f"  FAIL {what}: {said or 'read'}")
-            failures += 1
+    failures += key_refusals()
 
     twice = [
         {"id": "komga", "origin": "https://github.com/lemonfiber/plugin-komga", "revision": "a" * 40},
