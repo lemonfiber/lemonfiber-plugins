@@ -255,9 +255,9 @@ iB3WJDheN70fOkMzCbCWA6MXlTcl4DtZTOieeOnJ4zqcOdI8uhfvTE73bQ==
 
 #: A public key on another curve, P-384, which lemonfiber checks nothing with.
 TEST_P384 = """-----BEGIN PUBLIC KEY-----
-MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE/a9Nd12FvIy3ej1d/XI1LpsuVBdwHWLV
-2Ku2GeMtTDv4KgeyUwAP3kFFduTb2s3WtNFWyh7SgO8Kykebfq6hwhtIyZtOhBqT
-+oKFd8wBABAMcw29eCZ3lcIj8033OZyr
+MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE6yBul9XoD0ABnwjkLW/ehrrwOFcepZMf
+fOyFKN/px8l2hD133oWJ8O4bFSb2sIy207tAW95Zxr2Klg56jDpezIi/lK4ghC6X
+EsT4J3k1qxjWeMbgpPKugn2qE2lI728n
 -----END PUBLIC KEY-----"""
 
 #: The good entry, naming one key in each shape.
