@@ -11,6 +11,13 @@ So there is very little to check, and all of it is about the pointer rather than
 the plugin. What the plugin declares is checked by `check.py`, against the revision
 this names.
 
+The one thing an entry says about the plugin itself is who signs its pinned images
+(`F5-R16`): each `[[plugin.key]]` is a P-256 public key as SPKI PEM, or a Sigstore
+keyless identity as the OIDC issuer and the subject its certificate names. lemonfiber
+checks every pinned image against them at install, and trusts them only from the index
+the catalogue signs (`F5-R17`), so a key lemonfiber cannot read is refused here, by entry
+and by key, rather than found unreadable on an operator's machine.
+
 Run:  python3 registry/entry.py            # read and check every entry
       python3 registry/entry.py --self-test
 """
@@ -18,6 +25,8 @@ Run:  python3 registry/entry.py            # read and check every entry
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import pathlib
 import re
 import sys
@@ -33,7 +42,16 @@ SCHEMA = 1
 # rather than ignored, because an entry carrying a field the catalogue does not read
 # is an author believing something is in force that is not.
 REQUIRED = ("id", "origin", "revision")
-OPTIONAL = ("note",)
+OPTIONAL = ("note", "key")
+
+#: What one `[[plugin.key]]` says, in each of the two shapes lemonfiber reads.
+PEM = ("pem",)
+IDENTITY = ("issuer", "subject")
+
+#: What an SPKI-wrapped P-256 public key carries before its point, as lemonfiber's
+#: `P256_SPKI_PREFIX` holds it, and the length of the uncompressed point after it.
+P256_SPKI_PREFIX = bytes.fromhex("3059301306072a8648ce3d020106082a8648ce3d030107034200")
+P256_POINT = 65
 
 ID = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
@@ -87,6 +105,7 @@ def read(path: pathlib.Path) -> dict:
 
     origin(plugin["origin"], path.name)
     revision(plugin["revision"], path.name)
+    keys(plugin.get("key", []), path.name)
     return plugin
 
 
@@ -119,6 +138,54 @@ def revision(commit: object, file: str) -> None:
             "would let the tree change after it was read, which is the whole of what "
             "registering it was for"
         )
+
+
+def keys(named: object, file: str) -> None:
+    """Who signs the plugin's pinned images, each one in a shape lemonfiber reads."""
+    if not isinstance(named, list) or not all(isinstance(one, dict) for one in named):
+        raise Refusal(f"{file}: [plugin].key must be [[plugin.key]] tables")
+    for number, one in enumerate(named, start=1):
+        where = f"{file}: [[plugin.key]] {number}"
+        said = tuple(sorted(one))
+        if said == PEM:
+            pem(one["pem"], where)
+        elif said == IDENTITY:
+            identity(one["issuer"], one["subject"], where)
+        else:
+            raise Refusal(
+                f"{where} says {', '.join(said) or 'nothing'}; a key is either "
+                f"{' or '.join(PEM)} alone, or {' and '.join(IDENTITY)}"
+            )
+
+
+def pem(armoured: object, where: str) -> None:
+    """A public key as lemonfiber reads it: one PEM block holding a P-256 SPKI key."""
+    if not isinstance(armoured, str) or not any(
+        line.startswith("-----BEGIN ") for line in armoured.splitlines()
+    ):
+        raise Refusal(f"{where}: pem is not a PEM block")
+    body = "".join(
+        "".join(line.split()) for line in armoured.splitlines() if not line.startswith("-----")
+    )
+    if not body:
+        raise Refusal(f"{where}: pem carries no base64 between its markers")
+    try:
+        der = base64.b64decode(body, validate=True)
+    except binascii.Error as broken:
+        raise Refusal(f"{where}: pem's base64 does not decode: {broken}") from broken
+    if not der.startswith(P256_SPKI_PREFIX) or len(der) != len(P256_SPKI_PREFIX) + P256_POINT:
+        raise Refusal(
+            f"{where}: pem is not a public key on the P-256 curve, the one curve "
+            "lemonfiber checks image signatures with"
+        )
+
+
+def identity(issuer: object, subject: object, where: str) -> None:
+    """A keyless identity: an https OIDC issuer and the subject its certificate names."""
+    if not isinstance(issuer, str) or urlsplit(issuer).scheme != "https" or not urlsplit(issuer).netloc:
+        raise Refusal(f"{where}: issuer {issuer!r} is not an https URL")
+    if not isinstance(subject, str) or not subject or subject != subject.strip():
+        raise Refusal(f"{where}: subject {subject!r} names no one")
 
 
 def repository(where: str) -> str:
@@ -180,16 +247,92 @@ origin   = "https://github.com/lemonfiber/plugin-komga"
 revision = "0123456789abcdef0123456789abcdef01234567"
 """
 
+#: A P-256 public key generated for these tests, which signs nothing.
+TEST_PEM = """-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEREUov1KyStnZrHvAYlzlljBkh6Nv
+iB3WJDheN70fOkMzCbCWA6MXlTcl4DtZTOieeOnJ4zqcOdI8uhfvTE73bQ==
+-----END PUBLIC KEY-----"""
+
+#: A public key on another curve, P-384, which lemonfiber checks nothing with.
+TEST_P384 = """-----BEGIN PUBLIC KEY-----
+MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE6yBul9XoD0ABnwjkLW/ehrrwOFcepZMf
+fOyFKN/px8l2hD133oWJ8O4bFSb2sIy207tAW95Zxr2Klg56jDpezIi/lK4ghC6X
+EsT4J3k1qxjWeMbgpPKugn2qE2lI728n
+-----END PUBLIC KEY-----"""
+
+#: The good entry, naming one key in each shape.
+KEYED = GOOD + f'''
+[[plugin.key]]
+pem = """{TEST_PEM}"""
+
+[[plugin.key]]
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/release.yml@refs/heads/main"
+'''
+
 #: The file the good entry is registered in: named for the id it registers.
 GOOD_FILE = f"{tomllib.loads(GOOD)['plugin']['id']}.toml"
+
+
+def key_refusals() -> int:
+    """Each key an entry may not name, refused for the reason its refusal says; the
+    number that were not."""
+    import tempfile
+
+    failures = 0
+    unreadable: list[tuple[str, str, str]] = [
+        ("a key given as a string refused", GOOD + 'key = "anything"\n',
+         "[plugin].key must be [[plugin.key]] tables"),
+        ("a key saying both a pem and an identity refused",
+         KEYED.replace("[[plugin.key]]\nissuer", "issuer", 1),
+         "[[plugin.key]] 1 says issuer, pem, subject"),
+        ("a key with an issuer and no subject refused",
+         KEYED.replace('subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/'
+                       'release.yml@refs/heads/main"\n', ""),
+         "[[plugin.key]] 2 says issuer;"),
+        ("a key saying nothing lemonfiber reads refused",
+         GOOD + '\n[[plugin.key]]\nfingerprint = "abc"\n', "[[plugin.key]] 1 says fingerprint;"),
+        ("a pem that is no PEM block refused", KEYED.replace("-----BEGIN PUBLIC KEY-----", ""),
+         "[[plugin.key]] 1: pem is not a PEM block"),
+        ("a pem whose base64 does not decode refused", KEYED.replace("MFkwEwYH", "MFkw!wYH"),
+         "[[plugin.key]] 1: pem's base64 does not decode"),
+        ("a pem on another curve refused", KEYED.replace(TEST_PEM, TEST_P384),
+         "[[plugin.key]] 1: pem is not a public key on the P-256 curve"),
+        ("an issuer that is not https refused",
+         KEYED.replace('issuer  = "https://', 'issuer  = "ftp://'),
+         "[[plugin.key]] 2: issuer 'ftp://token.actions.githubusercontent.com' is not an https URL"),
+        ("an empty subject refused",
+         KEYED.replace('"https://github.com/lemonfiber/plugin-komga/.github/workflows/release.yml'
+                       '@refs/heads/main"', '""'),
+         "[[plugin.key]] 2: subject '' names no one"),
+    ]
+    for what, text, because in unreadable:
+        with tempfile.TemporaryDirectory() as box:
+            path = pathlib.Path(box) / GOOD_FILE
+            path.write_text(text, encoding="utf-8")
+            try:
+                read(path)
+                said = ""
+            except Refusal as refused:
+                said = str(refused)
+        if said.startswith(f"{GOOD_FILE}: {because}"):
+            print(f"  ok   {what}")
+        else:
+            print(f"  FAIL {what}: {said or 'read'}")
+            failures += 1
+
+    return failures
 
 
 def self_test() -> int:
     """Each rule, against the shape it exists to refuse."""
     import tempfile
 
-    cases: list[tuple[str, str, str]] = [
+    read_cases: list[tuple[str, str, str]] = [
         ("a complete entry is read", GOOD_FILE, GOOD),
+        ("an entry naming a PEM key and a keyless identity is read", GOOD_FILE, KEYED),
+    ]
+    cases: list[tuple[str, str, str]] = [
         ("a schema this does not read refused", GOOD_FILE, GOOD.replace("schema = 1", "schema = 2")),
         ("a missing [plugin] refused", GOOD_FILE, "schema = 1\n"),
         ("a missing revision refused", GOOD_FILE,
@@ -211,7 +354,7 @@ def self_test() -> int:
     ]
 
     failures = 0
-    for index, (what, name, text) in enumerate(cases):
+    for index, (what, name, text) in enumerate([*read_cases, *cases]):
         with tempfile.TemporaryDirectory() as box:
             path = pathlib.Path(box) / name
             path.write_text(text, encoding="utf-8")
@@ -220,12 +363,14 @@ def self_test() -> int:
                 refused = False
             except Refusal:
                 refused = True
-        wanted = index != 0
+        wanted = index >= len(read_cases)
         if refused == wanted:
             print(f"  ok   {what}")
         else:
             print(f"  FAIL {what}")
             failures += 1
+
+    failures += key_refusals()
 
     twice = [
         {"id": "komga", "origin": "https://github.com/lemonfiber/plugin-komga", "revision": "a" * 40},

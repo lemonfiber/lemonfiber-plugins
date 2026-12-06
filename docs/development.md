@@ -47,6 +47,29 @@ revision = "8fa05ba718f70624f2c122f8c0371d47e6c90d0e"
 note     = "Read comics, manga and digital magazines in a browser, and on the reading apps you already use."
 ```
 
+An entry may also name who signs the plugin's pinned images, one
+`[[plugin.key]]` each: a P-256 public key as SPKI PEM, or a Sigstore keyless
+identity as the OIDC `issuer` and the `subject` its certificate names.
+
+```toml
+[[plugin.key]]
+pem = """
+-----BEGIN PUBLIC KEY-----
+…
+-----END PUBLIC KEY-----
+"""
+
+[[plugin.key]]
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/<owner>/<repository>/.github/workflows/<workflow>.yml@refs/heads/main"
+```
+
+The index the catalogue signs carries them (`F5-R17`), and an install checks
+each pinned image against them: an image whose signature none of them made is
+refused (`F3-R36`), and one the registry offers no signature for, or any image of
+an entry naming no key, is installed as unproven (`F3-R37`). CI refuses a key
+lemonfiber cannot read, naming the entry and the key (`F5-R16`).
+
 `note` is what the plugin gives the person who runs it, in one sentence. The
 README's table of plugins says the same thing, and moves with it.
 
@@ -222,7 +245,7 @@ python3 registry/platforms.py               # every upstream image, asked of its
    the service, record your fixtures, and get your own repository green. Nothing
    here can be registered that would not pass there.
 2. **Fork this repository and add one file**, `plugins/<your-id>.toml`, carrying
-   the fields above — `note` is the only optional one. The id is your plugin's
+   the fields above — `note` and `[[plugin.key]]` are the optional ones. The id is your plugin's
    `[plugin].id`, and the file is named for it.
 3. **Point `revision` at the commit you want read.** Not `main` — the exact
    commit.
