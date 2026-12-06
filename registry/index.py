@@ -11,7 +11,10 @@ this digest, so what an operator installs is what was reviewed and not what the 
 serves today. Each entry also carries what an operator choosing a plugin reads before
 installing it, taken from the same manifest: its name, description, version and what the
 household is without it (`REPO-R108`). lemonfiber lists them only from an index whose
-signature verified, so the list says nothing the catalogue did not sign.
+signature verified, so the list says nothing the catalogue did not sign. Each entry
+carries the keys its register entry names for the plugin's pinned images, an empty list
+where it names none, so the keys lemonfiber checks an install's images against are ones
+this signature covers and never ones the plugin's repository says of itself (`F5-R17`).
 
 The digest is taken from the revision fetched as data, exactly as `check.py` fetches it:
 one commit, no hooks, nothing run (`REPO-R62`). Nothing is written into this repository;
@@ -84,6 +87,7 @@ def indexed(entries: list[dict], read: dict[str, dict], serial: int, published: 
                 "id": one["id"],
                 "origin": one["origin"],
                 "revision": one["revision"],
+                "keys": one.get("key", []),
                 **read[one["id"]],
             }
             for one in sorted(entries, key=lambda one: one["id"])
@@ -160,9 +164,13 @@ def read_of(plugin: dict, into: pathlib.Path) -> tuple[dict | None, str | None]:
 def index_faults(facts: dict) -> list[str]:
     """What `indexed` and `written` get wrong about what the release signs."""
     broken: list[str] = []
+    named = [
+        {"pem": entries_module.TEST_PEM},
+        {"issuer": "https://token.actions.githubusercontent.com", "subject": "release.yml"},
+    ]
     entries = [
         {"id": "uptime-kuma", "origin": "https://example.invalid/b", "revision": "b" * 40},
-        {"id": "komga", "origin": "https://example.invalid/a", "revision": "a" * 40},
+        {"id": "komga", "origin": "https://example.invalid/a", "revision": "a" * 40, "key": named},
     ]
     read = {
         "komga": {"manifest": DIGEST + "1" * 64, **facts},
@@ -176,13 +184,18 @@ def index_faults(facts: dict) -> list[str]:
         "id": "komga",
         "origin": "https://example.invalid/a",
         "revision": "a" * 40,
+        "keys": named,
         "manifest": DIGEST + "1" * 64,
         **facts,
     }:
         broken.append(
-            "an entry carries something other than its id, origin, revision, digest and what "
-            "its manifest lists"
+            "an entry carries something other than its id, origin, revision, keys, digest and "
+            "what its manifest lists"
         )
+    if index["plugins"][1].get("keys") != []:
+        broken.append("an entry naming no key does not say so with an empty list")
+    if json.loads(written(index))["plugins"][0].get("keys") != named:
+        broken.append("an entry's keys are not inside the bytes that are signed")
     if written(index) != written(indexed(list(reversed(entries)), read, 41, published)):
         broken.append("one register wrote two different indexes")
     if b'"serial": 41' not in written(index):
@@ -236,7 +249,8 @@ def self_test() -> int:
         return 1
     print(
         "self-test: one register writes one index, ordered by id, carrying what was "
-        "reviewed, what each manifest lists, the serial of the release and its date."
+        "reviewed, the keys each entry names, what each manifest lists, the serial of the "
+        "release and its date."
     )
     return 0
 
