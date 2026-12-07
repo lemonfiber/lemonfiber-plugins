@@ -49,8 +49,12 @@ note     = "Read comics, manga and digital magazines in a browser, and on the re
 
 An entry may also name who signs the plugin's pinned images, one
 `[[plugin.key]]` each, naming the `service` whose image it signs: a P-256 public
-key as SPKI PEM, or a Sigstore keyless identity as the OIDC `issuer` and the
-`subject` its certificate names.
+key as SPKI PEM, or a Sigstore keyless identity as the OIDC `issuer`, the
+`subject` its certificate names and the source `repository` the certificate names
+the build as running in. The repository is matched too because a build calling a
+shared workflow is issued a certificate whose subject names that workflow, the same
+for every repository calling it; it is written as the certificate writes it, with no
+trailing slash or `.git`.
 
 ```toml
 [[plugin.key]]
@@ -62,9 +66,10 @@ pem     = """
 """
 
 [[plugin.key]]
-service = "komga"
-issuer  = "https://token.actions.githubusercontent.com"
-subject = "https://github.com/<owner>/<repository>/.github/workflows/<workflow>.yml@refs/heads/main"
+service    = "komga"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/<owner>/<repository>/.github/workflows/<workflow>.yml@refs/heads/main"
+repository = "https://github.com/<owner>/<repository>"
 ```
 
 The index the catalogue signs carries them (`F5-R17`), and an install checks

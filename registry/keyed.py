@@ -3,10 +3,12 @@
 
 The default bundle's pin of a part carries a key for each image the part runs
 (`F3-R36`), and for an image lemonfiber builds under `ghcr.io/lemonfiber/` the train
-writes it: the GitHub Actions issuer, and as the subject the workflow of
-lemonfiber/spec that published and attested the image, at the commit the building
-repository's own workflow calls it at. That is read from the repository's tree at the
-revision the image was built from, so the pin's review covers it:
+writes it: the GitHub Actions issuer, as the subject the workflow of lemonfiber/spec
+that published and attested the image, at the commit the building repository's own
+workflow calls it at, and as the repository the building repository, which the image's
+certificate names as the one the build ran in. The subject is read from the building
+repository's tree at the revision the image was built from, so the pin's review covers
+it:
 
 - `ghcr.io/lemonfiber/<id>` is built by `lemonfiber-<id>`, and every other image
   lemonfiber builds that a plugin runs is built by the plugin's own origin (OPS-R86,
@@ -40,6 +42,7 @@ sys.path.insert(0, str(HERE))
 import check  # noqa: E402
 import entry as entries_module  # noqa: E402
 import parts  # noqa: E402
+import tree  # noqa: E402
 
 #: What a bundle pin says its keys under, one table each after the pin.
 KEY = "key"
@@ -89,15 +92,18 @@ def builder(pin: dict, image: str) -> str:
 
 def called(root: pathlib.Path) -> set[tuple[str, str]]:
     """Each publishing workflow of lemonfiber/spec the workflows under `root` call, and the
-    commit each call names."""
-    directory = root / WORKFLOWS
+    commit each call names, read through no symbolic link, or a refusal."""
+    files, refused = tree.walked(root, WORKFLOWS.as_posix())
+    if refused:
+        raise Refusal(f"{WORKFLOWS} cannot be read: {'; '.join(refused)}")
     found: set[tuple[str, str]] = set()
-    if not directory.is_dir():
-        return found
-    for path in sorted(directory.iterdir()):
-        if path.suffix not in (".yml", ".yaml") or not path.is_file():
+    for path in sorted(files):
+        if pathlib.PurePosixPath(path).parent != WORKFLOWS or not path.endswith((".yml", ".yaml")):
             continue
-        text = path.read_text(encoding="utf-8", errors="replace")
+        try:
+            text = tree.contained(root, path).read_text(encoding="utf-8", errors="replace")
+        except (tree.Unreadable, OSError) as unread:
+            raise Refusal(f"{path} cannot be read: {unread}") from unread
         found |= {(one["file"], one["commit"]) for one in CALLED.finditer(text)
                   if one["file"] in PUBLISHING}
     return found
@@ -175,7 +181,8 @@ def keys_of(pin: dict, manifest: dict) -> list[dict]:
         origin, tag = builder(pin, service["image"]), str(service.get("tag"))
         if (origin, tag) not in asked:
             asked[origin, tag] = identity(origin, tag)
-        keys.append({"service": service["id"], "issuer": ISSUER, "subject": asked[origin, tag]})
+        keys.append({"service": service["id"], "issuer": ISSUER, "subject": asked[origin, tag],
+                     "repository": origin})
     return sorted(keys, key=lambda one: one["service"])
 
 
@@ -205,7 +212,8 @@ def unkeyed_problems(pin: dict, manifest: dict) -> list[str]:
     said = entries_module.undeclared(pin, manifest)
     for service in owned(manifest):
         found = [one for one in keys if one.get("service") == service.get("id")
-                 and one.get("issuer") == ISSUER and written(one.get("subject"))]
+                 and one.get("issuer") == ISSUER and written(one.get("subject"))
+                 and one.get("repository") == builder(pin, str(service.get("image")))]
         if len(found) != 1:
             said.append(
                 f"service {service.get('id')} runs {service.get('image')}, and the pin carries "
@@ -291,6 +299,31 @@ def cases() -> list[tuple[str, bool, bool]]:
              f"{SPEC_WORKFLOWS}adapter-release.yml@main",
              f"https://github.com/else/spec/.github/workflows/adapter-release.yml@{commit}",
          )))
+
+    with tempfile.TemporaryDirectory() as box:
+        root, elsewhere = pathlib.Path(box) / "tree", pathlib.Path(box) / "elsewhere"
+        (root / WORKFLOWS).mkdir(parents=True)
+        elsewhere.mkdir()
+        (elsewhere / release_file).write_text(release, encoding="utf-8")
+        (root / WORKFLOWS / release_file).symlink_to(elsewhere / release_file)
+        try:
+            called(root)
+            said("a workflow reached through a symbolic link is refused", False)
+        except Refusal:
+            said("a workflow reached through a symbolic link is refused", True)
+        (root / WORKFLOWS / release_file).unlink()
+        (root / WORKFLOWS).rmdir()
+        (root / WORKFLOWS).symlink_to(elsewhere, target_is_directory=True)
+        try:
+            called(root)
+            said("a workflows directory reached through a symbolic link is refused", False)
+        except Refusal:
+            said("a workflows directory reached through a symbolic link is refused", True)
+        nested = pathlib.Path(box) / "nested"
+        (nested / WORKFLOWS / "deeper").mkdir(parents=True)
+        (nested / WORKFLOWS / "deeper" / release_file).write_text(release, encoding="utf-8")
+        said("a workflow below the workflows directory is not one GitHub runs",
+             called(nested) == set())
 
     try:
         built_from("https://github.com/lemonfiber/plugin-dashy", "latest", pathlib.Path("unused"))

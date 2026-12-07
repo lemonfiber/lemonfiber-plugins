@@ -497,7 +497,7 @@ def pinned(name: str, files: dict[str, bytes], **fields: object) -> dict:
         "profile": "media",
         "last_release": "2026-01-01",
     }
-    keys = test_keyed.keys_for(files)
+    keys = test_keyed.keys_for(pin, files)
     return {**pin, **({"key": keys} if keys else {}), **fields}
 
 
