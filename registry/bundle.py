@@ -99,7 +99,7 @@ OFFERED_TABLE = parts.OFFERED
 STACK_TABLES = ("profile", "form", "wiring", "removed")
 
 #: What a pin says as tables of its own, one per item, after everything else it says.
-KEY = "key"
+KEY = keyed.KEY
 
 FIELDS = {
     1: ("id", "origin", "release", "revision", "manifest", "fills"),
@@ -206,17 +206,8 @@ def rendered_table(name: str, fields: tuple[str, ...], pins: list[dict]) -> str:
                 else quoted(value)
             )
             lines.append(f"{field:<{width}} = {said}")
-        tables.append("\n".join([*lines, *rendered_keys(name, pin.get(KEY, []))]) + "\n")
+        tables.append("\n".join([*lines, *keyed.rendered(name, pin.get(KEY, []), quoted)]) + "\n")
     return "\n".join(tables)
-
-
-def rendered_keys(name: str, keys: list[dict]) -> list[str]:
-    """Each key a pin of `name` carries, as its own table after the pin, fields aligned."""
-    lines = []
-    for one in keys:
-        width = max(len(field) for field in one)
-        lines += ["", f"[[{name}.{KEY}]]", *(f"{field:<{width}} = {quoted(one[field])}" for field in one)]
-    return lines
 
 
 def read(text: str, file: str = BUNDLE_FILE) -> Bundle:
@@ -344,7 +335,7 @@ def one(pin: dict, file: str, schema: int = 1, table: str = TABLE) -> list[str]:
     if problems:
         return problems
     problems = pointer_problems(pin, where) + digest_problems(pin, where, schema) + fills_problems(pin, where)
-    return problems + (part_fields(pin, where) + key_problems(pin, where) if schema == 2 else [])
+    return problems + (part_fields(pin, where) + keyed.shape_problems(pin, where) if schema == 2 else [])
 
 
 def offered_one(pin: dict, where: str) -> list[str]:
@@ -356,32 +347,7 @@ def offered_one(pin: dict, where: str) -> list[str]:
     if problems:
         return problems
     return (pointer_problems(pin, where) + digest_problems(pin, where, 2) + placed_fields(pin, where)
-            + key_problems(pin, where))
-
-
-def key_problems(pin: dict, where: str) -> list[str]:
-    """Each key a pin carries, in a shape lemonfiber reads, as a catalogue entry's is (F5-R16)."""
-    try:
-        entries_module.keys(pin.get(KEY, []), where)
-    except entries_module.Refusal as refused:
-        return [str(refused)]
-    return []
-
-
-def unkeyed_problems(pin: dict, manifest: dict) -> list[str]:
-    """Each image lemonfiber builds that the manifest runs and the pin carries no key the train
-    writes for, and each key named for a service the manifest does not declare (F5-R17)."""
-    keys = pin.get(KEY, [])
-    said = entries_module.undeclared(pin, manifest)
-    for service in keyed.owned(manifest):
-        written = [one for one in keys if one.get("service") == service.get("id")
-                   and one.get("issuer") == keyed.ISSUER and keyed.written(one.get("subject"))]
-        if len(written) != 1:
-            said.append(
-                f"service {service.get('id')} runs {service.get('image')}, and the pin carries "
-                f"{len(written)} keys the train writes for it, not one"
-            )
-    return said
+            + keyed.shape_problems(pin, where))
 
 
 def pointer_problems(pin: dict, where: str) -> list[str]:
@@ -740,7 +706,7 @@ def held_to_origin(pin: dict, copy: bytes | pathlib.Path) -> tuple[bool, list[st
         if unshipped:
             return False, unshipped
         try:
-            unkeyed = written_keys_problems(pin, manifest)
+            unkeyed = keyed.reread_problems(pin, manifest)
         except keyed.Refusal as refused:
             return False, [str(refused)]
         if unkeyed:
@@ -800,18 +766,10 @@ def moved_tree(pin: dict, revision: str, source: pathlib.Path, bundle: Bundle) -
     if said:
         raise Refusal(f"{pin['id']} at {revision[:12]}: {'; '.join(said)}")
     try:
-        to[KEY] = moved_keys(to, parsed(manifest))
+        to[KEY] = keyed.moved(to, parsed(manifest))
     except keyed.Refusal as refused:
         raise Refusal(f"{pin['id']} at {revision[:12]}: {refused}") from refused
     return to, files
-
-
-def moved_keys(pin: dict, manifest: dict) -> list[dict]:
-    """The keys a pin moved to `manifest` carries: the one the train writes for each image
-    lemonfiber builds, and those a person's pull request named for the others."""
-    owned = {service.get("id") for service in keyed.owned(manifest)}
-    named = [one for one in pin.get(KEY, []) if one.get("service") not in owned]
-    return sorted([*keyed.keys_of(pin, manifest), *named], key=lambda one: one["service"])
 
 
 def wanted(asked: tuple[str, str], carried: list[dict], pins: list[dict]) -> list[tuple[str, str]]:
@@ -891,19 +849,6 @@ def apply(asked: tuple[str, str], origin: str, carry: bool) -> int:
     return 0
 
 
-def written_keys_problems(pin: dict, manifest: dict) -> list[str]:
-    """Each key the train writes that the pin carries other than the one read from the tree
-    that built the image (F5-R17)."""
-    owned = {service.get("id") for service in keyed.owned(manifest)}
-    carried = [one for one in pin.get(KEY, []) if one.get("service") in owned]
-    read = keyed.keys_of(pin, manifest)
-    if carried == read:
-        return []
-    return [f"the pin's key for service {one['service']} is not {one['subject']}, the identity read from "
-            "the tree that built its image" for one in read if one not in carried] or [
-            "the pin carries a key for an image lemonfiber builds that the train does not write"]
-
-
 def said_pin(pin: dict) -> str:
     """A pin in one line: its id, its release where it names one, and its revision."""
     return f"{pin['id']} {pin.get('release', 'unreleased')} @ {pin['revision'][:12]}"
@@ -937,7 +882,7 @@ def offline_problems(bundle: Bundle, held: dict[str, pathlib.Path]) -> dict[str,
             found[pin["id"]] += parts.part_problems(pin, manifest, bundle.table("form"), bundle.table("profile"))
             found[pin["id"]] += parts.fenced_problems(manifest, bundle.images.get("fence"))
             found[pin["id"]] += parts.egressed_problems(manifest, bundle.images.get("egress"))
-            found[pin["id"]] += unkeyed_problems(pin, manifest)
+            found[pin["id"]] += keyed.unkeyed_problems(pin, manifest)
     complete = len(manifests) == len(bundle.pins)
     found[""] = parts.across(bundle.table("wiring"), manifests, held) if complete else []
     return found

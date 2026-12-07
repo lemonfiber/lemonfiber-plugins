@@ -18,6 +18,11 @@ revision the image was built from, so the pin's review covers it:
   full commit, and that call is the subject. None, or two different calls, is refused:
   nothing here picks between them.
 
+The rules a pin's keys are held to are here too, for `bundle.py` to apply: each in a shape
+a catalogue entry's key may take, one the train writes for every image lemonfiber builds
+that the pin's copy runs, none for a service the copy does not declare, and, held to the
+origin, each the train writes equal to the one read again from the tree that built it.
+
 Run:  python3 registry/keyed.py --self-test
 Needs: git and the network to fetch each building repository, outside the self-test.
 """
@@ -33,7 +38,11 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import check  # noqa: E402
+import entry as entries_module  # noqa: E402
 import parts  # noqa: E402
+
+#: What a bundle pin says its keys under, one table each after the pin.
+KEY = "key"
 
 #: The OIDC issuer of every GitHub Actions workflow's keyless certificate.
 ISSUER = "https://token.actions.githubusercontent.com"
@@ -170,6 +179,62 @@ def keys_of(pin: dict, manifest: dict) -> list[dict]:
     return sorted(keys, key=lambda one: one["service"])
 
 
+def rendered(name: str, keys: list[dict], quoted) -> list[str]:
+    """Each key a pin of the table `name` carries, as its own table after the pin, fields
+    aligned, each value written by `quoted`."""
+    lines = []
+    for one in keys:
+        width = max(len(field) for field in one)
+        lines += ["", f"[[{name}.{KEY}]]", *(f"{field:<{width}} = {quoted(one[field])}" for field in one)]
+    return lines
+
+
+def shape_problems(pin: dict, where: str) -> list[str]:
+    """Each key a pin carries, in a shape lemonfiber reads, as a catalogue entry's is (F5-R16)."""
+    try:
+        entries_module.keys(pin.get(KEY, []), where)
+    except entries_module.Refusal as refused:
+        return [str(refused)]
+    return []
+
+
+def unkeyed_problems(pin: dict, manifest: dict) -> list[str]:
+    """Each image lemonfiber builds that the manifest runs and the pin carries no key the train
+    writes for, and each key named for a service the manifest does not declare (F5-R17)."""
+    keys = pin.get(KEY, [])
+    said = entries_module.undeclared(pin, manifest)
+    for service in owned(manifest):
+        found = [one for one in keys if one.get("service") == service.get("id")
+                 and one.get("issuer") == ISSUER and written(one.get("subject"))]
+        if len(found) != 1:
+            said.append(
+                f"service {service.get('id')} runs {service.get('image')}, and the pin carries "
+                f"{len(found)} keys the train writes for it, not one"
+            )
+    return said
+
+
+def moved(pin: dict, manifest: dict) -> list[dict]:
+    """The keys a pin moved to `manifest` carries: the one the train writes for each image
+    lemonfiber builds, and those a person's pull request named for the others."""
+    ours = {service.get("id") for service in owned(manifest)}
+    named = [one for one in pin.get(KEY, []) if one.get("service") not in ours]
+    return sorted([*keys_of(pin, manifest), *named], key=lambda one: one["service"])
+
+
+def reread_problems(pin: dict, manifest: dict) -> list[str]:
+    """Each key the train writes that the pin carries other than the one read from the tree
+    that built the image (F5-R17)."""
+    ours = {service.get("id") for service in owned(manifest)}
+    carried = [one for one in pin.get(KEY, []) if one.get("service") in ours]
+    read = keys_of(pin, manifest)
+    if carried == read:
+        return []
+    return [f"the pin's key for service {one['service']} is not {one['subject']}, the identity read from "
+            "the tree that built its image" for one in read if one not in carried] or [
+            "the pin carries a key for an image lemonfiber builds that the train does not write"]
+
+
 def cases() -> list[tuple[str, bool, bool]]:
     """Each rule that needs no network, against the case it exists for: what, whether it
     should hold, and whether it did."""
@@ -187,23 +252,23 @@ def cases() -> list[tuple[str, bool, bool]]:
     said("a plugin whose origin is lemonfiber-<id> builds its own image",
          builder(own, "ghcr.io/lemonfiber/decline") == own["origin"])
 
-    commit, other = "1a009421a95d757a2583c613205f34c4e7aaa803", "f" * 40
+    commit, other, release_file = "1a009421a95d757a2583c613205f34c4e7aaa803", "f" * 40, "release.yml"
     release = (
         "jobs:\n  release:\n    permissions:\n      attestations: write\n"
         f"    uses: lemonfiber/spec/.github/workflows/adapter-release.yml@{commit} # v1.0.179\n"
     )
     gates = f"jobs:\n  gates:\n    uses: lemonfiber/spec/.github/workflows/gates.yml@{other}\n"
     cases = [
-        ("the one publishing call is the subject", {"release.yml": release, "gates.yml": gates},
+        ("the one publishing call is the subject", {release_file: release, "gates.yml": gates},
          f"{SPEC_WORKFLOWS}adapter-release.yml@{commit}"),
         ("a tree calling no publishing workflow is refused", {"gates.yml": gates}, None),
         ("a tree calling two different publishing workflows is refused",
-         {"release.yml": release,
+         {release_file: release,
           "image.yml": release.replace("adapter-release", "first-party-image")}, None),
         ("a call by a branch rather than a commit is not read as one",
-         {"release.yml": release.replace(commit, "main")}, None),
+         {release_file: release.replace(commit, "main")}, None),
         ("the same call in two workflows is one call",
-         {"release.yml": release, "again.yaml": release},
+         {release_file: release, "again.yaml": release},
          f"{SPEC_WORKFLOWS}adapter-release.yml@{commit}"),
     ]
     for what, workflows, wanted in cases:
