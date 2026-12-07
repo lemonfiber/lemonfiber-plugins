@@ -113,8 +113,8 @@ SHAPES = {
 }
 
 #: The images the bundle pins apart from its parts, each by the table named for its
-#: service and the registry path it is published to (ARCH-R363). A train tag moves one.
-IMAGES = {"fence": "ghcr.io/lemonfiber/fence"}
+#: service and the registry path it is published to (ARCH-R363, ARCH-R498). A train tag moves one.
+IMAGES = {"fence": "ghcr.io/lemonfiber/fence", "egress": "ghcr.io/lemonfiber/egress"}
 
 IMAGE_FIELDS = ("image", "tag", "digest")
 
@@ -857,6 +857,7 @@ def offline_problems(bundle: Bundle, held: dict[str, pathlib.Path]) -> dict[str,
             manifests[pin["id"]] = manifest
             found[pin["id"]] += parts.part_problems(pin, manifest, bundle.table("form"), bundle.table("profile"))
             found[pin["id"]] += parts.fenced_problems(manifest, bundle.images.get("fence"))
+            found[pin["id"]] += parts.egressed_problems(manifest, bundle.images.get("egress"))
     complete = len(manifests) == len(bundle.pins)
     found[""] = parts.across(bundle.table("wiring"), manifests, held) if complete else []
     return found

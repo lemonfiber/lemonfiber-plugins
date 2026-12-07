@@ -256,6 +256,15 @@ def fenced_problems(manifest: dict, fence: dict | None) -> list[str]:
             if isinstance(service.get("network"), dict) and service["network"].get("fenced") is True]
 
 
+def egressed_problems(manifest: dict, egress: dict | None) -> list[str]:
+    """Each service of a pinned plugin that declares `egress`, where the bundle pins no
+    egress image to carry it out (ARCH-R498)."""
+    if egress is not None:
+        return []
+    return [f"its service {service.get('id')!r} declares egress, and the bundle pins no [egress] image"
+            for service in services_of(manifest) if "egress" in service]
+
+
 def hostnames_of(manifest: dict) -> list[tuple[str, str]]:
     """Each label a plugin's household services are proxied at, with the service."""
     services = services_of(manifest)
