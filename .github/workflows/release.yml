@@ -14,6 +14,9 @@
 # either. The signature published is the plain ECDSA signature over the index's bytes,
 # taken out of the bundle cosign writes, and it is verified against the public half
 # before anything is published — the check lemonfiber makes on an operator's machine.
+# Signing names no transparency log, so a signature is published nowhere but on its
+# release. `registry/sign.sh` holds those commands, and the `signing` job in
+# `registry.yml` runs them on every pull request with a key made for that run.
 name: release
 on:
   push:
@@ -77,26 +80,12 @@ jobs:
             exit 1
           fi
           echo "serial ${now}, above ${was} from ${latest}"
-      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-        with:
-          cosign-release: v3.1.3
+      - uses: ./.github/actions/cosign
       - name: Sign the index, and verify what was signed
         env:
           CATALOGUE_SIGNING_KEY: ${{ secrets.CATALOGUE_SIGNING_KEY }}
           COSIGN_PASSWORD: ${{ secrets.CATALOGUE_SIGNING_PASSWORD }}
-        run: |
-          set -euo pipefail
-          if [ -z "${CATALOGUE_SIGNING_KEY}" ]; then
-            echo "::error::CATALOGUE_SIGNING_KEY is not set, and an index is never published unsigned."
-            exit 1
-          fi
-          cosign sign-blob --yes --key env://CATALOGUE_SIGNING_KEY --use-signing-config=false \
-            --bundle "$RUNNER_TEMP/index.json.bundle" index.json
-          jq -r '.messageSignature.signature' "$RUNNER_TEMP/index.json.bundle" > index.json.sig
-          cosign public-key --key env://CATALOGUE_SIGNING_KEY > "$RUNNER_TEMP/catalogue.pub"
-          base64 -d index.json.sig > "$RUNNER_TEMP/index.json.der"
-          openssl dgst -sha256 -verify "$RUNNER_TEMP/catalogue.pub" \
-            -signature "$RUNNER_TEMP/index.json.der" index.json
+        run: registry/sign.sh sign index.json "$RUNNER_TEMP/signed"
       - name: Publish the index and its signature on the tag
         env:
           GH_TOKEN: ${{ github.token }}
