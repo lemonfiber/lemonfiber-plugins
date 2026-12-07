@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""The keyless identity each image lemonfiber builds is signed as (F5-R17).
+
+The default bundle's pin of a part carries a key for each image the part runs
+(`F3-R36`), and for an image lemonfiber builds under `ghcr.io/lemonfiber/` the train
+writes it: the GitHub Actions issuer, and as the subject the workflow of
+lemonfiber/spec that published and attested the image, at the commit the building
+repository's own workflow calls it at. That is read from the repository's tree at the
+revision the image was built from, so the pin's review covers it:
+
+- `ghcr.io/lemonfiber/<id>` is built by `lemonfiber-<id>`, and every other image
+  lemonfiber builds that a plugin runs is built by the plugin's own origin (OPS-R86,
+  OPS-R93);
+- an image tagged `main-<12 hex>` was built from that commit of its repository's
+  default branch, and one tagged `X.Y.Z` from the commit its tag `vX.Y.Z` names
+  (OPS-R94);
+- the tree's workflows call exactly one of lemonfiber/spec's publishing workflows, at a
+  full commit, and that call is the subject. None, or two different calls, is refused:
+  nothing here picks between them.
+
+Run:  python3 registry/keyed.py --self-test
+Needs: git and the network to fetch each building repository, outside the self-test.
+"""
+
+from __future__ import annotations
+
+import argparse
+import pathlib
+import re
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import check  # noqa: E402
+import parts  # noqa: E402
+
+#: The OIDC issuer of every GitHub Actions workflow's keyless certificate.
+ISSUER = "https://token.actions.githubusercontent.com"
+
+#: Where a called workflow of lemonfiber/spec is, as a certificate's subject names it.
+SPEC_WORKFLOWS = "https://github.com/lemonfiber/spec/.github/workflows/"
+
+#: The workflows of lemonfiber/spec that publish an image and attest it.
+PUBLISHING = ("adapter-release.yml", "first-party-image.yml", "rust-service-release.yml")
+
+WORKFLOWS = pathlib.PurePosixPath(".github/workflows")
+
+#: One job calling a workflow of lemonfiber/spec, at a full commit.
+CALLED = re.compile(
+    r"^[ \t]*(?:-[ \t]+)?uses:[ \t]*[\"']?lemonfiber/spec/\.github/workflows/"
+    r"(?P<file>[A-Za-z0-9._-]+)@(?P<commit>[0-9a-f]{40})(?![0-9A-Za-z])",
+    re.MULTILINE,
+)
+
+#: A subject the train writes: one publishing workflow of lemonfiber/spec at a full commit.
+WRITTEN = re.compile(
+    rf"\A{re.escape(SPEC_WORKFLOWS)}(?:{'|'.join(map(re.escape, PUBLISHING))})@[0-9a-f]{{40}}\Z"
+)
+
+COMMIT_TAG = re.compile(r"\Amain-(?P<prefix>[0-9a-f]{12})\Z")
+RELEASE_TAG = re.compile(r"\A\d+\.\d+\.\d+\Z")
+
+
+class Refusal(Exception):
+    """An image whose identity cannot be read, with why."""
+
+
+def written(subject: object) -> bool:
+    """Whether `subject` is one the train writes."""
+    return isinstance(subject, str) and WRITTEN.match(subject) is not None
+
+
+def builder(pin: dict, image: str) -> str:
+    """The repository that builds `image`, which `pin`'s plugin runs."""
+    if image == f"{parts.OWN_IMAGES}{pin['id']}":
+        return f"{parts.OWN_ORIGINS}{parts.IMAGE_REPOSITORY}{pin['id']}"
+    return pin["origin"]
+
+
+def called(root: pathlib.Path) -> set[tuple[str, str]]:
+    """Each publishing workflow of lemonfiber/spec the workflows under `root` call, and the
+    commit each call names."""
+    directory = root / WORKFLOWS
+    found: set[tuple[str, str]] = set()
+    if not directory.is_dir():
+        return found
+    for path in sorted(directory.iterdir()):
+        if path.suffix not in (".yml", ".yaml") or not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        found |= {(one["file"], one["commit"]) for one in CALLED.finditer(text)
+                  if one["file"] in PUBLISHING}
+    return found
+
+
+def subject(calls: set[tuple[str, str]], where: str) -> str:
+    """The subject the one publishing call in `calls` signs as, or a refusal."""
+    if len(calls) != 1:
+        said = ", ".join(f"{file}@{commit[:12]}" for file, commit in sorted(calls)) or "none"
+        raise Refusal(
+            f"{where} calls {len(calls)} publishing workflows of lemonfiber/spec ({said}), "
+            f"and an image's identity is the one of {', '.join(PUBLISHING)} it calls"
+        )
+    ((file, commit),) = calls
+    return f"{SPEC_WORKFLOWS}{file}@{commit}"
+
+
+def built_from(origin: str, tag: str, into: pathlib.Path) -> str:
+    """The commit of `origin` an image tagged `tag` was built from, checked out into `into`."""
+    named = COMMIT_TAG.match(tag)
+    if named is not None:
+        revision = on_default_branch(origin, named["prefix"])
+    elif RELEASE_TAG.match(tag):
+        revision = f"refs/tags/v{tag}"
+    else:
+        raise Refusal(f"{origin}: tag {tag!r} is neither main-<12 hex> nor a release")
+    why = check.fetched(origin, revision, into)
+    if why is not None:
+        raise Refusal(f"{origin} at {revision}: {why}")
+    head = check.ran("git", "rev-parse", "HEAD", at=into)
+    return head.stdout.strip()
+
+
+def on_default_branch(origin: str, prefix: str) -> str:
+    """The one commit of `origin`'s default branch whose name starts with `prefix`."""
+    with tempfile.TemporaryDirectory() as box:
+        at = pathlib.Path(box)
+        for step in (
+            ("git", "init", "--quiet"),
+            ("git", "remote", "add", "origin", origin),
+            ("git", "-c", "core.hooksPath=/dev/null", "fetch", "--quiet", "--filter=tree:0",
+             "--no-tags", "origin", "HEAD"),
+        ):
+            done = check.ran(*step, at=at)
+            if done.returncode != 0:
+                said = (done.stderr or done.stdout).strip().splitlines()
+                raise Refusal(f"{origin}: its default branch could not be fetched: "
+                              f"{said[-1] if said else 'no output'}")
+        listed = check.ran("git", "rev-list", "FETCH_HEAD", at=at).stdout.split()
+    matching = [commit for commit in listed if commit.startswith(prefix)]
+    if len(matching) != 1:
+        raise Refusal(f"{origin}: {len(matching)} commits of its default branch start with {prefix}")
+    return matching[0]
+
+
+def identity(origin: str, tag: str) -> str:
+    """The subject an image `origin` built and tagged `tag` is signed as."""
+    with tempfile.TemporaryDirectory() as box:
+        root = pathlib.Path(box) / "source"
+        commit = built_from(origin, tag, root)
+        return subject(called(root), f"{origin} at {commit[:12]}")
+
+
+def owned(manifest: dict) -> list[dict]:
+    """Each service of `manifest` running an image lemonfiber builds."""
+    return parts.built_of(parts.services_of(manifest))
+
+
+def keys_of(pin: dict, manifest: dict) -> list[dict]:
+    """The key of each image lemonfiber builds that `pin`'s manifest runs, each named for
+    its service, ordered by service."""
+    asked: dict[tuple[str, str], str] = {}
+    keys = []
+    for service in owned(manifest):
+        origin, tag = builder(pin, service["image"]), str(service.get("tag"))
+        if (origin, tag) not in asked:
+            asked[origin, tag] = identity(origin, tag)
+        keys.append({"service": service["id"], "issuer": ISSUER, "subject": asked[origin, tag]})
+    return sorted(keys, key=lambda one: one["service"])
+
+
+def cases() -> list[tuple[str, bool, bool]]:
+    """Each rule that needs no network, against the case it exists for: what, whether it
+    should hold, and whether it did."""
+    found: list[tuple[str, bool, bool]] = []
+
+    def said(what: str, held: bool) -> None:
+        found.append((what, True, held))
+
+    pin = {"id": "dashy", "origin": "https://github.com/lemonfiber/plugin-dashy"}
+    said("the image of a plugin's id is built by lemonfiber-<id>",
+         builder(pin, "ghcr.io/lemonfiber/dashy") == "https://github.com/lemonfiber/lemonfiber-dashy")
+    said("any other image lemonfiber builds is built by the plugin's origin",
+         builder(pin, "ghcr.io/lemonfiber/dashy-adapter") == pin["origin"])
+    own = {"id": "decline", "origin": "https://github.com/lemonfiber/lemonfiber-decline"}
+    said("a plugin whose origin is lemonfiber-<id> builds its own image",
+         builder(own, "ghcr.io/lemonfiber/decline") == own["origin"])
+
+    commit, other = "1a009421a95d757a2583c613205f34c4e7aaa803", "f" * 40
+    release = (
+        "jobs:\n  release:\n    permissions:\n      attestations: write\n"
+        f"    uses: lemonfiber/spec/.github/workflows/adapter-release.yml@{commit} # v1.0.179\n"
+    )
+    gates = f"jobs:\n  gates:\n    uses: lemonfiber/spec/.github/workflows/gates.yml@{other}\n"
+    cases = [
+        ("the one publishing call is the subject", {"release.yml": release, "gates.yml": gates},
+         f"{SPEC_WORKFLOWS}adapter-release.yml@{commit}"),
+        ("a tree calling no publishing workflow is refused", {"gates.yml": gates}, None),
+        ("a tree calling two different publishing workflows is refused",
+         {"release.yml": release,
+          "image.yml": release.replace("adapter-release", "first-party-image")}, None),
+        ("a call by a branch rather than a commit is not read as one",
+         {"release.yml": release.replace(commit, "main")}, None),
+        ("the same call in two workflows is one call",
+         {"release.yml": release, "again.yaml": release},
+         f"{SPEC_WORKFLOWS}adapter-release.yml@{commit}"),
+    ]
+    for what, workflows, wanted in cases:
+        with tempfile.TemporaryDirectory() as box:
+            root = pathlib.Path(box)
+            (root / WORKFLOWS).mkdir(parents=True)
+            for name, text in workflows.items():
+                (root / WORKFLOWS / name).write_text(text, encoding="utf-8")
+            try:
+                got = subject(called(root), "the tree")
+            except Refusal:
+                got = None
+        said(what, got == wanted)
+
+    said("a subject the train writes is read as one",
+         written(f"{SPEC_WORKFLOWS}first-party-image.yml@{commit}"))
+    said("a subject naming another workflow, a branch or another repository is not",
+         not any(written(one) for one in (
+             f"{SPEC_WORKFLOWS}gates.yml@{commit}",
+             f"{SPEC_WORKFLOWS}adapter-release.yml@main",
+             f"https://github.com/else/spec/.github/workflows/adapter-release.yml@{commit}",
+         )))
+
+    try:
+        built_from("https://github.com/lemonfiber/plugin-dashy", "latest", pathlib.Path("unused"))
+        said("a tag that names no revision is refused", False)
+    except Refusal:
+        said("a tag that names no revision is refused", True)
+    return found
+
+
+def self_test() -> int:
+    """Each rule that needs no network, against the case it exists for."""
+    failures = 0
+    for what, expected, got in cases():
+        print(f"  {'ok  ' if expected == got else 'FAIL'} {what}")
+        failures += expected != got
+    print("\nself-test passed." if not failures else f"\n{failures} rule(s) did not hold.")
+    return 1 if failures else 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true", help="prove each rule, with no network")
+    parser.add_argument("--origin", help="the repository that built the image")
+    parser.add_argument("--tag", help="the tag the image is pinned at")
+    args = parser.parse_args()
+    if args.self_test:
+        return self_test()
+    if not args.origin or not args.tag:
+        parser.error("--origin and --tag, or --self-test")
+    try:
+        print(identity(args.origin, args.tag))
+    except Refusal as refused:
+        print(f"::error::{refused}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

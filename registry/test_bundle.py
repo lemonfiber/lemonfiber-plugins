@@ -13,6 +13,7 @@ import tempfile
 import check
 import entry as entries_module
 import index
+import keyed
 import parts
 import tree
 
@@ -58,6 +59,10 @@ fronts = "jellyfin"
 OPENING = "schema = 1\n\n"
 
 A_COMMIT = "5e3ef10f7037f6a53d5bfd2cf87ed1c69cbc4387"
+
+#: The identity every image lemonfiber builds is read as signed by in the self-test, which
+#: fetches no tree.
+SUBJECT = f"{keyed.SPEC_WORKFLOWS}adapter-release.yml@{A_COMMIT}"
 
 
 def bundle_of(*pins: dict) -> str:
@@ -483,8 +488,14 @@ replaced_by = "sabnzbd"
 """
 
 
+def keys_for(files: dict[str, bytes]) -> list[dict]:
+    """The key the train writes for each image lemonfiber builds that a tree's manifest runs."""
+    return [{"service": service["id"], "issuer": keyed.ISSUER, "subject": SUBJECT}
+            for service in sorted(keyed.owned(bundle.parsed(files["plugin.toml"])), key=lambda one: one["id"])]
+
+
 def pinned(name: str, files: dict[str, bytes], **fields: object) -> dict:
-    """A schema 2 pin for a tree, with its digests taken from it."""
+    """A schema 2 pin for a tree, with its digests and the keys the train writes taken from it."""
     pin = {
         "id": name,
         "origin": f"https://github.com/lemonfiber/plugin-{name}",
@@ -496,7 +507,8 @@ def pinned(name: str, files: dict[str, bytes], **fields: object) -> dict:
         "profile": "media",
         "last_release": "2026-01-01",
     }
-    return {**pin, **fields}
+    keys = keys_for(files)
+    return {**pin, **({"key": keys} if keys else {}), **fields}
 
 
 PINS = {
@@ -541,7 +553,7 @@ def edited(name: str, edits: dict[str, tuple[bytes, bytes]]) -> tuple[str, dict[
     for path, (old, new) in edits.items():
         trees[name][path] = trees[name].get(path, b"").replace(old, new)
     pins = dict(PINS)
-    kept = {key: value for key, value in PINS[name].items() if key not in ("manifest", "tree", "id")}
+    kept = {key: value for key, value in PINS[name].items() if key not in ("manifest", "tree", "id", "key")}
     pins[name] = pinned(name, trees[name], **kept)
     return stack_of(pins), trees
 
@@ -834,6 +846,48 @@ def tree_moves() -> list[Case]:
     ]
 
 
+def keys_held() -> list[Case]:
+    """The keys a pin carries (F5-R17): written as tables of their own, read in a shape
+    lemonfiber reads, one the train writes for each image lemonfiber builds, and moved with
+    the tree that built it."""
+    jellyfin = PINS["jellyfin"]
+    manifest = bundle.parsed(TREES["jellyfin"]["plugin.toml"])
+    upstream = {"service": "jellyfin", "issuer": keyed.ISSUER,
+                "subject": "https://github.com/jellyfin/jellyfin/.github/workflows/release.yml@refs/tags/v10.10.7"}
+
+    def with_keys(keys: list[dict]) -> str:
+        return stack_of({**PINS, "jellyfin": {**jellyfin, "key": keys}})
+
+    trained = jellyfin["key"]
+    other = [{**trained[0], "subject": f"{keyed.SPEC_WORKFLOWS}gates.yml@{A_COMMIT}"}]
+    with tempfile.TemporaryDirectory() as box:
+        source = pathlib.Path(box)
+        laid(source, {"jellyfin": TREES["jellyfin"]})
+        read = bundle.read(stack_of(PINS))
+        moved, _ = bundle.moved_tree({**jellyfin, "key": [upstream]}, "f" * 40, source / "jellyfin", read)
+    return [
+        ("a pin's keys are written as its own tables after it", True,
+         '[[plugin.key]]\nservice = "jellyfin-adapter"' in stack_of(PINS)),
+        ("a pin's keys are read back as written", True,
+         next(pin for pin in bundle.read(stack_of(PINS)).pins if pin["id"] == "jellyfin")["key"] == trained),
+        ("a pin carrying the key of each image lemonfiber builds holds", True, offline(stack_of(PINS)) == []),
+        ("a pin without the key of an image lemonfiber builds refused", True,
+         any("carries 0 keys the train writes" in line for line in offline(with_keys([])))),
+        ("a key whose subject is no publishing workflow of lemonfiber/spec refused", True,
+         any("carries 0 keys the train writes" in line for line in offline(with_keys(other)))),
+        ("a key for a service the manifest does not declare refused", True,
+         any("service 'kavita'" in line for line in offline(with_keys([*trained, {**upstream, "service": "kavita"}])))),
+        ("a key in no shape lemonfiber reads refused", True,
+         any("[[plugin.key]] 1" in line for line in offline(with_keys([{"service": "jellyfin", "pem": "x"}])))),
+        ("a move writes the key of each image lemonfiber builds and keeps those a person named", True,
+         moved["key"] == [upstream, *trained]),
+        ("a pin whose keys are the ones read from the trees that built its images holds", True,
+         bundle.written_keys_problems(jellyfin, manifest) == []),
+        ("a pin whose key is not the one read from the tree that built its image refused", True,
+         bundle.written_keys_problems({**jellyfin, "key": other}, manifest) != []),
+    ]
+
+
 def committed(origin: pathlib.Path, files: dict[str, bytes]) -> str:
     """A repository at `origin` whose default branch holds `files`, and its commit."""
     git = ("git", "-c", "user.name=self-test", "-c", "user.email=self-test@invalid",
@@ -975,9 +1029,15 @@ def self_test() -> int:
     import test_targets
 
     failures = 0
-    for what, expected, got in (*shapes(), *pairs(), *held_copies(), *moves(), *bindings(), *vector(), *escapes(),
-                                *test_stack.cases(), *fence_shapes(), *egress_shapes(), *trees_held(), *test_proxied.cases(), *tree_moves(), *tree_apply(),
-                                *test_targets.cases(), *first_pins(), *test_rolling.cases()):
+    kept, keyed.identity = keyed.identity, lambda origin, tag: SUBJECT
+    try:
+        cases = (*shapes(), *pairs(), *held_copies(), *moves(), *bindings(), *vector(), *escapes(),
+                 *test_stack.cases(), *fence_shapes(), *egress_shapes(), *trees_held(), *test_proxied.cases(),
+                 *tree_moves(), *tree_apply(), *keys_held(), *test_targets.cases(), *first_pins(),
+                 *test_rolling.cases(), *keyed.cases())
+    finally:
+        keyed.identity = kept
+    for what, expected, got in cases:
         print(f"  {'ok  ' if expected == got else 'FAIL'} {what}")
         failures += expected != got
     print("\nself-test passed." if not failures else f"\n{failures} rule(s) did not refuse.")

@@ -34,11 +34,18 @@ runs the image its `Dockerfile` builds on, at any digest, rather than
 until the first pin of the image it builds merges (ARCH-R285). Nothing from a pinned
 repository is executed (REPO-R62).
 
+At schema 2 each pin carries, as `[[plugin.key]]` or `[[offered.key]]`, one key the train
+writes for every image lemonfiber builds that its copy runs, and none naming a service the
+copy does not declare; every key is in a shape a catalogue entry's may take (F5-R16). Held
+to its origin, each key the train writes is read again from the tree that built its image
+(F5-R17, `keyed.py`).
+
 `--offline` holds the bundle and every copy to the contract with nothing fetched. The
 train runs it on the files it is about to commit.
 
 `--apply ID REVISION --origin URL` is the train's half (OPS-R86): it moves a pinned
-plugin to the revision its pin pull request merged and copies what that revision holds.
+plugin to the revision its pin pull request merged, copies what that revision holds and
+writes the key of each image lemonfiber builds that it runs.
 At schema 1 the release is the adapter service's tag; at schema 2 it is the tag of every
 image the plugin builds, and a plugin that builds no image is moved by a person's pull
 request instead. The origin is the repository asking, and has to be the one the bundle
@@ -75,6 +82,7 @@ sys.path.insert(0, str(HERE))
 import check  # noqa: E402
 import entry as entries_module  # noqa: E402
 import index  # noqa: E402
+import keyed  # noqa: E402
 import parts  # noqa: E402
 import tree  # noqa: E402
 
@@ -90,16 +98,20 @@ OFFERED_TABLE = parts.OFFERED
 
 STACK_TABLES = ("profile", "form", "wiring", "removed")
 
+#: What a pin says as tables of its own, one per item, after everything else it says.
+KEY = "key"
+
 FIELDS = {
     1: ("id", "origin", "release", "revision", "manifest", "fills"),
-    2: ("id", "origin", "release", "revision", "manifest", "tree", "fills", "stage", "profile", "last_release"),
+    2: ("id", "origin", "release", "revision", "manifest", "tree", "fills", "stage", "profile", "last_release",
+        KEY),
 }
 
-OPTIONAL = {1: (), 2: ("release",)}
+OPTIONAL = {1: (), 2: ("release", KEY)}
 
 #: What an `[[offered]]` names: a part's pin but `fills` and `stage`, since it fills nothing
 #: until the operator chooses it and nothing installs it until the operator asks (ARCH-R394).
-OFFERED_FIELDS = ("id", "origin", "release", "revision", "manifest", "tree", "profile", "last_release")
+OFFERED_FIELDS = ("id", "origin", "release", "revision", "manifest", "tree", "profile", "last_release", KEY)
 
 #: What a pin read from `[[offered]]` carries beside what it names, so every rule and move
 #: reads it as any pin: filling nothing, at its own stage.
@@ -179,13 +191,13 @@ def rendered(pins: list[dict], schema: int = 1) -> str:
 
 
 def rendered_table(name: str, fields: tuple[str, ...], pins: list[dict]) -> str:
-    """The pins of one table, each ordered by id, keys aligned."""
-    width = max(len(field) for field in fields)
+    """The pins of one table, each ordered by id, keys aligned, each followed by its keys."""
+    width = max(len(field) for field in fields if field != KEY)
     tables = []
     for pin in sorted(pins, key=lambda one: one["id"]):
         lines = [f"[[{name}]]"]
         for field in fields:
-            if field not in pin:
+            if field not in pin or field == KEY:
                 continue
             value = pin[field]
             said = (
@@ -194,8 +206,17 @@ def rendered_table(name: str, fields: tuple[str, ...], pins: list[dict]) -> str:
                 else quoted(value)
             )
             lines.append(f"{field:<{width}} = {said}")
-        tables.append("\n".join(lines) + "\n")
+        tables.append("\n".join([*lines, *rendered_keys(name, pin.get(KEY, []))]) + "\n")
     return "\n".join(tables)
+
+
+def rendered_keys(name: str, keys: list[dict]) -> list[str]:
+    """Each key a pin of `name` carries, as its own table after the pin, fields aligned."""
+    lines = []
+    for one in keys:
+        width = max(len(field) for field in one)
+        lines += ["", f"[[{name}.{KEY}]]", *(f"{field:<{width}} = {quoted(one[field])}" for field in one)]
+    return lines
 
 
 def read(text: str, file: str = BUNDLE_FILE) -> Bundle:
@@ -323,7 +344,7 @@ def one(pin: dict, file: str, schema: int = 1, table: str = TABLE) -> list[str]:
     if problems:
         return problems
     problems = pointer_problems(pin, where) + digest_problems(pin, where, schema) + fills_problems(pin, where)
-    return problems + (part_fields(pin, where) if schema == 2 else [])
+    return problems + (part_fields(pin, where) + key_problems(pin, where) if schema == 2 else [])
 
 
 def offered_one(pin: dict, where: str) -> list[str]:
@@ -334,7 +355,33 @@ def offered_one(pin: dict, where: str) -> list[str]:
                  for field in sorted(set(pin) - set(OFFERED_FIELDS))]
     if problems:
         return problems
-    return pointer_problems(pin, where) + digest_problems(pin, where, 2) + placed_fields(pin, where)
+    return (pointer_problems(pin, where) + digest_problems(pin, where, 2) + placed_fields(pin, where)
+            + key_problems(pin, where))
+
+
+def key_problems(pin: dict, where: str) -> list[str]:
+    """Each key a pin carries, in a shape lemonfiber reads, as a catalogue entry's is (F5-R16)."""
+    try:
+        entries_module.keys(pin.get(KEY, []), where)
+    except entries_module.Refusal as refused:
+        return [str(refused)]
+    return []
+
+
+def unkeyed_problems(pin: dict, manifest: dict) -> list[str]:
+    """Each image lemonfiber builds that the manifest runs and the pin carries no key the train
+    writes for, and each key named for a service the manifest does not declare (F5-R17)."""
+    keys = pin.get(KEY, [])
+    said = entries_module.undeclared(pin, manifest)
+    for service in keyed.owned(manifest):
+        written = [one for one in keys if one.get("service") == service.get("id")
+                   and one.get("issuer") == keyed.ISSUER and keyed.written(one.get("subject"))]
+        if len(written) != 1:
+            said.append(
+                f"service {service.get('id')} runs {service.get('image')}, and the pin carries "
+                f"{len(written)} keys the train writes for it, not one"
+            )
+    return said
 
 
 def pointer_problems(pin: dict, where: str) -> list[str]:
@@ -688,9 +735,16 @@ def held_to_origin(pin: dict, copy: bytes | pathlib.Path) -> tuple[bool, list[st
         differs = differing(ours, theirs)
         if differs:
             return False, differs
-        unshipped = parts.unshipped_problems(pin["id"], parsed(dict(theirs)[tree.MANIFEST]), source)
+        manifest = parsed(dict(theirs)[tree.MANIFEST])
+        unshipped = parts.unshipped_problems(pin["id"], manifest, source)
         if unshipped:
             return False, unshipped
+        try:
+            unkeyed = written_keys_problems(pin, manifest)
+        except keyed.Refusal as refused:
+            return False, [str(refused)]
+        if unkeyed:
+            return False, unkeyed
         holds, said = check.holds(source, [path for path, _ in theirs if path != tree.MANIFEST])
         return holds, ["the copy is the origin's tree at the pinned revision", *said]
 
@@ -745,7 +799,19 @@ def moved_tree(pin: dict, revision: str, source: pathlib.Path, bundle: Bundle) -
             *parts.unshipped_problems(pin["id"], parsed(manifest), source)]
     if said:
         raise Refusal(f"{pin['id']} at {revision[:12]}: {'; '.join(said)}")
+    try:
+        to[KEY] = moved_keys(to, parsed(manifest))
+    except keyed.Refusal as refused:
+        raise Refusal(f"{pin['id']} at {revision[:12]}: {refused}") from refused
     return to, files
+
+
+def moved_keys(pin: dict, manifest: dict) -> list[dict]:
+    """The keys a pin moved to `manifest` carries: the one the train writes for each image
+    lemonfiber builds, and those a person's pull request named for the others."""
+    owned = {service.get("id") for service in keyed.owned(manifest)}
+    named = [one for one in pin.get(KEY, []) if one.get("service") not in owned]
+    return sorted([*keyed.keys_of(pin, manifest), *named], key=lambda one: one["service"])
 
 
 def wanted(asked: tuple[str, str], carried: list[dict], pins: list[dict]) -> list[tuple[str, str]]:
@@ -825,6 +891,19 @@ def apply(asked: tuple[str, str], origin: str, carry: bool) -> int:
     return 0
 
 
+def written_keys_problems(pin: dict, manifest: dict) -> list[str]:
+    """Each key the train writes that the pin carries other than the one read from the tree
+    that built the image (F5-R17)."""
+    owned = {service.get("id") for service in keyed.owned(manifest)}
+    carried = [one for one in pin.get(KEY, []) if one.get("service") in owned]
+    read = keyed.keys_of(pin, manifest)
+    if carried == read:
+        return []
+    return [f"the pin's key for service {one['service']} is not {one['subject']}, the identity read from "
+            "the tree that built its image" for one in read if one not in carried] or [
+            "the pin carries a key for an image lemonfiber builds that the train does not write"]
+
+
 def said_pin(pin: dict) -> str:
     """A pin in one line: its id, its release where it names one, and its revision."""
     return f"{pin['id']} {pin.get('release', 'unreleased')} @ {pin['revision'][:12]}"
@@ -858,6 +937,7 @@ def offline_problems(bundle: Bundle, held: dict[str, pathlib.Path]) -> dict[str,
             found[pin["id"]] += parts.part_problems(pin, manifest, bundle.table("form"), bundle.table("profile"))
             found[pin["id"]] += parts.fenced_problems(manifest, bundle.images.get("fence"))
             found[pin["id"]] += parts.egressed_problems(manifest, bundle.images.get("egress"))
+            found[pin["id"]] += unkeyed_problems(pin, manifest)
     complete = len(manifests) == len(bundle.pins)
     found[""] = parts.across(bundle.table("wiring"), manifests, held) if complete else []
     return found
