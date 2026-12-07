@@ -19,9 +19,10 @@ Case = tuple[str, bool, bool]
 SUBJECT = f"{keyed.SPEC_WORKFLOWS}adapter-release.yml@5e3ef10f7037f6a53d5bfd2cf87ed1c69cbc4387"
 
 
-def keys_for(files: dict[str, bytes]) -> list[dict]:
-    """The key the train writes for each image lemonfiber builds that a tree's manifest runs."""
-    return [{"service": service["id"], "issuer": keyed.ISSUER, "subject": SUBJECT}
+def keys_for(pin: dict, files: dict[str, bytes]) -> list[dict]:
+    """The key the train writes for each image lemonfiber builds that `pin`'s tree runs."""
+    return [{"service": service["id"], "issuer": keyed.ISSUER, "subject": SUBJECT,
+             "repository": keyed.builder(pin, service["image"])}
             for service in sorted(keyed.owned(bundle.parsed(files["plugin.toml"])), key=lambda one: one["id"])]
 
 
@@ -34,13 +35,15 @@ def cases() -> list[Case]:
     jellyfin = test_bundle.PINS["jellyfin"]
     manifest = bundle.parsed(test_bundle.TREES["jellyfin"]["plugin.toml"])
     upstream = {"service": "jellyfin", "issuer": keyed.ISSUER,
-                "subject": "https://github.com/jellyfin/jellyfin/.github/workflows/release.yml@refs/tags/v10.10.7"}
+                "subject": "https://github.com/jellyfin/jellyfin/.github/workflows/release.yml@refs/tags/v10.10.7",
+                "repository": "https://github.com/jellyfin/jellyfin"}
 
     def with_keys(keys: list[dict]) -> str:
         return test_bundle.stack_of({**test_bundle.PINS, "jellyfin": {**jellyfin, "key": keys}})
 
     trained = jellyfin["key"]
     other = [{**trained[0], "subject": f"{keyed.SPEC_WORKFLOWS}gates.yml@{test_bundle.A_COMMIT}"}]
+    elsewhere = [{**trained[0], "repository": "https://github.com/someone/else"}]
     with tempfile.TemporaryDirectory() as box:
         source = pathlib.Path(box)
         test_bundle.laid(source, {"jellyfin": test_bundle.TREES["jellyfin"]})
@@ -48,7 +51,7 @@ def cases() -> list[Case]:
         moved, _ = bundle.moved_tree({**jellyfin, "key": [upstream]}, "f" * 40, source / "jellyfin", read)
     return [
         ("a pin's keys are written as its own tables after it", True,
-         '[[plugin.key]]\nservice = "jellyfin-adapter"' in test_bundle.stack_of(test_bundle.PINS)),
+         '[[plugin.key]]\nservice    = "jellyfin-adapter"' in test_bundle.stack_of(test_bundle.PINS)),
         ("a pin's keys are read back as written", True,
          next(pin for pin in bundle.read(test_bundle.stack_of(test_bundle.PINS)).pins if pin["id"] == "jellyfin")["key"] == trained),
         ("a pin carrying the key of each image lemonfiber builds holds", True, test_bundle.offline(test_bundle.stack_of(test_bundle.PINS)) == []),
@@ -56,6 +59,12 @@ def cases() -> list[Case]:
          any("carries 0 keys the train writes" in line for line in test_bundle.offline(with_keys([])))),
         ("a key whose subject is no publishing workflow of lemonfiber/spec refused", True,
          any("carries 0 keys the train writes" in line for line in test_bundle.offline(with_keys(other)))),
+        ("a key whose repository is not the one that builds the image refused", True,
+         any("carries 0 keys the train writes" in line for line in test_bundle.offline(with_keys(elsewhere)))),
+        ("a pin whose key names another repository than the one read refused", True,
+         keyed.reread_problems({**jellyfin, "key": elsewhere}, manifest) != []),
+        ("a key the train writes names the repository that builds the image", True,
+         all(one["repository"] == keyed.builder(jellyfin, "ghcr.io/lemonfiber/plugin-jellyfin") for one in trained)),
         ("a key for a service the manifest does not declare refused", True,
          any("service 'kavita'" in line for line in test_bundle.offline(with_keys([*trained, {**upstream, "service": "kavita"}])))),
         ("a key in no shape lemonfiber reads refused", True,

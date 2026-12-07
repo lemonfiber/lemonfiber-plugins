@@ -93,6 +93,43 @@ def template_targets() -> list[Case]:
     return cases
 
 
+def links_refused() -> list[Case]:
+    """A fetched revision whose `plugin.toml` or `targets.toml` is a symbolic link is
+    refused rather than read where the link points."""
+    plugin = {"origin": "https://github.com/lemonfiber/plugin-komga", "revision": A_COMMIT}
+    cases: list[Case] = []
+    kept = check.fetched
+    with tempfile.TemporaryDirectory() as box:
+        outside = pathlib.Path(box) / "outside"
+        outside.mkdir()
+        (outside / "plugin.toml").write_text("schema_version = 1\n", encoding="utf-8")
+        (outside / "targets.toml").write_text('lemonfiber = "0.16.0"\n', encoding="utf-8")
+
+        def linking(*names: str):
+            def laid(origin: str, revision: str, into: pathlib.Path) -> None:
+                into.mkdir(parents=True)
+                for name in ("plugin.toml", "targets.toml"):
+                    if name in names:
+                        (into / name).symlink_to(outside / name)
+                    else:
+                        (into / name).write_text((outside / name).read_text(encoding="utf-8"), encoding="utf-8")
+            return laid
+
+        try:
+            check.fetched = linking("plugin.toml")
+            held, said = check.one(plugin)
+            refused = "the revision named has no plugin.toml that can be read: plugin.toml is outside the tree"
+            cases.append(("a plugin.toml reached through a symbolic link refused", True,
+                          not held and said == [refused]))
+            check.fetched = linking("targets.toml")
+            held, said = check.one(plugin, its_own=True)
+            cases.append(("the template's targets.toml reached through a symbolic link refused", True,
+                          not held and said == ["the revision named has no targets.toml at its root"]))
+        finally:
+            check.fetched = kept
+    return cases
+
+
 def cases() -> list[Case]:
     """Every case this module holds."""
-    return [*target_shapes(), *template_targets()]
+    return [*target_shapes(), *template_targets(), *links_refused()]

@@ -13,8 +13,8 @@ this names.
 
 The one thing an entry says about the plugin itself is who signs its pinned images
 (`F5-R16`): each `[[plugin.key]]` names the service whose image it signs, and is a
-P-256 public key as SPKI PEM or a Sigstore keyless identity as the OIDC issuer and the
-subject its certificate names. lemonfiber checks each pinned image against the keys
+P-256 public key as SPKI PEM or a Sigstore keyless identity as the OIDC issuer, the
+subject its certificate names and the source repository it names the build as running in. lemonfiber checks each pinned image against the keys
 named for its service at install, and trusts them only from the index
 the catalogue signs (`F5-R17`), so a key lemonfiber cannot read is refused here, by entry
 and by key, rather than found unreadable on an operator's machine.
@@ -49,7 +49,7 @@ OPTIONAL = ("note", "key")
 #: lemonfiber reads.
 SERVICE = "service"
 PEM = ("pem",)
-IDENTITY = ("issuer", "subject")
+IDENTITY = ("issuer", "repository", "subject")
 
 #: What an SPKI-wrapped P-256 public key carries before its point, as lemonfiber's
 #: `P256_SPKI_PREFIX` holds it, and the length of the uncompressed point after it.
@@ -157,7 +157,7 @@ def keys(named: object, file: str) -> None:
         if said == PEM:
             pem(one["pem"], where)
         elif said == IDENTITY:
-            identity(one["issuer"], one["subject"], where)
+            identity(one["issuer"], one["subject"], one["repository"], where)
         else:
             raise Refusal(
                 f"{where} says {', '.join(said) or 'nothing'}; a key is either "
@@ -187,12 +187,29 @@ def pem(armoured: object, where: str) -> None:
         )
 
 
-def identity(issuer: object, subject: object, where: str) -> None:
-    """A keyless identity: an https OIDC issuer and the subject its certificate names."""
+def identity(issuer: object, subject: object, source: object, where: str) -> None:
+    """A keyless identity: an https OIDC issuer, the subject its certificate names, and the
+    https repository its certificate names the build as running in, written as the
+    certificate writes it, with no trailing slash or `.git`."""
     if not isinstance(issuer, str) or urlsplit(issuer).scheme != "https" or not urlsplit(issuer).netloc:
         raise Refusal(f"{where}: issuer {issuer!r} is not an https URL")
     if not isinstance(subject, str) or not subject or subject != subject.strip():
         raise Refusal(f"{where}: subject {subject!r} names no one")
+    split = urlsplit(source) if isinstance(source, str) else None
+    if (
+        split is None
+        or split.scheme != "https"
+        or not split.netloc
+        or split.path.strip("/") == ""
+        or split.query
+        or split.fragment
+        or source != repository(source)
+        or source != source.strip()
+    ):
+        raise Refusal(
+            f"{where}: repository {source!r} is not an https repository address as a "
+            "certificate names it, with no trailing slash or .git"
+        )
 
 
 def undeclared(plugin: dict, manifest: dict) -> list[str]:
@@ -292,6 +309,7 @@ pem     = """{TEST_PEM}"""
 service = "komga"
 issuer  = "https://token.actions.githubusercontent.com"
 subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/release.yml@refs/heads/main"
+repository = "https://github.com/lemonfiber/plugin-komga"
 '''
 
 #: The file the good entry is registered in: named for the id it registers.
@@ -309,11 +327,23 @@ def key_refusals() -> int:
          "[plugin].key must be [[plugin.key]] tables"),
         ("a key saying both a pem and an identity refused",
          KEYED.replace('[[plugin.key]]\nservice = "komga"\nissuer', "issuer", 1),
-         "[[plugin.key]] 1 says issuer, pem, subject"),
+         "[[plugin.key]] 1 says issuer, pem, repository, subject"),
         ("a key with an issuer and no subject refused",
          KEYED.replace('subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/'
                        'release.yml@refs/heads/main"\n', ""),
-         "[[plugin.key]] 2 says issuer;"),
+         "[[plugin.key]] 2 says issuer, repository;"),
+        ("a key with an issuer and a subject and no repository refused",
+         KEYED.replace('repository = "https://github.com/lemonfiber/plugin-komga"\n', ""),
+         "[[plugin.key]] 2 says issuer, subject;"),
+        ("a repository that is not https refused",
+         KEYED.replace('repository = "https://', 'repository = "http://'),
+         "[[plugin.key]] 2: repository 'http://github.com/lemonfiber/plugin-komga' is not"),
+        ("a repository written with .git refused",
+         KEYED.replace('plugin-komga"\n', 'plugin-komga.git"\n'),
+         "[[plugin.key]] 2: repository 'https://github.com/lemonfiber/plugin-komga.git' is not"),
+        ("a repository naming only a host refused",
+         KEYED.replace('repository = "https://github.com/lemonfiber/plugin-komga"', 'repository = "https://github.com"'),
+         "[[plugin.key]] 2: repository 'https://github.com' is not"),
         ("a key saying nothing lemonfiber reads refused",
          GOOD + '\n[[plugin.key]]\nservice = "komga"\nfingerprint = "abc"\n',
          "[[plugin.key]] 1 says fingerprint;"),
