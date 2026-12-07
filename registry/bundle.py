@@ -34,11 +34,18 @@ runs the image its `Dockerfile` builds on, at any digest, rather than
 until the first pin of the image it builds merges (ARCH-R285). Nothing from a pinned
 repository is executed (REPO-R62).
 
+At schema 2 each pin carries, as `[[plugin.key]]` or `[[offered.key]]`, one key the train
+writes for every image lemonfiber builds that its copy runs, and none naming a service the
+copy does not declare; every key is in a shape a catalogue entry's may take (F5-R16). Held
+to its origin, each key the train writes is read again from the tree that built its image
+(F5-R17, `keyed.py`).
+
 `--offline` holds the bundle and every copy to the contract with nothing fetched. The
 train runs it on the files it is about to commit.
 
 `--apply ID REVISION --origin URL` is the train's half (OPS-R86): it moves a pinned
-plugin to the revision its pin pull request merged and copies what that revision holds.
+plugin to the revision its pin pull request merged, copies what that revision holds and
+writes the key of each image lemonfiber builds that it runs.
 At schema 1 the release is the adapter service's tag; at schema 2 it is the tag of every
 image the plugin builds, and a plugin that builds no image is moved by a person's pull
 request instead. The origin is the repository asking, and has to be the one the bundle
@@ -75,6 +82,7 @@ sys.path.insert(0, str(HERE))
 import check  # noqa: E402
 import entry as entries_module  # noqa: E402
 import index  # noqa: E402
+import keyed  # noqa: E402
 import parts  # noqa: E402
 import tree  # noqa: E402
 
@@ -90,16 +98,20 @@ OFFERED_TABLE = parts.OFFERED
 
 STACK_TABLES = ("profile", "form", "wiring", "removed")
 
+#: What a pin says as tables of its own, one per item, after everything else it says.
+KEY = keyed.KEY
+
 FIELDS = {
     1: ("id", "origin", "release", "revision", "manifest", "fills"),
-    2: ("id", "origin", "release", "revision", "manifest", "tree", "fills", "stage", "profile", "last_release"),
+    2: ("id", "origin", "release", "revision", "manifest", "tree", "fills", "stage", "profile", "last_release",
+        KEY),
 }
 
-OPTIONAL = {1: (), 2: ("release",)}
+OPTIONAL = {1: (), 2: ("release", KEY)}
 
 #: What an `[[offered]]` names: a part's pin but `fills` and `stage`, since it fills nothing
 #: until the operator chooses it and nothing installs it until the operator asks (ARCH-R394).
-OFFERED_FIELDS = ("id", "origin", "release", "revision", "manifest", "tree", "profile", "last_release")
+OFFERED_FIELDS = ("id", "origin", "release", "revision", "manifest", "tree", "profile", "last_release", KEY)
 
 #: What a pin read from `[[offered]]` carries beside what it names, so every rule and move
 #: reads it as any pin: filling nothing, at its own stage.
@@ -179,13 +191,13 @@ def rendered(pins: list[dict], schema: int = 1) -> str:
 
 
 def rendered_table(name: str, fields: tuple[str, ...], pins: list[dict]) -> str:
-    """The pins of one table, each ordered by id, keys aligned."""
-    width = max(len(field) for field in fields)
+    """The pins of one table, each ordered by id, keys aligned, each followed by its keys."""
+    width = max(len(field) for field in fields if field != KEY)
     tables = []
     for pin in sorted(pins, key=lambda one: one["id"]):
         lines = [f"[[{name}]]"]
         for field in fields:
-            if field not in pin:
+            if field not in pin or field == KEY:
                 continue
             value = pin[field]
             said = (
@@ -194,7 +206,7 @@ def rendered_table(name: str, fields: tuple[str, ...], pins: list[dict]) -> str:
                 else quoted(value)
             )
             lines.append(f"{field:<{width}} = {said}")
-        tables.append("\n".join(lines) + "\n")
+        tables.append("\n".join([*lines, *keyed.rendered(name, pin.get(KEY, []), quoted)]) + "\n")
     return "\n".join(tables)
 
 
@@ -323,7 +335,7 @@ def one(pin: dict, file: str, schema: int = 1, table: str = TABLE) -> list[str]:
     if problems:
         return problems
     problems = pointer_problems(pin, where) + digest_problems(pin, where, schema) + fills_problems(pin, where)
-    return problems + (part_fields(pin, where) if schema == 2 else [])
+    return problems + (part_fields(pin, where) + keyed.shape_problems(pin, where) if schema == 2 else [])
 
 
 def offered_one(pin: dict, where: str) -> list[str]:
@@ -334,7 +346,8 @@ def offered_one(pin: dict, where: str) -> list[str]:
                  for field in sorted(set(pin) - set(OFFERED_FIELDS))]
     if problems:
         return problems
-    return pointer_problems(pin, where) + digest_problems(pin, where, 2) + placed_fields(pin, where)
+    return (pointer_problems(pin, where) + digest_problems(pin, where, 2) + placed_fields(pin, where)
+            + keyed.shape_problems(pin, where))
 
 
 def pointer_problems(pin: dict, where: str) -> list[str]:
@@ -688,9 +701,16 @@ def held_to_origin(pin: dict, copy: bytes | pathlib.Path) -> tuple[bool, list[st
         differs = differing(ours, theirs)
         if differs:
             return False, differs
-        unshipped = parts.unshipped_problems(pin["id"], parsed(dict(theirs)[tree.MANIFEST]), source)
+        manifest = parsed(dict(theirs)[tree.MANIFEST])
+        unshipped = parts.unshipped_problems(pin["id"], manifest, source)
         if unshipped:
             return False, unshipped
+        try:
+            unkeyed = keyed.reread_problems(pin, manifest)
+        except keyed.Refusal as refused:
+            return False, [str(refused)]
+        if unkeyed:
+            return False, unkeyed
         holds, said = check.holds(source, [path for path, _ in theirs if path != tree.MANIFEST])
         return holds, ["the copy is the origin's tree at the pinned revision", *said]
 
@@ -745,6 +765,10 @@ def moved_tree(pin: dict, revision: str, source: pathlib.Path, bundle: Bundle) -
             *parts.unshipped_problems(pin["id"], parsed(manifest), source)]
     if said:
         raise Refusal(f"{pin['id']} at {revision[:12]}: {'; '.join(said)}")
+    try:
+        to[KEY] = keyed.moved(to, parsed(manifest))
+    except keyed.Refusal as refused:
+        raise Refusal(f"{pin['id']} at {revision[:12]}: {refused}") from refused
     return to, files
 
 
@@ -858,6 +882,7 @@ def offline_problems(bundle: Bundle, held: dict[str, pathlib.Path]) -> dict[str,
             found[pin["id"]] += parts.part_problems(pin, manifest, bundle.table("form"), bundle.table("profile"))
             found[pin["id"]] += parts.fenced_problems(manifest, bundle.images.get("fence"))
             found[pin["id"]] += parts.egressed_problems(manifest, bundle.images.get("egress"))
+            found[pin["id"]] += keyed.unkeyed_problems(pin, manifest)
     complete = len(manifests) == len(bundle.pins)
     found[""] = parts.across(bundle.table("wiring"), manifests, held) if complete else []
     return found

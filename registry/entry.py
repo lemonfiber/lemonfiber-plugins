@@ -12,9 +12,10 @@ the plugin. What the plugin declares is checked by `check.py`, against the revis
 this names.
 
 The one thing an entry says about the plugin itself is who signs its pinned images
-(`F5-R16`): each `[[plugin.key]]` is a P-256 public key as SPKI PEM, or a Sigstore
-keyless identity as the OIDC issuer and the subject its certificate names. lemonfiber
-checks every pinned image against them at install, and trusts them only from the index
+(`F5-R16`): each `[[plugin.key]]` names the service whose image it signs, and is a
+P-256 public key as SPKI PEM or a Sigstore keyless identity as the OIDC issuer and the
+subject its certificate names. lemonfiber checks each pinned image against the keys
+named for its service at install, and trusts them only from the index
 the catalogue signs (`F5-R17`), so a key lemonfiber cannot read is refused here, by entry
 and by key, rather than found unreadable on an operator's machine.
 
@@ -44,7 +45,9 @@ SCHEMA = 1
 REQUIRED = ("id", "origin", "revision")
 OPTIONAL = ("note", "key")
 
-#: What one `[[plugin.key]]` says, in each of the two shapes lemonfiber reads.
+#: What one `[[plugin.key]]` says beside the service it names, in each of the two shapes
+#: lemonfiber reads.
+SERVICE = "service"
 PEM = ("pem",)
 IDENTITY = ("issuer", "subject")
 
@@ -141,12 +144,16 @@ def revision(commit: object, file: str) -> None:
 
 
 def keys(named: object, file: str) -> None:
-    """Who signs the plugin's pinned images, each one in a shape lemonfiber reads."""
+    """Who signs the plugin's pinned images, each one named for a service and in a shape
+    lemonfiber reads."""
     if not isinstance(named, list) or not all(isinstance(one, dict) for one in named):
         raise Refusal(f"{file}: [plugin].key must be [[plugin.key]] tables")
     for number, one in enumerate(named, start=1):
         where = f"{file}: [[plugin.key]] {number}"
-        said = tuple(sorted(one))
+        service = one.get(SERVICE)
+        if not isinstance(service, str) or ID.match(service) is None:
+            raise Refusal(f"{where}: service {service!r} is not the id of a service")
+        said = tuple(sorted(set(one) - {SERVICE}))
         if said == PEM:
             pem(one["pem"], where)
         elif said == IDENTITY:
@@ -186,6 +193,21 @@ def identity(issuer: object, subject: object, where: str) -> None:
         raise Refusal(f"{where}: issuer {issuer!r} is not an https URL")
     if not isinstance(subject, str) or not subject or subject != subject.strip():
         raise Refusal(f"{where}: subject {subject!r} names no one")
+
+
+def undeclared(plugin: dict, manifest: dict) -> list[str]:
+    """Each key `plugin`'s entry or pin names for a service its `manifest` does not declare.
+
+    lemonfiber refuses such an install (`F3-R36`); this says so before a reviewer reads
+    the entry, against the manifest at the revision the entry names."""
+    services = manifest.get("service", [])
+    declared = {one.get("id") for one in services if isinstance(one, dict)} if isinstance(services, list) else set()
+    return [
+        f"[[plugin.key]] {number} is named for service {one.get(SERVICE)!r}, which the "
+        "manifest does not declare"
+        for number, one in enumerate(plugin.get("key", []), start=1)
+        if one.get(SERVICE) not in declared
+    ]
 
 
 def repository(where: str) -> str:
@@ -263,9 +285,11 @@ EsT4J3k1qxjWeMbgpPKugn2qE2lI728n
 #: The good entry, naming one key in each shape.
 KEYED = GOOD + f'''
 [[plugin.key]]
-pem = """{TEST_PEM}"""
+service = "komga"
+pem     = """{TEST_PEM}"""
 
 [[plugin.key]]
+service = "komga"
 issuer  = "https://token.actions.githubusercontent.com"
 subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/release.yml@refs/heads/main"
 '''
@@ -284,14 +308,20 @@ def key_refusals() -> int:
         ("a key given as a string refused", GOOD + 'key = "anything"\n',
          "[plugin].key must be [[plugin.key]] tables"),
         ("a key saying both a pem and an identity refused",
-         KEYED.replace("[[plugin.key]]\nissuer", "issuer", 1),
+         KEYED.replace('[[plugin.key]]\nservice = "komga"\nissuer', "issuer", 1),
          "[[plugin.key]] 1 says issuer, pem, subject"),
         ("a key with an issuer and no subject refused",
          KEYED.replace('subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/'
                        'release.yml@refs/heads/main"\n', ""),
          "[[plugin.key]] 2 says issuer;"),
         ("a key saying nothing lemonfiber reads refused",
-         GOOD + '\n[[plugin.key]]\nfingerprint = "abc"\n', "[[plugin.key]] 1 says fingerprint;"),
+         GOOD + '\n[[plugin.key]]\nservice = "komga"\nfingerprint = "abc"\n',
+         "[[plugin.key]] 1 says fingerprint;"),
+        ("a key naming no service refused", KEYED.replace('service = "komga"\npem', "pem", 1),
+         "[[plugin.key]] 1: service None is not the id of a service"),
+        ("a key naming a service by no id refused",
+         KEYED.replace('service = "komga"\npem', 'service = "Komga"\npem', 1),
+         "[[plugin.key]] 1: service 'Komga' is not the id of a service"),
         ("a pem that is no PEM block refused", KEYED.replace("-----BEGIN PUBLIC KEY-----", ""),
          "[[plugin.key]] 1: pem is not a PEM block"),
         ("a pem whose base64 does not decode refused", KEYED.replace("MFkwEwYH", "MFkw!wYH"),
@@ -371,6 +401,21 @@ def self_test() -> int:
             failures += 1
 
     failures += key_refusals()
+
+    keyed = tomllib.loads(KEYED)["plugin"]
+    serving = '[[service]]\nid = "komga"\n'
+    for what, manifest, wanted in [
+        ("a key named for a service the manifest declares holds", serving, []),
+        ("a key named for a service the manifest does not declare refused",
+         serving.replace('"komga"', '"kavita"'),
+         [f"[[plugin.key]] {number} is named for service 'komga', which the manifest does "
+          "not declare" for number in (1, 2)]),
+    ]:
+        if undeclared(keyed, tomllib.loads(manifest)) == wanted:
+            print(f"  ok   {what}")
+        else:
+            print(f"  FAIL {what}: {undeclared(keyed, tomllib.loads(manifest))}")
+            failures += 1
 
     twice = [
         {"id": "komga", "origin": "https://github.com/lemonfiber/plugin-komga", "revision": "a" * 40},

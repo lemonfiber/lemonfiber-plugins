@@ -28,6 +28,14 @@
 #   profile       the profile every service of the plugin sits in.
 #   last_release  the upstream's latest release, YYYY-MM-DD.
 #
+# Each [[plugin.key]] after a pin is a key one of its images is signed with, naming
+# the `service` that runs the image and, as a catalogue entry's key does, a `pem` or
+# an `issuer` and a `subject` (F5-R16). Every image lemonfiber builds has one, written
+# by the train: the GitHub Actions issuer, and the publishing workflow of
+# lemonfiber/spec that the tree building the image calls, at the revision the image
+# was built from (F5-R17, registry/keyed.py). An [[offered]] carries its keys as
+# [[offered.key]].
+#
 # One [[offered]] table per first-party plugin the stack does not ship, after every
 # [[plugin]], ordered by id: a second filler of a capability a part fills, or a service
 # the stack runs beside its parts and fills nothing, installed only where the operator
@@ -36,8 +44,8 @@
 # `stage` (ARCH-R394). One in a beside profile names every form in `[plugin].forms`
 # (ARCH-R410). bundle/plugins/<id>/ holds its tree as it does a part's.
 #
-# The train moves `release`, `revision`, `manifest`, `tree` and the copy of a plugin
-# that builds an image (OPS-R86). A plugin that builds none, and every other field,
+# The train moves `release`, `revision`, `manifest`, `tree`, the keys it writes and
+# the copy of a plugin that builds an image (OPS-R86). A plugin that builds none, and every other field,
 # moves by a person's pull request. registry/bundle.py holds every copy to its origin
 # at the pinned revision (REPO-R92).
 
@@ -263,6 +271,11 @@ stage        = "installed"
 profile      = "media"
 last_release = "2026-09-29"
 
+[[plugin.key]]
+service = "audiobookshelf-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "bazarr"
 origin       = "https://github.com/lemonfiber/plugin-bazarr"
@@ -274,6 +287,11 @@ fills        = ["subtitles.fetch"]
 stage        = "installed"
 profile      = "subs"
 last_release = "2026-09-26"
+
+[[plugin.key]]
+service = "bazarr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[plugin]]
 id           = "bindery"
@@ -287,6 +305,11 @@ stage        = "installed"
 profile      = "books"
 last_release = "2026-11-16"
 
+[[plugin.key]]
+service = "bindery-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "caddy"
 origin       = "https://github.com/lemonfiber/plugin-caddy"
@@ -298,6 +321,16 @@ fills        = ["proxy.front"]
 stage        = "installed"
 profile      = "proxy"
 last_release = "2026-10-03"
+
+[[plugin.key]]
+service = "caddy"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@f2e2e10e62eb207d07cce8f3d9deb1336ad53e5f"
+
+[[plugin.key]]
+service = "caddy-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[plugin]]
 id           = "calibre-web-automated"
@@ -311,6 +344,11 @@ stage        = "installed"
 profile      = "media"
 last_release = "2026-02-04"
 
+[[plugin.key]]
+service = "calibre-web-automated-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "decline"
 origin       = "https://github.com/lemonfiber/lemonfiber-decline"
@@ -323,6 +361,11 @@ stage        = "installed"
 profile      = "media"
 last_release = "2026-10-06"
 
+[[plugin.key]]
+service = "decline"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "door"
 origin       = "https://github.com/lemonfiber/plugin-door"
@@ -333,6 +376,11 @@ fills        = ["stream.guard"]
 stage        = "installed"
 profile      = "media"
 last_release = "2026-10-03"
+
+[[plugin.key]]
+service = "door"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@d5edfb9b4e961857c8e2b9212413907ad086aba6"
 
 [[plugin]]
 id           = "flaresolverr"
@@ -346,6 +394,11 @@ stage        = "installed"
 profile      = "search"
 last_release = "2026-09-12"
 
+[[plugin.key]]
+service = "flaresolverr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "gluetun"
 origin       = "https://github.com/lemonfiber/plugin-gluetun"
@@ -357,6 +410,11 @@ fills        = ["network.egress-guard"]
 stage        = "installed"
 profile      = "torrent"
 last_release = "2026-07-30"
+
+[[plugin.key]]
+service = "gluetun-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[plugin]]
 id           = "homepage"
@@ -370,6 +428,11 @@ stage        = "installed"
 profile      = "dash"
 last_release = "2026-09-17"
 
+[[plugin.key]]
+service = "homepage-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "jellyfin"
 origin       = "https://github.com/lemonfiber/plugin-jellyfin"
@@ -381,6 +444,11 @@ fills        = ["identity.source", "media.serve"]
 stage        = "installed"
 profile      = "media"
 last_release = "2026-09-15"
+
+[[plugin.key]]
+service = "jellyfin-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[plugin]]
 id           = "lidarr"
@@ -394,6 +462,11 @@ stage        = "installed"
 profile      = "music"
 last_release = "2026-10-26"
 
+[[plugin.key]]
+service = "lidarr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "navidrome"
 origin       = "https://github.com/lemonfiber/plugin-navidrome"
@@ -405,6 +478,11 @@ fills        = ["media.serve"]
 stage        = "installed"
 profile      = "media"
 last_release = "2026-09-24"
+
+[[plugin.key]]
+service = "navidrome-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[plugin]]
 id           = "nzbhydra2"
@@ -418,6 +496,11 @@ stage        = "installed"
 profile      = "search"
 last_release = "2026-09-24"
 
+[[plugin.key]]
+service = "nzbhydra2-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "prowlarr"
 origin       = "https://github.com/lemonfiber/plugin-prowlarr"
@@ -429,6 +512,11 @@ fills        = ["indexer.search"]
 stage        = "installed"
 profile      = "search"
 last_release = "2026-09-16"
+
+[[plugin.key]]
+service = "prowlarr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[plugin]]
 id           = "qbittorrent"
@@ -442,6 +530,11 @@ stage        = "installed"
 profile      = "torrent"
 last_release = "2026-09-28"
 
+[[plugin.key]]
+service = "qbittorrent-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "radarr"
 origin       = "https://github.com/lemonfiber/plugin-radarr"
@@ -454,6 +547,11 @@ stage        = "installed"
 profile      = "movies"
 last_release = "2026-11-16"
 
+[[plugin.key]]
+service = "radarr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "recyclarr"
 origin       = "https://github.com/lemonfiber/plugin-recyclarr"
@@ -464,6 +562,11 @@ fills        = ["quality.sync"]
 stage        = "installed"
 profile      = "tuning"
 last_release = "2026-10-05"
+
+[[plugin.key]]
+service = "recyclarr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@9fbdf17326037d0799ff0e3589aff3bc2152f14f"
 
 [[plugin]]
 id           = "request-gate"
@@ -477,6 +580,16 @@ stage        = "installed"
 profile      = "media"
 last_release = "2026-10-06"
 
+[[plugin.key]]
+service = "request-gate"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
+[[plugin.key]]
+service = "request-gate-egress"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "sabnzbd"
 origin       = "https://github.com/lemonfiber/plugin-sabnzbd"
@@ -488,6 +601,11 @@ fills        = ["download.usenet"]
 stage        = "installed"
 profile      = "usenet"
 last_release = "2026-09-08"
+
+[[plugin.key]]
+service = "sabnzbd-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[plugin]]
 id           = "seerr"
@@ -501,6 +619,11 @@ stage        = "installed"
 profile      = "media"
 last_release = "2026-09-28"
 
+[[plugin.key]]
+service = "seerr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[plugin]]
 id           = "sonarr"
 origin       = "https://github.com/lemonfiber/plugin-sonarr"
@@ -512,6 +635,11 @@ fills        = ["library.curate"]
 stage        = "installed"
 profile      = "tv"
 last_release = "2026-09-16"
+
+[[plugin.key]]
+service = "sonarr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[plugin]]
 id           = "unpackerr"
@@ -525,6 +653,11 @@ stage        = "installed"
 profile      = "tuning"
 last_release = "2026-08-31"
 
+[[plugin.key]]
+service = "unpackerr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[offered]]
 id           = "byparr"
 origin       = "https://github.com/lemonfiber/plugin-byparr"
@@ -534,6 +667,11 @@ manifest     = "sha256:cc0498237895bdc895557c9d1bba44e7e027d2e9bc0421a55bd2abf9c
 tree         = "sha256:1de405c166ab3173fba83943fc51f6c0184cf471f964e47843bd8c6146746313"
 profile      = "search"
 last_release = "2026-11-05"
+
+[[offered.key]]
+service = "byparr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[offered]]
 id           = "configarr"
@@ -545,6 +683,11 @@ tree         = "sha256:2a43a8b1bf1e7aefe3965400874e0d8ba7659a7512c6a7c1e9aed6354
 profile      = "tuning"
 last_release = "2026-11-16"
 
+[[offered.key]]
+service = "configarr-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[offered]]
 id           = "dashy"
 origin       = "https://github.com/lemonfiber/plugin-dashy"
@@ -554,6 +697,16 @@ manifest     = "sha256:ae9dd9a696457f107c2e98618c2b04b3b4352c9deecfe99f33fc1acd6
 tree         = "sha256:deb0d698cb5a9a2491d433039cf93effa3001ad7eb828e44c084cc1b6becd052"
 profile      = "dash"
 last_release = "2026-11-16"
+
+[[offered.key]]
+service = "dashy"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@78d7743326c172dddf785fdb028baea278a8eed5"
+
+[[offered.key]]
+service = "dashy-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[offered]]
 id           = "emby"
@@ -565,6 +718,11 @@ tree         = "sha256:4f0240e891540a5e4276ecb2aa7bfcba3d6df6ed8e0dfda344282eabd
 profile      = "media"
 last_release = "2026-10-20"
 
+[[offered.key]]
+service = "emby-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[offered]]
 id           = "medusa"
 origin       = "https://github.com/lemonfiber/plugin-medusa"
@@ -574,6 +732,16 @@ manifest     = "sha256:27f1b81723eba96862d81b6d560ea4993da95a415bdcb0075f7c7bca4
 tree         = "sha256:df6ae11d8bb57e7ff4710429ba501b98fc942af5aa238fa8047aafab2d880c6b"
 profile      = "tv"
 last_release = "2026-10-18"
+
+[[offered.key]]
+service = "medusa"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
+[[offered.key]]
+service = "medusa-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
 
 [[offered]]
 id           = "ntfy"
@@ -594,6 +762,11 @@ tree         = "sha256:337473cb725c791e55610975b5be0bf5cc330400451f98d825bd32e67
 profile      = "usenet"
 last_release = "2026-08-27"
 
+[[offered.key]]
+service = "nzbget-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[offered]]
 id           = "traefik"
 origin       = "https://github.com/lemonfiber/plugin-traefik"
@@ -604,6 +777,11 @@ tree         = "sha256:01b02d285a50c9b206b7f4cba198b8b68ed8540207f08592e60391c11
 profile      = "proxy"
 last_release = "2026-11-13"
 
+[[offered.key]]
+service = "traefik-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+
 [[offered]]
 id           = "transmission"
 origin       = "https://github.com/lemonfiber/plugin-transmission"
@@ -613,3 +791,8 @@ manifest     = "sha256:231553354ff9c5229f09be211438afb4894c44daa1fbfac56ec0f1e70
 tree         = "sha256:add95ffb325c6b838d6f8111b6a05ebac1330f4246f9706c9eae3746a375ace8"
 profile      = "torrent"
 last_release = "2026-10-24"
+
+[[offered.key]]
+service = "transmission-adapter"
+issuer  = "https://token.actions.githubusercontent.com"
+subject = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"

@@ -13,7 +13,9 @@ import tempfile
 import check
 import entry as entries_module
 import index
+import keyed
 import parts
+import test_keyed
 import tree
 
 import bundle
@@ -58,7 +60,6 @@ fronts = "jellyfin"
 OPENING = "schema = 1\n\n"
 
 A_COMMIT = "5e3ef10f7037f6a53d5bfd2cf87ed1c69cbc4387"
-
 
 def bundle_of(*pins: dict) -> str:
     return OPENING + bundle.rendered(list(pins))
@@ -484,7 +485,7 @@ replaced_by = "sabnzbd"
 
 
 def pinned(name: str, files: dict[str, bytes], **fields: object) -> dict:
-    """A schema 2 pin for a tree, with its digests taken from it."""
+    """A schema 2 pin for a tree, with its digests and the keys the train writes taken from it."""
     pin = {
         "id": name,
         "origin": f"https://github.com/lemonfiber/plugin-{name}",
@@ -496,7 +497,8 @@ def pinned(name: str, files: dict[str, bytes], **fields: object) -> dict:
         "profile": "media",
         "last_release": "2026-01-01",
     }
-    return {**pin, **fields}
+    keys = test_keyed.keys_for(files)
+    return {**pin, **({"key": keys} if keys else {}), **fields}
 
 
 PINS = {
@@ -541,7 +543,7 @@ def edited(name: str, edits: dict[str, tuple[bytes, bytes]]) -> tuple[str, dict[
     for path, (old, new) in edits.items():
         trees[name][path] = trees[name].get(path, b"").replace(old, new)
     pins = dict(PINS)
-    kept = {key: value for key, value in PINS[name].items() if key not in ("manifest", "tree", "id")}
+    kept = {key: value for key, value in PINS[name].items() if key not in ("manifest", "tree", "id", "key")}
     pins[name] = pinned(name, trees[name], **kept)
     return stack_of(pins), trees
 
@@ -975,9 +977,15 @@ def self_test() -> int:
     import test_targets
 
     failures = 0
-    for what, expected, got in (*shapes(), *pairs(), *held_copies(), *moves(), *bindings(), *vector(), *escapes(),
-                                *test_stack.cases(), *fence_shapes(), *egress_shapes(), *trees_held(), *test_proxied.cases(), *tree_moves(), *tree_apply(),
-                                *test_targets.cases(), *first_pins(), *test_rolling.cases()):
+    kept, keyed.identity = keyed.identity, lambda origin, tag: test_keyed.SUBJECT
+    try:
+        cases = (*shapes(), *pairs(), *held_copies(), *moves(), *bindings(), *vector(), *escapes(),
+                 *test_stack.cases(), *fence_shapes(), *egress_shapes(), *trees_held(), *test_proxied.cases(),
+                 *tree_moves(), *tree_apply(), *test_targets.cases(), *first_pins(),
+                 *test_rolling.cases(), *keyed.cases(), *test_keyed.cases())
+    finally:
+        keyed.identity = kept
+    for what, expected, got in cases:
         print(f"  {'ok  ' if expected == got else 'FAIL'} {what}")
         failures += expected != got
     print("\nself-test passed." if not failures else f"\n{failures} rule(s) did not refuse.")

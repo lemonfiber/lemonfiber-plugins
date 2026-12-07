@@ -48,27 +48,31 @@ note     = "Read comics, manga and digital magazines in a browser, and on the re
 ```
 
 An entry may also name who signs the plugin's pinned images, one
-`[[plugin.key]]` each: a P-256 public key as SPKI PEM, or a Sigstore keyless
-identity as the OIDC `issuer` and the `subject` its certificate names.
+`[[plugin.key]]` each, naming the `service` whose image it signs: a P-256 public
+key as SPKI PEM, or a Sigstore keyless identity as the OIDC `issuer` and the
+`subject` its certificate names.
 
 ```toml
 [[plugin.key]]
-pem = """
+service = "komga"
+pem     = """
 -----BEGIN PUBLIC KEY-----
 …
 -----END PUBLIC KEY-----
 """
 
 [[plugin.key]]
+service = "komga"
 issuer  = "https://token.actions.githubusercontent.com"
 subject = "https://github.com/<owner>/<repository>/.github/workflows/<workflow>.yml@refs/heads/main"
 ```
 
 The index the catalogue signs carries them (`F5-R17`), and an install checks
-each pinned image against them: an image whose signature none of them made is
-refused (`F3-R36`), and one the registry offers no signature for, or any image of
-an entry naming no key, is installed as unproven (`F3-R37`). CI refuses a key
-lemonfiber cannot read, naming the entry and the key (`F5-R16`).
+each pinned image against the keys named for its service: an image whose
+signature none of them made is refused (`F3-R36`), and one the registry offers no
+signature for, or one no key is named for, is installed as unproven (`F3-R37`).
+CI refuses a key lemonfiber cannot read, one naming no service, and one naming a
+service the manifest at the entry's revision does not declare (`F5-R16`).
 
 `note` is what the plugin gives the person who runs it, in one sentence. The
 README's table of plugins says the same thing, and moves with it.

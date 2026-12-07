@@ -323,6 +323,13 @@ def one(plugin: dict, its_own: bool = False) -> tuple[bool, list[str]]:
         why = fetched(plugin["origin"], plugin["revision"], source)
         if why is not None:
             return False, [f"the revision named could not be fetched: {why}"]
+        try:
+            manifest = tomllib.loads((source / tree.MANIFEST).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as unread:
+            return False, [f"the revision named has no {tree.MANIFEST} that can be read: {unread}"]
+        undeclared = entries_module.undeclared(plugin, manifest)
+        if undeclared:
+            return False, undeclared
         targets = source / TARGETS if its_own else OURS
         why = fetched_for(targets) if its_own else None
         if why is not None:
