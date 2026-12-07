@@ -246,6 +246,11 @@ image  = "ghcr.io/lemonfiber/fence"
 tag    = "main-b39b45fd1d91"
 digest = "sha256:770618f175110f6ed0c4fcbb41504c35eaf118910ae80b1deeb4da4c3e8143d1"
 
+[egress]
+image = "ghcr.io/lemonfiber/egress"
+tag = "main-0a6388206544"
+digest = "sha256:e7bea84b4127f98c7114288f1617925749062a82d3b98ae5d8a73f59873f59f5"
+
 [[plugin]]
 id           = "audiobookshelf"
 origin       = "https://github.com/lemonfiber/plugin-audiobookshelf"
