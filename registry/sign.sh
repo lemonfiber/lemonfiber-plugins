@@ -27,7 +27,7 @@ verify() {
   base64 -d <"$signature" >"$der"
   openssl dgst -sha256 -verify "$key" -signature "$der" "$index" || status=$?
   rm -f "$der"
-  if [ "$status" -ne 0 ]; then
+  if [[ "$status" -ne 0 ]]; then
     echo "::error::${signature} is not a signature over ${index} by ${key}." >&2
   fi
   return "$status"
@@ -35,7 +35,7 @@ verify() {
 
 sign() {
   local index=$1 directory=$2 bundle
-  if [ -z "${CATALOGUE_SIGNING_KEY:-}" ]; then
+  if [[ -z "${CATALOGUE_SIGNING_KEY:-}" ]]; then
     echo "::error::CATALOGUE_SIGNING_KEY is not set, and an index is never published unsigned." >&2
     return 1
   fi
@@ -60,7 +60,7 @@ usage() {
 }
 
 case "${1:-}" in
-  sign) [ $# -eq 3 ] || usage; sign "$2" "$3" ;;
-  verify) [ $# -eq 4 ] || usage; verify "$2" "$3" "$4" ;;
+  sign) [[ $# -eq 3 ]] || usage; sign "$2" "$3" ;;
+  verify) [[ $# -eq 4 ]] || usage; verify "$2" "$3" "$4" ;;
   *) usage ;;
 esac
