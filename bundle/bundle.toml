@@ -262,10 +262,10 @@ digest = "sha256:51ced95f013d9afb5cd884c09afaace16ac25794865a1fd2037e52549967a84
 [[plugin]]
 id           = "audiobookshelf"
 origin       = "https://github.com/lemonfiber/plugin-audiobookshelf"
-release      = "0.18.0"
-revision     = "f76ac2ee4368f50c35bc84e7ca46f4f669faa594"
-manifest     = "sha256:4bcc8ac1088e56732aa112eb229a861d39eb4a7d28dec78e054506a98648c05a"
-tree         = "sha256:c0a970f5dec156eeabc508142e23389da0c85b597e388de4fde8b277a927da09"
+release      = "0.19.0"
+revision     = "762457e1801c32c9225a4120b4ced827c731fdd2"
+manifest     = "sha256:7fda6e11eac8e48a66984f395b8e68a95f55726b475a375a5e48a75aa3536ba9"
+tree         = "sha256:90834e982689df1dd916e941cc03e4c41df654bc9f2db6b0601001654b32d36a"
 fills        = ["media.serve"]
 stage        = "installed"
 profile      = "media"
@@ -274,7 +274,7 @@ last_release = "2026-09-29"
 [[plugin.key]]
 service    = "audiobookshelf-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
 repository = "https://github.com/lemonfiber/plugin-audiobookshelf"
 
 [[plugin]]
