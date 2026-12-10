@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/caddy@sha256:6fb83b5215f34ce6c48d81bc4b42f2ca973343b5a330c46463f470e189bbc147",
+  "recorded_from": "ghcr.io/lemonfiber/caddy@sha256:e641298cacac2ddd107f4929f3d66a502dacc034a950154e651c7679081823a9",
   "note": "The front page asked for over plain HTTP, presenting nothing. Caddy answers every name it serves with a permanent redirect to HTTPS at the same name and no port, which is 443, the port lemonfiber publishes its 8443 on.",
   "request": {"method": "GET", "path": "/"},
   "response": {"status": 308}

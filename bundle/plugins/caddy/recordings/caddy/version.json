@@ -1,8 +1,8 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/caddy@sha256:6fb83b5215f34ce6c48d81bc4b42f2ca973343b5a330c46463f470e189bbc147",
+  "recorded_from": "ghcr.io/lemonfiber/caddy@sha256:e641298cacac2ddd107f4929f3d66a502dacc034a950154e651c7679081823a9",
   "note": "The pinned image's own Caddy, run as the operator's user with no network, names its release.",
   "run": {
     "args": ["caddy", "version"]
   },
-  "result": {"exit": 0, "stdout_starts_with": "v2.11.7 h1:yj0Y4fYZGPkSvibBJ1sTWE33xC0fxztVyXEW5iIdUT4=\n"}
+  "result": {"exit": 0, "stdout_starts_with": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=\n"}
 }
