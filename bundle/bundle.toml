@@ -251,8 +251,8 @@ replaced_by = "bindery"
 
 [fence]
 image  = "ghcr.io/lemonfiber/fence"
-tag    = "main-5479265ef74e"
-digest = "sha256:285651a0f6294a9e4ca0c8dc7af99111bb3a91f4c47019c92f289ac5a0f1271c"
+tag    = "0.19.0"
+digest = "sha256:14a73baa2c3edb4c4bc260c9195a5d9043803c34a716bf0839ca41cd8a2487e4"
 
 [egress]
 image = "ghcr.io/lemonfiber/egress"
