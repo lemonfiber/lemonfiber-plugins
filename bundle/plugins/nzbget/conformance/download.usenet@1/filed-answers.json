@@ -1,5 +1,5 @@
 {
-  "recorded_from": "lscr.io/linuxserver/nzbget@sha256:6f86d5cb17fa12c214e0c699addde8ee5b9622fbafd2f4dc2eb8f89e7251dc49",
+  "recorded_from": "lscr.io/linuxserver/nzbget@sha256:4257ff027ce8974cca69a5d8dc7fb562a54c041953b133537569b025b83fd250",
   "note": "Every category the starting nzbget.conf holds, and the folder each completes into: the main folder with the category's name appended.",
   "request": {"method": "POST", "path": "/lemonfiber/download.usenet/v1/filed", "accept": "application/json"},
   "response": {
