@@ -43,7 +43,7 @@ it is installed. An install is recorded as reviewed only when lemonfiber resolve
 it by name through a signed index attached to a release of this repository. This
 repository has published no release, so there is no such index yet.
 
-[Installing a plugin](https://docs.lemonfiber.app/plugins/installing-a-plugin/)
+[Installing a plugin](https://lemonfiber.app/docs/plugins/installing-a-plugin)
 covers every way to install, update and remove one. Nothing here is read when a
 plugin is updated or runs, and every plugin is checked the same way wherever it
 came from.
