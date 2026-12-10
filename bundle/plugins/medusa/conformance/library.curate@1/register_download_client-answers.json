@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/medusa@sha256:abb3bf997aed5f3d5b0c5ab98581533a215c7ac5ded9ba02ba55d7a807a6f15a",
+  "recorded_from": "ghcr.io/lemonfiber/medusa@sha256:92883885332eb93161f2316a6517bab83c5c7c6bf865f76eea797e07373c0a9e",
   "note": "A SABnzbd client as the case names it, written into Medusa's Usenet slot with the download handler on.",
   "request": {"method": "POST", "path": "/lemonfiber/library.curate/v1/register_download_client", "accept": "application/json"},
   "response": {

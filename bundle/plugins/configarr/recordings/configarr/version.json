@@ -1,8 +1,8 @@
 {
-  "recorded_from": "ghcr.io/raydak-labs/configarr@sha256:f8f9f67ef4efda44c661d2d51defab9048087628ed3aa9eed4c9dcdb35c36ad3",
+  "recorded_from": "ghcr.io/raydak-labs/configarr@sha256:7dcce2a8517f4f9424ce7e198cfd9e3e3779ce499127b8f56668b00f885b9120",
   "note": "The pinned program, started in the container lemonfiber makes for the service, as the operator's user under its posture with no network and pointed at a configuration that is not there, names the release it was built from before it stops; only that line is kept.",
   "run": {
     "args": ["sh", "-c", "CONFIG_LOCATION=/nonexistent node index.js 2>&1 | grep -o 'Configarr Version: v[0-9.]*'"]
   },
-  "result": {"exit": 0, "stdout_starts_with": "Configarr Version: v1.40.0\n"}
+  "result": {"exit": 0, "stdout_starts_with": "Configarr Version: v1.41.1\n"}
 }

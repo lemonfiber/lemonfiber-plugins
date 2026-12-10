@@ -3,7 +3,7 @@ schema_version = 1
 [plugin]
 id          = "recyclarr"
 name        = "Recyclarr"
-version     = "0.18.0"
+version     = "0.19.0"
 description = "Keeps quality settings in line with community guidance"
 without_it  = "Tune quality profiles by hand"
 upstream    = "https://github.com/recyclarr/recyclarr"
@@ -29,8 +29,8 @@ schedule    = { setting = "recyclarr:schedule", default = "@daily" }
 id            = "recyclarr-adapter"
 name          = "Recyclarr adapter"
 image         = "ghcr.io/lemonfiber/recyclarr-adapter"
-digest        = "sha256:badef2e612e1c67a2793c2d84ae936b1541329f34bfa86a325a905c1a3a135a5"
-tag           = "main-5def329f3ddb"
+digest        = "sha256:b07d049eb1b9a07a00b9b900c7a8f3e2fc2eb6aabd4969dfced6c1ef9998dbb1"
+tag           = "0.19.0"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's quality.sync contract by writing the preset and curator lemonfiber hands it into the configuration Recyclarr, beside it, reads, each curator's key into the secrets file beside it."
@@ -55,6 +55,21 @@ schedule names and writes quality profiles into the curators it is pointed
 at. The one thing it can be asked is its own program. Run with `--version`, it names the
 release it was built from, which says the pinned image is Recyclarr at the
 release this manifest names.
+"""
+
+[[proof]]
+id      = "recyclarr.sync"
+service = "recyclarr"
+title   = "Recyclarr's own program still takes the sync it is run with"
+run     = { args = ["sync", "--help"] }
+expect  = { exit = 0, stdout_starts_with = "DESCRIPTION:\nSync the guide to services\n" }
+fixture = "recordings/recyclarr/sync.json"
+why     = """
+The service runs Recyclarr with `sync` at the times its schedule names. Asked
+for the help of that command, the pinned program describes it and exits zero,
+which says the image still takes the arguments this manifest runs it with; a
+release that drops or renames the command fails here rather than at its first
+scheduled run.
 """
 
 [[ask]]

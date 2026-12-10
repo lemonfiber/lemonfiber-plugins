@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/cea723ebe8dbe1c4accd07be9b6a1bfb4a57122e/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e05bcba16c060feddd0cbf387b83fd865d6770bd/contract/plugin-manifest.schema.json
 # Emby, as a lemonfiber plugin.
 #
 # Contract: https://github.com/lemonfiber/spec/blob/main/20-architecture/contracts/plugin-manifest.md
@@ -13,7 +13,7 @@ schema_version = 1
 [plugin]
 id          = "emby"
 name        = "Emby"
-version     = "0.18.0"
+version     = "0.19.0"
 description = "Plays your library on TVs, phones and browsers"
 without_it  = "Files on disk, no way to watch them"
 upstream    = "https://emby.media"
@@ -24,8 +24,8 @@ forms       = ["library", "full"]
 id          = "emby"
 name        = "Emby"
 image       = "docker.io/emby/embyserver"
-digest      = "sha256:cc19db1b53db4874143d4356bb5e1cdd6dac590f2818c02898d346dee3e460c7"
-tag         = "4.11.0.19"
+digest      = "sha256:3313223be3d014300d53f75e4d3ea891848125b9a36058dca366d6333af5d808"
+tag         = "4.11.0.22"
 port        = 8097
 bind        = "loopback"
 health      = { kind = "http", path = "/System/Info/Public", timeout_s = 120 }
@@ -39,13 +39,14 @@ config_path = "/config"
 listens     = 8096
 user_mode   = { uid_env = "UID", gid_env = "GID" }
 native      = "emby"
+shape       = "render"
 
 [[service]]
 id          = "emby-adapter"
 name        = "Emby adapter"
 image       = "ghcr.io/lemonfiber/emby-adapter"
-digest      = "sha256:e382b9b4fa3b07be2531fb8cc0b4e1a496fcb7750620aee914154b900ca20bd5"
-tag         = "0.18.0"
+digest      = "sha256:dbcf78097ac167ff84db7c81bdbb907d748aca6275a4ce9b3176445993d4094e"
+tag         = "0.19.0"
 criticality = "important"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's media.serve and identity.source contracts by calling Emby, beside it, with the administrator's account lemonfiber minted for it."

@@ -3,7 +3,7 @@ schema_version = 1
 [plugin]
 id          = "configarr"
 name        = "Configarr"
-version     = "0.18.0"
+version     = "0.19.0"
 description = "Keeps quality settings in line with community guidance"
 without_it  = "Tune quality profiles by hand"
 upstream    = "https://github.com/raydak-labs/configarr"
@@ -14,8 +14,8 @@ forms       = ["auto", "full"]
 id          = "configarr"
 name        = "Configarr"
 image       = "ghcr.io/raydak-labs/configarr"
-digest      = "sha256:f8f9f67ef4efda44c661d2d51defab9048087628ed3aa9eed4c9dcdb35c36ad3"
-tag         = "1.40.0"
+digest      = "sha256:7dcce2a8517f4f9424ce7e198cfd9e3e3779ce499127b8f56668b00f885b9120"
+tag         = "1.41.1"
 criticality = "enhancing"
 memory_mib  = 200
 reaches     = "the community quality-guide repositories"
@@ -31,16 +31,17 @@ SECRETS_LOCATION                    = "/config/secrets.yml"
 CUSTOM_REPO_ROOT                    = "/config/repos"
 TELEMETRY_ENABLED                   = "false"
 CONFIGARR_ENFORCE_CONFIG_VALIDATION = "true"
+CONFIGARR_DIFF_OUTPUT_FILE          = "/config/diff-report.json"
 
 [[service]]
 id            = "configarr-adapter"
 name          = "Configarr adapter"
 image         = "ghcr.io/lemonfiber/configarr-adapter"
-digest        = "sha256:c926a943a626e593beb09678f730ecf59000e4454ac335c005fec13ac5fee0c0"
-tag           = "0.18.0"
+digest        = "sha256:74e7ca2d959dd6e6e3e5d5e29d4bcb26d97959ff2ad09390c547666b01ec2af2"
+tag           = "0.19.0"
 criticality   = "optional"
 reaches       = ""
-asks_for      = "Nothing beyond this machine. It answers lemonfiber's quality.sync contract by writing the preset and curator lemonfiber hands it into the configuration Configarr, beside it, reads on each run, each curator's key into the secrets file beside it."
+asks_for      = "Nothing beyond this machine. It answers lemonfiber's quality.sync contract by writing the preset and curator lemonfiber hands it into the configuration Configarr, beside it, reads on each run, each curator's key into the secrets file beside it, and by reading what the guides Configarr cloned give each preset and when Configarr last synced each curator from the report it writes."
 config_path   = "/config"
 listens       = 8080
 speaks        = ["quality.sync@1"]
@@ -54,7 +55,7 @@ id      = "configarr.version"
 service = "configarr"
 title   = "Configarr's own program says which release it is"
 run     = { args = ["sh", "-c", "CONFIG_LOCATION=/nonexistent node index.js 2>&1 | grep -o 'Configarr Version: v[0-9.]*'"] }
-expect  = { exit = 0, stdout_starts_with = "Configarr Version: v1.40.0\n" }
+expect  = { exit = 0, stdout_starts_with = "Configarr Version: v1.41.1\n" }
 fixture = "recordings/configarr/version.json"
 why     = """
 Configarr answers nothing over a port: it runs at the times its schedule
@@ -70,7 +71,7 @@ id      = "configarr.reads-its-configuration"
 service = "configarr"
 title   = "Configarr reads the configuration it starts with and holds it valid"
 run     = { args = ["sh", "-c", "node index.js 2>&1 | grep -o -e 'Configarr Version: v[0-9.]*' -e 'Checking Recyclarr repo'"] }
-expect  = { exit = 0, stdout_starts_with = "Configarr Version: v1.40.0\nChecking Recyclarr repo\n" }
+expect  = { exit = 0, stdout_starts_with = "Configarr Version: v1.41.1\nChecking Recyclarr repo\n" }
 fixture = "recordings/configarr/reads-its-configuration.json"
 why     = """
 Run in the container lemonfiber makes for the service, with its configuration

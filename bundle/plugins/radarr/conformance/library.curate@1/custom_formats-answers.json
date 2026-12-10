@@ -1,0 +1,56 @@
+{
+  "recorded_from": "lscr.io/linuxserver/radarr@sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b",
+  "note": "The custom formats and quality profiles a fresh Radarr holds: no custom format, and each profile with no format scored.",
+  "request": {"method": "POST", "path": "/lemonfiber/library.curate/v1/custom_formats", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": {
+      "formats": [],
+      "profiles": [
+        {
+          "cutoff": 0,
+          "id": 1,
+          "minimum": 0,
+          "name": "Any",
+          "scores": []
+        },
+        {
+          "cutoff": 0,
+          "id": 2,
+          "minimum": 0,
+          "name": "SD",
+          "scores": []
+        },
+        {
+          "cutoff": 0,
+          "id": 3,
+          "minimum": 0,
+          "name": "HD-720p",
+          "scores": []
+        },
+        {
+          "cutoff": 0,
+          "id": 4,
+          "minimum": 0,
+          "name": "HD-1080p",
+          "scores": []
+        },
+        {
+          "cutoff": 0,
+          "id": 5,
+          "minimum": 0,
+          "name": "Ultra-HD",
+          "scores": []
+        },
+        {
+          "cutoff": 0,
+          "id": 6,
+          "minimum": 0,
+          "name": "HD - 720p/1080p",
+          "scores": []
+        }
+      ]
+    }
+  }
+}

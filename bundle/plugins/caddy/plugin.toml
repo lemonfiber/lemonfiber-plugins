@@ -3,7 +3,7 @@ schema_version = 1
 [plugin]
 id          = "caddy"
 name        = "Caddy"
-version     = "0.18.0"
+version     = "0.19.0"
 description = "Friendly hostnames instead of ports"
 without_it  = "Use localhost:8989 and friends"
 upstream    = "https://github.com/caddyserver/caddy"
@@ -14,8 +14,8 @@ forms       = ["proxy"]
 id          = "caddy"
 name        = "Caddy"
 image       = "ghcr.io/lemonfiber/caddy"
-digest      = "sha256:6fb83b5215f34ce6c48d81bc4b42f2ca973343b5a330c46463f470e189bbc147"
-tag         = "main-7e36d4e7166c"
+digest      = "sha256:e641298cacac2ddd107f4929f3d66a502dacc034a950154e651c7679081823a9"
+tag         = "main-409317242c93"
 port        = 80
 bind        = "lan"
 listens     = 8080
@@ -25,7 +25,7 @@ memory_mib  = 50
 reaches     = ""
 asks_for    = "Nothing. It answers names on this machine and forwards to the services beside it; no certificate is fetched, because nothing here is published to the internet."
 replaces    = "caddy"
-built_on    = { image = "caddy", release = "2.11.7" }
+built_on    = { image = "caddy", release = "2.11.9" }
 user_mode   = "uid"
 config_path = "/etc/caddy"
 config_ro   = true
@@ -46,8 +46,8 @@ to   = "/config"
 id            = "caddy-adapter"
 name          = "Caddy adapter"
 image         = "ghcr.io/lemonfiber/caddy-adapter"
-digest        = "sha256:c5a49fe2ee59ca86d772e979e52dd4b2147ba86c3af5e40c5903bf7bc7642f15"
-tag           = "0.18.0"
+digest        = "sha256:47e2ef916c234f861dea352f4d113bab65f1a2afe45248462f2fa5bd439fa1f9"
+tag           = "0.19.0"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's proxy.front contract by writing the routes lemonfiber hands it into the JSON configuration Caddy, beside it, reads when it starts."
@@ -77,7 +77,7 @@ id      = "caddy.version"
 service = "caddy"
 title   = "The image's own Caddy says which release it is"
 run     = { args = ["caddy", "version"] }
-expect  = { exit = 0, stdout_starts_with = "v2.11.7 " }
+expect  = { exit = 0, stdout_starts_with = "v2.11.9 " }
 fixture = "recordings/caddy/version.json"
 why     = """
 Every other proof here is a status the configuration chose, which a port proxy
