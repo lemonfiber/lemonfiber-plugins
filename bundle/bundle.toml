@@ -447,10 +447,10 @@ repository = "https://github.com/lemonfiber/plugin-homepage"
 [[plugin]]
 id           = "jellyfin"
 origin       = "https://github.com/lemonfiber/plugin-jellyfin"
-release      = "0.18.0"
-revision     = "a44999ce70d5cbe2d2ee4d7eebb9e7458055e31d"
-manifest     = "sha256:9b08dadb9184dbab78cb31dc25effc9d9d9a878080fbe7aae7b90ddde6b9a408"
-tree         = "sha256:9b06b3d452cd14d4af6739002f6ecea189a3038a00a8286102f026c68a3e48b0"
+release      = "0.19.0"
+revision     = "1a27ba572b01e71acf8184dc41547f8548ac8dc8"
+manifest     = "sha256:67609820b529364bb0b763ba668af8953b11d774e14378e97bc283ac067201d4"
+tree         = "sha256:8fbc8a30aa953b47f7986c124a697781cf354e527b4152715a90ae1a7e94f92f"
 fills        = ["identity.source", "media.serve"]
 stage        = "installed"
 profile      = "media"
@@ -459,7 +459,7 @@ last_release = "2026-09-15"
 [[plugin.key]]
 service    = "jellyfin-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
 repository = "https://github.com/lemonfiber/plugin-jellyfin"
 
 [[plugin]]

@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/cea723ebe8dbe1c4accd07be9b6a1bfb4a57122e/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e05bcba16c060feddd0cbf387b83fd865d6770bd/contract/plugin-manifest.schema.json
 # Jellyfin, as a first-party lemonfiber plugin (ADR-0041, ADR-0042).
 #
 # Contract: https://github.com/lemonfiber/spec/blob/main/20-architecture/contracts/plugin-manifest.md
@@ -16,7 +16,7 @@ schema_version = 1
 [plugin]
 id          = "jellyfin"
 name        = "Jellyfin"
-version     = "0.18.0"
+version     = "0.19.0"
 description = "Plays your library on TVs, phones and browsers"
 without_it  = "Files on disk, no way to watch them"
 upstream    = "https://github.com/jellyfin/jellyfin"
@@ -43,6 +43,7 @@ listens     = 8096
 user_mode   = "uid"
 native      = "jellyfin"
 replaces    = "jellyfin"
+shape       = "render"
 
 [[service.mount]]
 from = "cache"
@@ -52,8 +53,8 @@ to   = "/cache"
 id          = "jellyfin-adapter"
 name        = "Jellyfin adapter"
 image       = "ghcr.io/lemonfiber/jellyfin-adapter"
-digest      = "sha256:ed4630ec587e9b211bddd0d2d7e47c1e62bc6da290f2f2261ff9bb62c094d444"
-tag         = "0.18.0"
+digest      = "sha256:4c1a3450e6781ee7f0ff56d1667fa12061bfd162daa9829c74fc7b1d4820d369"
+tag         = "0.19.0"
 criticality = "important"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's media.serve and identity.source contracts by calling Jellyfin, beside it, with the key lemonfiber minted for it."
