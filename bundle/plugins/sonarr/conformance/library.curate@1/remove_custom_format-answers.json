@@ -1,0 +1,10 @@
+{
+  "recorded_from": "lscr.io/linuxserver/sonarr@sha256:44b06045a98bc1f237b9ffefc4b28dab64cb29305e4a2a94875ae93b5224e4cc",
+  "note": "Asked to remove the custom format with id 0, which a fresh Sonarr refuses as no valid id; the refusal is passed on with what Sonarr said.",
+  "request": {"method": "POST", "path": "/lemonfiber/library.curate/v1/remove_custom_format", "accept": "application/json"},
+  "response": {
+    "status": 500,
+    "headers": {"content-type": "application/problem+json"},
+    "json": {"detail": "HTTP 400: BadRequest: 0 is not a valid ID", "type": "refused"}
+  }
+}

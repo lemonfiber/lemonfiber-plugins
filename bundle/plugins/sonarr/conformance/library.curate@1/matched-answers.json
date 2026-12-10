@@ -1,0 +1,13 @@
+{
+  "recorded_from": "lscr.io/linuxserver/sonarr@sha256:44b06045a98bc1f237b9ffefc4b28dab64cb29305e4a2a94875ae93b5224e4cc",
+  "note": "A release title matched in a fresh Sonarr, which holds no custom format and files no series of that title, so nothing matches and no profile answers it.",
+  "request": {"method": "POST", "path": "/lemonfiber/library.curate/v1/matched", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": {
+      "formats": [],
+      "profile": null
+    }
+  }
+}

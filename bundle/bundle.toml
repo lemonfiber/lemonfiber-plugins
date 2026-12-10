@@ -651,10 +651,10 @@ repository = "https://github.com/lemonfiber/plugin-seerr"
 [[plugin]]
 id           = "sonarr"
 origin       = "https://github.com/lemonfiber/plugin-sonarr"
-release      = "0.18.0"
-revision     = "7868d8867bbe2fe3c8a4b5d4de1453823f8dafb3"
-manifest     = "sha256:01a0a6c373f2d453a17fb5beeacc9ae86bde9974468b37ca005e64a3db7ebf6b"
-tree         = "sha256:3f18efa2713919d10d31707be58c2a5665644cf8524095a5535144876a188363"
+release      = "0.19.0"
+revision     = "ebb342ef3b2a6c51bb097427b6c4bce82868cb40"
+manifest     = "sha256:5e44ed527082915a55b5c801dac0b7023333fc2ac6680587eb5136bba823e5dd"
+tree         = "sha256:19f5d40c745fc474577174524127ff0f645a7199ba11bc666c21a7f154c9ed2f"
 fills        = ["library.curate"]
 stage        = "installed"
 profile      = "tv"
@@ -663,7 +663,7 @@ last_release = "2026-09-16"
 [[plugin.key]]
 service    = "sonarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@ca71fdad97ac171ddad69b1ecbc1ccf104c51765"
 repository = "https://github.com/lemonfiber/plugin-sonarr"
 
 [[plugin]]
