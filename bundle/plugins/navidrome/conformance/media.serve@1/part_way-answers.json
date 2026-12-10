@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/navidrome/navidrome@sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52",
+  "recorded_from": "ghcr.io/navidrome/navidrome@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4",
   "note": "Not asked: the case names a member, read from identity.source@1, which Navidrome does not speak.",
   "request": {"method": "POST", "path": "/lemonfiber/media.serve/v1/part_way", "accept": "application/json"},
   "response": {
