@@ -280,10 +280,10 @@ repository = "https://github.com/lemonfiber/plugin-audiobookshelf"
 [[plugin]]
 id           = "bazarr"
 origin       = "https://github.com/lemonfiber/plugin-bazarr"
-release      = "0.18.0"
-revision     = "b5b53c0733e5c5514c3b59c7b047ece9f8208939"
-manifest     = "sha256:9931ec3a719a1575d3be2ee3c9f1862a2012b57777a5f048fffe0a75c746947a"
-tree         = "sha256:a4d576b378ccdfa43c717fc95d9fc7cfe728f6cf0cbbbd091cec40e1b9ddf850"
+release      = "0.19.0"
+revision     = "126ab750f39df506b283138a242e67d13314b2c5"
+manifest     = "sha256:240e04be1488ccac975a3bfbe4c066bb9c54a135720140514051982545a36573"
+tree         = "sha256:d4bcb52794a30607990f2a6029bb26e20678853961bba57fc57f741a47e0c05f"
 fills        = ["subtitles.fetch"]
 stage        = "installed"
 profile      = "subs"
@@ -292,7 +292,7 @@ last_release = "2026-09-26"
 [[plugin.key]]
 service    = "bazarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
 repository = "https://github.com/lemonfiber/plugin-bazarr"
 
 [[plugin]]
@@ -340,10 +340,10 @@ repository = "https://github.com/lemonfiber/plugin-caddy"
 [[plugin]]
 id           = "calibre-web-automated"
 origin       = "https://github.com/lemonfiber/plugin-calibre-web-automated"
-release      = "0.18.0"
-revision     = "212fd8931c063ed5b22b9e2b58a8838479f8b0b7"
-manifest     = "sha256:73e16dabb82cfb9ac1749e64e038fc0746098194d3c83ec932299a6c594a6a8f"
-tree         = "sha256:ddc556a486ed37b2777c988f97691087b34d5da02a9a97e8c863c5e65b91e577"
+release      = "0.19.0"
+revision     = "241d2f75e8b79ffc07d0091c07b5375e52e6b473"
+manifest     = "sha256:7e4aa75b3e96f13e77ef2fd54e44ba19006db1687c0d621152207311f2397b38"
+tree         = "sha256:2b0982b66f5bf91a053e76f91b263d569d7505edb4783ce7f0e43082d04fb1a3"
 fills        = ["media.serve"]
 stage        = "installed"
 profile      = "media"
@@ -352,7 +352,7 @@ last_release = "2026-02-04"
 [[plugin.key]]
 service    = "calibre-web-automated-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
 repository = "https://github.com/lemonfiber/plugin-calibre-web-automated"
 
 [[plugin]]
@@ -633,10 +633,10 @@ repository = "https://github.com/lemonfiber/plugin-sabnzbd"
 [[plugin]]
 id           = "seerr"
 origin       = "https://github.com/lemonfiber/plugin-seerr"
-release      = "0.18.0"
-revision     = "7a4f63d55283b7fa9c3e0ca8ad867b9a88bb05c5"
-manifest     = "sha256:5f1584fd954e1b9a2ef586e3c97fd5f2b4c36b64e5d8e66c44e17bbff6a75073"
-tree         = "sha256:ecd0e4e04c0b4804ad37e54811c7652129622b27112029999b8775ebb473bfca"
+release      = "0.19.0"
+revision     = "69d0f029293038b7294f8fb88b374276de22ab6b"
+manifest     = "sha256:5877e1ba72735a28d639efdacb8dcb4f49c56ac39073f187781ab6b35b69ec00"
+tree         = "sha256:64b36ba2ce366ed6bb3c265dd6577a019c10fad979ee7db201b388da07783c9c"
 fills        = ["request.intake"]
 stage        = "installed"
 profile      = "media"
@@ -645,7 +645,7 @@ last_release = "2026-09-28"
 [[plugin.key]]
 service    = "seerr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@1a009421a95d757a2583c613205f34c4e7aaa803"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
 repository = "https://github.com/lemonfiber/plugin-seerr"
 
 [[plugin]]

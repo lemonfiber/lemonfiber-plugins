@@ -3,7 +3,7 @@ schema_version = 1
 [plugin]
 id          = "seerr"
 name        = "Seerr"
-version     = "0.18.0"
+version     = "0.19.0"
 description = "Where the household asks for things"
 without_it  = "Requests come to you in person"
 upstream    = "https://github.com/seerr-team/seerr"
@@ -14,8 +14,8 @@ forms       = ["library", "full"]
 id          = "seerr"
 name        = "Seerr"
 image       = "ghcr.io/seerr-team/seerr"
-digest      = "sha256:27602401178d54f1964442287b9f23f67a3fa2252645ee8065839ea1c3f69e45"
-tag         = "v3.5.0"
+digest      = "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2"
+tag         = "v3.5.2"
 port        = 5055
 bind        = "lan"
 listens     = 5055
@@ -32,12 +32,54 @@ replaces    = "seerr"
 LOG_LEVEL = { setting = "seerr:log-level", default = "info" }
 API_KEY   = { secret = "upstream-key" }
 
+[service.egress]
+read_at = "v3.5.2"
+hosts   = [{ host = "api.themoviedb.org", read_from = ["server/api/themoviedb/index.ts:186"] }]
+
+[[service.egress.opens]]
+name      = "Plex sign-in"
+plex_link = "owner"
+hosts     = [{ host = "plex.tv", read_from = ["server/api/plextv.ts:196"] }]
+
+[[service.egress.opens]]
+name     = "TheTVDB metadata"
+settings = ["seerr:tvdb"]
+hosts    = [{ host = "api4.thetvdb.com", read_from = ["server/api/tvdb/index.ts:29"] }]
+
+[[service.egress.opens]]
+name     = "Ratings"
+settings = ["seerr:ratings"]
+hosts    = [
+  { host = "79frdp12pn-dsn.algolia.net", read_from = ["server/api/rating/rottentomatoes.ts:106"] },
+  { host = "api.radarr.video", read_from = ["server/api/rating/imdbRadarrProxy.ts:160"] },
+]
+
+[[service.egress.opens]]
+name     = "Plex watchlist"
+settings = ["seerr:watchlist"]
+hosts    = [{ host = "discover.provider.plex.tv", read_from = ["server/api/plextv.ts:332", "server/api/plextv.ts:420"] }]
+
+[[service.egress.opens]]
+name     = "Anime list"
+settings = ["seerr:anime_list"]
+hosts    = [{ host = "raw.githubusercontent.com", read_from = ["server/api/animelist.ts:10"] }]
+
+[[service.egress.opens]]
+name     = "Artwork cache"
+settings = ["seerr:image_cache"]
+hosts    = [{ host = "image.tmdb.org", read_from = ["server/routes/imageproxy.ts:20"] }]
+
+[[service.egress.opens]]
+name     = "TheTVDB artwork"
+settings = ["seerr:tvdb", "seerr:image_cache"]
+hosts    = [{ host = "artworks.thetvdb.com", read_from = ["server/routes/imageproxy.ts:33"] }]
+
 [[service]]
 id          = "seerr-adapter"
 name        = "Seerr adapter"
 image       = "ghcr.io/lemonfiber/seerr-adapter"
-digest      = "sha256:4cd6d8ba53ce45afd0f3a886db4d8f0de0d0596a6a6d19b36a4efbd2f47d9769"
-tag         = "0.18.0"
+digest      = "sha256:30074f10f56f71591a1bb5a0eab600c082fdaea5b7a53ba802daf6f5d862ae5c"
+tag         = "0.19.0"
 criticality = "important"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's request.intake contract by calling Seerr, beside it, with the key lemonfiber minted for it."
