@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:69dbe34522ed9b6c7689fa36addc77b745c98043d24d284777c8e8abdb6c6da1",
+  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:524c0aa1d2d8e3e9e1bd171b47963602a3bb5511178b69827b173a95595911b1",
   "note": "The panel list last applied, read back from the record the adapter keeps beside Dashy's page, which both still match.",
   "request": {"method": "POST", "path": "/lemonfiber/dashboard.show/v1/panels", "accept": "application/json"},
   "response": {
