@@ -49,6 +49,13 @@ def cases() -> list[Case]:
         test_bundle.laid(source, {"jellyfin": test_bundle.TREES["jellyfin"]})
         read = bundle.read(test_bundle.stack_of(test_bundle.PINS))
         moved, _ = bundle.moved_tree({**jellyfin, "key": [upstream]}, "f" * 40, source / "jellyfin", read)
+    clashing, clashing_trees = test_bundle.upstream_built(True)
+    caddy = next(pin for pin in bundle.read(clashing).pins if pin["id"] == "caddy")
+    caddy_manifest = bundle.parsed(clashing_trees["caddy"]["plugin.toml"])
+    building = {"caddy": "https://github.com/lemonfiber/lemonfiber-caddy",
+                "caddy-adapter": "https://github.com/lemonfiber-plugins/caddy"}
+    swap = {"caddy": "caddy-adapter", "caddy-adapter": "caddy"}
+    swapped = [{**one, "repository": building[swap[one["service"]]]} for one in caddy["key"]]
     return [
         ("a pin's keys are written as its own tables after it", True,
          '[[plugin.key]]\nservice    = "jellyfin-adapter"' in test_bundle.stack_of(test_bundle.PINS)),
@@ -64,7 +71,12 @@ def cases() -> list[Case]:
         ("a pin whose key names another repository than the one read refused", True,
          keyed.reread_problems({**jellyfin, "key": elsewhere}, manifest) != []),
         ("a key the train writes names the repository that builds the image", True,
-         all(one["repository"] == keyed.builder(jellyfin, "ghcr.io/lemonfiber/plugin-jellyfin") for one in trained)),
+         all(one["repository"] == keyed.builder(jellyfin, "ghcr.io/lemonfiber-plugins/jellyfin") for one in trained)),
+        ("a rebuilt upstream and the adapter of one id each carry the key of the repository that builds it",
+         True, {one["service"]: one["repository"] for one in caddy["key"]} == building),
+        ("a rebuilt upstream's key naming its adapter's repository, and the other way round, refused", True,
+         sum("carries 0 keys the train writes" in line
+             for line in keyed.unkeyed_problems({**caddy, "key": swapped}, caddy_manifest)) == len(building)),
         ("a key for a service the manifest does not declare refused", True,
          any("service 'kavita'" in line for line in test_bundle.offline(with_keys([*trained, {**upstream, "service": "kavita"}])))),
         ("a key in no shape lemonfiber reads refused", True,

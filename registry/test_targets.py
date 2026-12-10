@@ -96,7 +96,7 @@ def template_targets() -> list[Case]:
 def links_refused() -> list[Case]:
     """A fetched revision whose `plugin.toml` or `targets.toml` is a symbolic link is
     refused rather than read where the link points."""
-    plugin = {"origin": "https://github.com/lemonfiber/plugin-komga", "revision": A_COMMIT}
+    plugin = {"origin": "https://github.com/lemonfiber-plugins/komga", "revision": A_COMMIT}
     cases: list[Case] = []
     kept = check.fetched
     with tempfile.TemporaryDirectory() as box:

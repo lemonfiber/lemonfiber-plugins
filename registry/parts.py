@@ -3,8 +3,9 @@
 Per part (ARCH-R266, ARCH-R96, ARCH-R97, ARCH-R222, ARCH-R270, ARCH-R272, ARCH-R285, F2-R5,
 OPS-R86, REPO-R92): its stage, its services, its fills, its forms, its licence, its release,
 and, from its origin's tree, that it runs the image it builds rather than what that image
-builds on. An offered plugin is held to the same at its own stage, `offered`, but for
-its licence: its services are no bundled service (ARCH-R394, F2-R5).
+builds on. Which repository builds an image is read from the image's name alone (REPO-R112).
+An offered plugin is held to the same at its own stage, `offered`, but for its licence: its
+services are no bundled service (ARCH-R394, F2-R5).
 No copy declares a stack table, `[[profile]]`, `[[form]]` or `[[removed]]` (ARCH-R265).
 Across the parts: the reserved register of ids, published ports and proxy hostnames,
 those the proxy's configuration answers on read by `proxied` (ARCH-R269), and the
@@ -22,9 +23,26 @@ import tree
 
 ASSEMBLED = "assembled"
 OFFERED = "offered"
-OWN_ORIGINS = "https://github.com/lemonfiber/"
-OWN_IMAGES = "ghcr.io/lemonfiber/"
+#: The organisation holding the core and every repository but the first-party plugins'.
+CORE_ORG = "lemonfiber"
+#: The organisation holding every first-party plugin's repository (REPO-R94).
+PLUGINS_ORG = "lemonfiber-plugins"
+ORGS = (CORE_ORG, PLUGINS_ORG)
+#: Where both organisations' repositories are, as an origin names them.
+FORGE = "https://github.com/"
+OWN_ORIGINS = tuple(f"{FORGE}{org}/" for org in ORGS)
+#: Where both organisations publish the images they build.
+REGISTRY = "ghcr.io"
+#: The core's repository, whose image is named for it.
+CORE = "lemonfiber"
+#: What a repository in `lemonfiber` building a service's image is called before its id.
 IMAGE_REPOSITORY = "lemonfiber-"
+#: A repository's or an image's last part: lowercase words joined by single dashes.
+NAME = re.compile(r"\A[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+#: How an adapter image published before REPO-R112 ends, `ghcr.io/lemonfiber/<id>-adapter`,
+#: and what the repository that built it, `lemonfiber/plugin-<id>`, was called before its id.
+LEGACY_ADAPTER = "-adapter"
+LEGACY_REPOSITORY = "plugin-"
 OWN_LICENCE = "Hippocratic-3.0"
 OSI = pathlib.Path(__file__).resolve().parent / "spdx_osi.txt"
 CRITICAL = "critical"
@@ -58,19 +76,55 @@ def adapters_of(services: list[dict]) -> list[dict]:
     return [one for one in services if listed(one, "speaks")]
 
 
+def origin_building(image: str) -> str | None:
+    """The origin of the repository either organisation builds `image` in, its tag and digest
+    aside, or none where it is an upstream's (REPO-R112): `ghcr.io/lemonfiber/lemonfiber` in
+    `lemonfiber/lemonfiber`, `ghcr.io/lemonfiber/<id>` in `lemonfiber/lemonfiber-<id>` and
+    `ghcr.io/lemonfiber-plugins/<id>` in `lemonfiber-plugins/<id>`. An adapter published before
+    REPO-R112, `ghcr.io/lemonfiber/<id>-adapter`, was built in `lemonfiber/plugin-<id>`, which is
+    the repository its certificate names."""
+    found = REFERENCE.fullmatch(image.partition("@")[0])
+    segments = found.group(1).split("/") if found else []
+    if len(segments) != 3 or segments[0] != REGISTRY or not NAME.match(segments[2]):
+        return None
+    _, owner, name = segments
+    if owner == PLUGINS_ORG:
+        return f"{FORGE}{PLUGINS_ORG}/{name}"
+    legacy = name.removesuffix(LEGACY_ADAPTER)
+    if owner == CORE_ORG and legacy != name and NAME.match(legacy):
+        return f"{FORGE}{CORE_ORG}/{LEGACY_REPOSITORY}{legacy}"
+    if owner == CORE_ORG:
+        return f"{FORGE}{CORE_ORG}/{name if name == CORE else IMAGE_REPOSITORY + name}"
+    return None
+
+
+def image_built_by(origin: str) -> str | None:
+    """The image the repository at `origin` builds, or none where it builds none by the rule
+    `origin_building` reads."""
+    owner, _, name = origin.removeprefix(FORGE).partition("/")
+    candidates = (f"{REGISTRY}/{owner}/{name}", f"{REGISTRY}/{owner}/{name.removeprefix(IMAGE_REPOSITORY)}")
+    return next((image for image in candidates if origin_building(image) == origin), None)
+
+
 def built_of(services: list[dict]) -> list[dict]:
-    """The services running an image lemonfiber builds: what makes a plugin one that builds an image."""
-    return [one for one in services if str(one.get("image", "")).startswith(OWN_IMAGES)]
+    """The services running an image either organisation builds: what makes a plugin one that
+    builds an image."""
+    return [one for one in services if origin_building(str(one.get("image", ""))) is not None]
+
+
+def legacy_origin(pin: dict) -> str | None:
+    """The repository a plugin in `lemonfiber-plugins` was held in before REPO-R94, which built
+    the adapter images published before REPO-R112, or none for any other origin."""
+    if pin["origin"] != f"{FORGE}{PLUGINS_ORG}/{pin['id']}":
+        return None
+    return f"{FORGE}{CORE_ORG}/{LEGACY_REPOSITORY}{pin['id']}"
 
 
 def published_of(pin: dict, services: list[dict]) -> list[dict]:
-    """The services running an image the plugin's own repository publishes at its tag: each image
-    lemonfiber builds but `ghcr.io/lemonfiber/<id>`, which the repository `lemonfiber-<id>`
-    builds, a plugin's own only where that repository is its origin (OPS-R86, OPS-R93)."""
-    name = pin["id"]
-    upstream = f"{OWN_IMAGES}{name}"
-    own = pin["origin"] == f"{OWN_ORIGINS}{IMAGE_REPOSITORY}{name}"
-    return [one for one in built_of(services) if own or one.get("image") != upstream]
+    """The services running an image the pin's own origin builds, which it publishes at its tag,
+    or built there before it moved (OPS-R86, OPS-R93)."""
+    own = {pin["origin"], legacy_origin(pin)} - {None}
+    return [one for one in services if origin_building(str(one.get("image", ""))) in own]
 
 
 def filled_by(services: list[dict]) -> set[str]:
@@ -101,10 +155,11 @@ def built_on(dockerfile: str) -> str | None:
     return found.group(1) if found else None
 
 
-def unshipped_problems(name: str, manifest: dict, root: pathlib.Path) -> list[str]:
-    """A built part's revision whose service of its id still runs the image its `Dockerfile`
-    builds on, at any digest, rather than the image it builds: one that ships nothing, since
-    what it installs is the upstream its `Dockerfile` adapts (ARCH-R285)."""
+def unshipped_problems(pin: dict, manifest: dict, root: pathlib.Path) -> list[str]:
+    """A built part's revision, its origin's tree in `root`, whose service of its id still runs
+    the image its `Dockerfile` builds on, at any digest, rather than the image its origin
+    builds: one that ships nothing, since what it installs is the upstream its `Dockerfile`
+    adapts (ARCH-R285)."""
     try:
         dockerfile = tree.contained(root, DOCKERFILE)
     except tree.Unreadable as unread:
@@ -112,10 +167,12 @@ def unshipped_problems(name: str, manifest: dict, root: pathlib.Path) -> list[st
     if not dockerfile.is_file():
         return []
     base = built_on(dockerfile.read_text(encoding="utf-8", errors="replace"))
-    own = f"{OWN_IMAGES}{name}"
+    name = pin["id"]
+    own = image_built_by(pin["origin"])
+    built = f"{own}, the image it builds" if own else "the image it builds"
     return [
         f"service {name} runs {service.get('image')}, the image its {DOCKERFILE} builds on, not "
-        f"{own}, the image it builds: a revision ships only once the first pin of that image merges"
+        f"{built}: a revision ships only once the first pin of that image merges"
         for service in services_of(manifest)
         if service.get("id") == name and base is not None
         and service.get("image") != own and service.get("image") == base
@@ -195,7 +252,8 @@ def forms_problems(pin: dict, plugin: dict, forms: list[dict], profiles: list[di
 
 
 def licence_problems(plugin: dict, built: list[dict]) -> list[str]:
-    """An OSI licence, or `Hippocratic-3.0` for lemonfiber's own code in an image it builds (F2-R5)."""
+    """An OSI licence, or `Hippocratic-3.0` for lemonfiber's own code, an upstream under either
+    organisation, in an image it builds (F2-R5)."""
     licence = plugin.get("license")
     if str(plugin.get("upstream", "")).startswith(OWN_ORIGINS) and built:
         return [] if licence == OWN_LICENCE else [

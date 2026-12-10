@@ -2,17 +2,21 @@
 """The keyless identity each image lemonfiber builds is signed as (F5-R17).
 
 The default bundle's pin of a part carries a key for each image the part runs
-(`F3-R36`), and for an image lemonfiber builds under `ghcr.io/lemonfiber/` the train
-writes it: the GitHub Actions issuer, as the subject the workflow of lemonfiber/spec
-that published and attested the image, at the commit the building repository's own
-workflow calls it at, and as the repository the building repository, which the image's
-certificate names as the one the build ran in. The subject is read from the building
-repository's tree at the revision the image was built from, so the pin's review covers
-it:
+(`F3-R36`), and for an image lemonfiber builds, under `ghcr.io/lemonfiber/` or
+`ghcr.io/lemonfiber-plugins/`, the train writes it: the GitHub Actions issuer, as the
+subject the workflow of lemonfiber/spec that published and attested the image, at the
+commit the building repository's own workflow calls it at, and as the repository the
+building repository, which the image's certificate names as the one the build ran in.
+The subject is read from the building repository's tree at the revision the image was
+built from, so the pin's review covers it:
 
-- `ghcr.io/lemonfiber/<id>` is built by `lemonfiber-<id>`, and every other image
-  lemonfiber builds that a plugin runs is built by the plugin's own origin (OPS-R86,
-  OPS-R93);
+- the image names the repository that builds it (REPO-R112): `ghcr.io/lemonfiber/<id>`
+  is built by `lemonfiber/lemonfiber-<id>` and `ghcr.io/lemonfiber-plugins/<id>` by
+  `lemonfiber-plugins/<id>`, so the plugin `caddy` runs `ghcr.io/lemonfiber/caddy`,
+  built by `lemonfiber/lemonfiber-caddy`, beside its adapter
+  `ghcr.io/lemonfiber-plugins/caddy`, built by its own origin (OPS-R86, OPS-R93); an
+  adapter published before REPO-R112, `ghcr.io/lemonfiber/<id>-adapter`, was built by
+  `lemonfiber/plugin-<id>`, the repository its certificate names, and is its pin's own;
 - an image tagged `main-<12 hex>` was built from that commit of its repository's
   default branch, and one tagged `X.Y.Z` from the commit its tag `vX.Y.Z` names
   (OPS-R94);
@@ -84,10 +88,9 @@ def written(subject: object) -> bool:
 
 
 def builder(pin: dict, image: str) -> str:
-    """The repository that builds `image`, which `pin`'s plugin runs."""
-    if image == f"{parts.OWN_IMAGES}{pin['id']}":
-        return f"{parts.OWN_ORIGINS}{parts.IMAGE_REPOSITORY}{pin['id']}"
-    return pin["origin"]
+    """The repository that builds `image`, which `pin`'s plugin runs: the one the image names,
+    or the pin's origin where it names none."""
+    return parts.origin_building(image) or pin["origin"]
 
 
 def called(root: pathlib.Path) -> set[tuple[str, str]]:
@@ -251,13 +254,44 @@ def cases() -> list[tuple[str, bool, bool]]:
     def said(what: str, held: bool) -> None:
         found.append((what, True, held))
 
-    pin = {"id": "dashy", "origin": "https://github.com/lemonfiber/plugin-dashy"}
-    said("the image of a plugin's id is built by lemonfiber-<id>",
+    pin = {"id": "dashy", "origin": "https://github.com/lemonfiber-plugins/dashy"}
+    legacy = "ghcr.io/lemonfiber/dashy-adapter"
+    said("ghcr.io/lemonfiber/<id> is built by lemonfiber/lemonfiber-<id>",
          builder(pin, "ghcr.io/lemonfiber/dashy") == "https://github.com/lemonfiber/lemonfiber-dashy")
-    said("any other image lemonfiber builds is built by the plugin's origin",
-         builder(pin, "ghcr.io/lemonfiber/dashy-adapter") == pin["origin"])
+    said("ghcr.io/lemonfiber-plugins/<id> is built by lemonfiber-plugins/<id>",
+         builder(pin, "ghcr.io/lemonfiber-plugins/dashy") == pin["origin"])
+    said("an adapter published before REPO-R112 is built by lemonfiber/plugin-<id>, as its certificate says",
+         builder(pin, f"{legacy}:0.19.2") == "https://github.com/lemonfiber/plugin-dashy")
+    said("a pin in lemonfiber-plugins publishes the adapter its repository built before it moved",
+         parts.published_of(pin, [{"image": legacy}, {"image": "ghcr.io/lemonfiber/dashy"}]) == [{"image": legacy}])
+    said("a pin elsewhere publishes no adapter of lemonfiber/plugin-<id>",
+         parts.published_of({"id": "dashy", "origin": "https://github.com/someone/dashy"},
+                            [{"image": legacy}]) == [])
+    said("ghcr.io/lemonfiber/lemonfiber is built by lemonfiber/lemonfiber",
+         builder(pin, "ghcr.io/lemonfiber/lemonfiber") == "https://github.com/lemonfiber/lemonfiber")
+    clash = [(f"ghcr.io/{owner}/{name}", f"https://github.com/{owner}/{repository}")
+             for name in ("caddy", "dashy", "medusa", "door")
+             for owner, repository in (("lemonfiber", f"lemonfiber-{name}"), ("lemonfiber-plugins", name))]
+    elsewhere = {"id": "dashy", "origin": "https://github.com/someone/else"}
+    said("a rebuilt upstream and the adapter of one id are built by two repositories, whatever the origin",
+         all(builder(elsewhere, image) == origin for image, origin in clash))
+    said("each repository of a clashing id builds the image named for it",
+         all(parts.image_built_by(origin) == image for image, origin in clash))
+    said("an image is read by its name, its tag and digest aside",
+         builder(pin, f"ghcr.io/lemonfiber-plugins/door:0.19.0@sha256:{'a' * 64}")
+         == "https://github.com/lemonfiber-plugins/door")
+    said("an image neither organisation builds is an upstream's, and the plugin's origin answers for it",
+         [parts.origin_building(image) for image in (
+             "docker.io/library/caddy", "ghcr.io/else/caddy", "ghcr.io/lemonfiber-plugins/x/y",
+             "ghcr.io/lemonfiber-pluginsx/caddy", "registry.example/lemonfiber/caddy")] == [None] * 5
+         and builder(pin, "docker.io/library/caddy") == pin["origin"])
+    said("a repository building no image by the rule builds none",
+         [parts.image_built_by(origin) for origin in (
+             "https://github.com/lemonfiber/spec", "https://github.com/else/caddy",
+             "https://gitlab.com/lemonfiber-plugins/caddy",
+             "https://github.com/lemonfiber-plugins/caddy.git")] == [None] * 4)
     own = {"id": "decline", "origin": "https://github.com/lemonfiber/lemonfiber-decline"}
-    said("a plugin whose origin is lemonfiber-<id> builds its own image",
+    said("a plugin whose origin is lemonfiber/lemonfiber-<id> builds its own image",
          builder(own, "ghcr.io/lemonfiber/decline") == own["origin"])
 
     commit, other, release_file = "1a009421a95d757a2583c613205f34c4e7aaa803", "f" * 40, "release.yml"
@@ -326,7 +360,7 @@ def cases() -> list[tuple[str, bool, bool]]:
              called(nested) == set())
 
     try:
-        built_from("https://github.com/lemonfiber/plugin-dashy", "latest", pathlib.Path("unused"))
+        built_from("https://github.com/lemonfiber-plugins/dashy", "latest", pathlib.Path("unused"))
         said("a tag that names no revision is refused", False)
     except Refusal:
         said("a tag that names no revision is refused", True)

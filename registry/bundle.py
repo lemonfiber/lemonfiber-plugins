@@ -29,9 +29,9 @@ moves are a part's (ARCH-R394).
 Every copy is fetched again from its origin at the pinned revision and compared, the
 revision has to be on its origin's default branch, and it is held to what `check.py`
 holds a registration to (REPO-R61). A revision whose service of the plugin's id still
-runs the image its `Dockerfile` builds on, at any digest, rather than
-`ghcr.io/lemonfiber/<id>`, is held by no pin and moved to by no apply: it ships nothing
-until the first pin of the image it builds merges (ARCH-R285). Nothing from a pinned
+runs the image its `Dockerfile` builds on, at any digest, rather than the image its origin
+builds (REPO-R112), is held by no pin and moved to by no apply: it ships nothing until the
+first pin of the image it builds merges (ARCH-R285). Nothing from a pinned
 repository is executed (REPO-R62).
 
 At schema 2 each pin carries, as `[[plugin.key]]` or `[[offered.key]]`, one key the train
@@ -702,7 +702,7 @@ def held_to_origin(pin: dict, copy: bytes | pathlib.Path) -> tuple[bool, list[st
         if differs:
             return False, differs
         manifest = parsed(dict(theirs)[tree.MANIFEST])
-        unshipped = parts.unshipped_problems(pin["id"], manifest, source)
+        unshipped = parts.unshipped_problems(pin, manifest, source)
         if unshipped:
             return False, unshipped
         try:
@@ -762,7 +762,7 @@ def moved_tree(pin: dict, revision: str, source: pathlib.Path, bundle: Bundle) -
         "tree": tree.digest(files),
     }
     said = [*parts.part_problems(to, parsed(manifest), bundle.table("form"), bundle.table("profile")),
-            *parts.unshipped_problems(pin["id"], parsed(manifest), source)]
+            *parts.unshipped_problems(pin, parsed(manifest), source)]
     if said:
         raise Refusal(f"{pin['id']} at {revision[:12]}: {'; '.join(said)}")
     try:

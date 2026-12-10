@@ -42,7 +42,7 @@ schema = 1
 
 [plugin]
 id       = "komga"
-origin   = "https://github.com/lemonfiber/plugin-komga"
+origin   = "https://github.com/lemonfiber-plugins/komga"
 revision = "8fa05ba718f70624f2c122f8c0371d47e6c90d0e"
 note     = "Read comics, manga and digital magazines in a browser, and on the reading apps you already use."
 ```
@@ -107,10 +107,27 @@ At **schema 2** the bundle also declares the stack's `[[profile]]`, `[[form]]`,
 `revision`, the digests of its `manifest` and its `tree`, what it `fills`, its
 `stage` (`assembled` or `installed`), its `profile` and the upstream's
 `last_release`. It names a `release` only where the plugin builds an image, one
-of its services running an image under `ghcr.io/lemonfiber/`, and every such
-image is then tagged at it. A release is three numbers without a `v`, because
-the train tags no pre-release. `bundle/plugins/<id>/` holds the plugin's tree at
+of its services running an image lemonfiber builds, and every such image its
+origin builds is then tagged at it. A release is three numbers without a `v`,
+because the train tags no pre-release. `bundle/plugins/<id>/` holds the plugin's tree at
 the pinned revision, each file at its path in the plugin's repository.
+
+An image names the repository that builds it (REPO-R112), its tag and digest
+aside:
+
+| Image | Built in |
+| --- | --- |
+| `ghcr.io/lemonfiber/lemonfiber` | `lemonfiber/lemonfiber` |
+| `ghcr.io/lemonfiber/<id>` | `lemonfiber/lemonfiber-<id>` |
+| `ghcr.io/lemonfiber-plugins/<id>` | `lemonfiber-plugins/<id>` |
+
+Any other image is an upstream's. So the plugin `caddy` may run two images
+lemonfiber builds: `ghcr.io/lemonfiber/caddy`, the upstream rebuilt in
+`lemonfiber/lemonfiber-caddy`, and `ghcr.io/lemonfiber-plugins/caddy`, its
+adapter, built in its own repository. The same holds for `dashy`, `medusa` and
+`door`. The train writes each image's key naming the repository that builds it,
+and a part whose service of its id still runs the image its `Dockerfile` builds
+on, rather than the one its origin builds, ships nothing (ARCH-R285).
 
 ### The tree, and its digest
 
@@ -231,7 +248,7 @@ cannot name, a Caddy upstream dialled by placeholder or found dynamically, or a
 Traefik service that is not a plain load balancer of the same file.
 
 At schema 2, and for a part and an offered plugin alike: an upstream image a
-pinned plugin's service runs, any image not under `ghcr.io/lemonfiber/`, whose
+pinned plugin's service runs, any image neither organisation builds, whose
 pinned digest is not an index carrying both `linux/arm64` and `linux/amd64`
 (F2-R6). `registry/platforms.py` asks each digest of its registry with an
 anonymous pull token, and refuses it naming the image, the digest and why: a
@@ -250,7 +267,7 @@ python3 registry/platforms.py               # every upstream image, asked of its
 ## How to register
 
 1. **Have a plugin that passes its own CI.** Copy
-   [`plugin-template`](https://github.com/lemonfiber/plugin-template), replace
+   [`template`](https://github.com/lemonfiber-plugins/template), replace
    the service, record your fixtures, and get your own repository green. Nothing
    here can be registered that would not pass there.
 2. **Fork this repository and add one file**, `plugins/<your-id>.toml`, carrying
@@ -281,7 +298,7 @@ the problem is the registration or the plugin.
 | Job | What it decides |
 | --- | --- |
 | `entries` | Every entry says what an entry may say: a plugin id that matches its filename, an `https` origin with no credentials, a full commit, no field this registry does not read, and no origin registered twice under two names. Its own rules are self-tested first, so a green run is a run whose gate still refuses things. |
-| `harness` | `.github/reader/` is byte-identical to `plugin-template`'s. A registry holding its own fork of the harness would be a second opinion about what a manifest means, and plugin repositories would go green against a rule this one had dropped. |
+| `harness` | `.github/reader/` is byte-identical to `lemonfiber-plugins/template`'s. A registry holding its own fork of the harness would be a second opinion about what a manifest means, and plugin repositories would go green against a rule this one had dropped. |
 | `template` | The template an author starts from, held to those same commands: it validates and proves unmodified, or this repository says so. The byte-diff above answers whether the two harnesses agree; this answers whether the template still passes them. Neither of the other gates asks it — a byte-diff fires on a change to the harness and the template's own CI fires on a commit there, and neither fires when this repository moves to a release that reads the template differently. |
 | `plugins` | Each registered revision is fetched, and out of the data in it the lemonfiber this repository targets is asked `lemonfiber plugin claims`: the manifest against the schema, capability vocabulary and extension points that build publishes, every declared reach checked statically, and every probe, proof and contributed check against that plugin's own recorded responses. |
 
@@ -322,7 +339,7 @@ python3 registry/check.py --template    # the template, held to the same
 `check.py` needs `git` and the network, to fetch the release and the registered
 revisions, and `cargo` where `targets.toml` names a commit.
 
-## Why `plugin-template` is not registered here
+## Why the template is not registered here
 
 It is the repository an author copies, and what it installs — Kavita — is there
 so that its proofs are proofs rather than because anybody should run it. Putting

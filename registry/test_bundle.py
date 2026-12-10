@@ -31,14 +31,14 @@ plugin = []
 
 PIN = {
     "id": "jellyfin",
-    "origin": "https://github.com/lemonfiber/plugin-jellyfin",
+    "origin": "https://github.com/lemonfiber-plugins/jellyfin",
     "release": "0.18.0",
     "revision": "0123456789abcdef0123456789abcdef01234567",
     "manifest": index.DIGEST + "0" * 64,
     "fills": ["media.serve"],
 }
 
-OTHER = {**PIN, "id": "komga", "origin": "https://github.com/lemonfiber/plugin-komga"}
+OTHER = {**PIN, "id": "komga", "origin": "https://github.com/lemonfiber-plugins/komga"}
 
 COPY = b"""schema_version = 1
 
@@ -316,7 +316,7 @@ def escapes() -> list[Case]:
             ("a manifest linked out of the tree refused", True,
              refuses(lambda: tree.manifest_of(linked), tree.Unreadable)),
             ("a Dockerfile linked out of the tree refused", True,
-             parts.unshipped_problems("one", {}, root) == [f"{parts.DOCKERFILE} is outside the tree"]),
+             parts.unshipped_problems({**PIN, "id": "one"}, {}, root) == [f"{parts.DOCKERFILE} is outside the tree"]),
         ]
 
 
@@ -369,7 +369,7 @@ replaces = "jellyfin"
 
 [[service]]
 id = "jellyfin-adapter"
-image = "ghcr.io/lemonfiber/plugin-jellyfin"
+image = "ghcr.io/lemonfiber-plugins/jellyfin"
 tag = "0.18.0"
 reaches = ""
 asks_for = "Nothing"
@@ -417,7 +417,7 @@ def caddy_config(*routes: tuple[str, str | tuple[str, ...]]) -> bytes:
     ]}}}}}, indent=2).encode() + b"\n"
 
 
-CADDY_ADAPTER = (b'\n[[service]]\nid = "caddy-adapter"\nimage = "ghcr.io/lemonfiber/caddy-adapter"\n'
+CADDY_ADAPTER = (b'\n[[service]]\nid = "caddy-adapter"\nimage = "ghcr.io/lemonfiber-plugins/caddy"\n'
                  b'tag = "0.18.0"\nreaches = ""\nasks_for = "Nothing"\nspeaks = ["proxy.front@1"]\n'
                  b'fronts = "caddy"\nprovides = ["proxy.front"]\n')
 
@@ -488,7 +488,7 @@ def pinned(name: str, files: dict[str, bytes], **fields: object) -> dict:
     """A schema 2 pin for a tree, with its digests and the keys the train writes taken from it."""
     pin = {
         "id": name,
-        "origin": f"https://github.com/lemonfiber/plugin-{name}",
+        "origin": f"https://github.com/lemonfiber-plugins/{name}",
         "revision": "1" * 40,
         "manifest": index.digest(files["plugin.toml"]),
         "tree": tree.digest(list(files.items())),
@@ -558,79 +558,6 @@ def added(name: str, path: str, content: bytes) -> tuple[str, dict[str, dict[str
     return edited(name, {path: (b"", content)})
 
 
-FENCE = f"""[fence]
-image  = "ghcr.io/lemonfiber/fence"
-tag    = "0.18.0"
-digest = "sha256:{"a" * 64}"
-
-"""
-
-
-EGRESS = f"""[egress]
-image  = "ghcr.io/lemonfiber/egress"
-tag    = "0.20.0"
-digest = "sha256:{"b" * 64}"
-
-"""
-
-
-def egress_shapes() -> list[Case]:
-    """`read` of the egress image the bundle pins apart from its parts, held as the fence's is."""
-    good = STACK + FENCE + EGRESS + bundle.rendered(list(PINS.values()), 2)
-    refused = [
-        ("an egress image published elsewhere refused",
-         good.replace('"ghcr.io/lemonfiber/egress"', '"ghcr.io/else/egress"')),
-        ("an egress image at the fence's path refused",
-         good.replace('"ghcr.io/lemonfiber/egress"', '"ghcr.io/lemonfiber/fence"')),
-        ("an egress tag with its v refused", good.replace('"0.20.0"\ndigest', '"v0.20.0"\ndigest')),
-        ("a short egress commit tag refused", good.replace('"0.20.0"\ndigest', '"main-0a638820654"\ndigest')),
-        ("an egress digest that is not one refused", good.replace(f'"sha256:{"b" * 64}"', '"sha256:abc"')),
-        ("an egress saying more refused", good.replace('tag    = "0.20.0"\n', 'tag    = "0.20.0"\nsize = "1"\n')),
-        ("an egress at schema 1 refused", EMPTY + '\n[egress]\nimage = "ghcr.io/lemonfiber/egress"\n'),
-    ]
-    read = bundle.read(good)
-    return [
-        ("an egress image pinned beside the fence's is read", False, refuses(lambda: bundle.read(good))),
-        ("the egress image is read as pinned", True,
-         read.images.get("egress") == {"image": "ghcr.io/lemonfiber/egress", "tag": "0.20.0",
-                                       "digest": f"sha256:{'b' * 64}"}),
-        ("an egress commit image is read", False,
-         refuses(lambda: bundle.read(good.replace('"0.20.0"\ndigest', '"main-0a6388206544"\ndigest')))),
-        *((what, True, refuses(lambda text=text: bundle.read(text))) for what, text in refused),
-    ]
-
-
-def fence_shapes() -> list[Case]:
-    """`read` of the image the bundle pins apart from its parts, against each shape it refuses."""
-    good = STACK + FENCE + bundle.rendered(list(PINS.values()), 2)
-    refused = [
-        ("a fence image published elsewhere refused", good.replace('"ghcr.io/lemonfiber/fence"', '"ghcr.io/else/fence"')),
-        ("a fence tag with its v refused", good.replace('"0.18.0"\ndigest', '"v0.18.0"\ndigest')),
-        ("a pre-release fence tag refused", good.replace('"0.18.0"\ndigest', '"0.18.0-beta.1"\ndigest')),
-        ("a short fence commit tag refused", good.replace('"0.18.0"\ndigest', '"main-8de8b3aa2b2"\ndigest')),
-        ("a long fence commit tag refused", good.replace('"0.18.0"\ndigest', '"main-8de8b3aa2b245"\ndigest')),
-        ("an upper-case fence commit tag refused", good.replace('"0.18.0"\ndigest', '"main-8DE8B3AA2B24"\ndigest')),
-        ("a fence commit tag of another branch refused", good.replace('"0.18.0"\ndigest', '"dev-8de8b3aa2b24"\ndigest')),
-        ("a bare fence commit refused", good.replace('"0.18.0"\ndigest', '"8de8b3aa2b24"\ndigest')),
-        ("a fence digest that is not one refused", good.replace(f'"sha256:{"a" * 64}"', '"sha256:abc"')),
-        ("a fence with no digest refused", good.replace(f'digest = "sha256:{"a" * 64}"\n', "")),
-        ("a fence saying more refused", good.replace('tag    = "0.18.0"\n', 'tag    = "0.18.0"\nsize = "1"\n')),
-        ("a fence that is not a table refused", good.replace(FENCE, 'fence = "ghcr.io/lemonfiber/fence"\n\n')),
-        ("a fence at schema 1 refused", EMPTY + '\n[fence]\nimage = "ghcr.io/lemonfiber/fence"\n'),
-        ("a fence after the pins refused", STACK + bundle.rendered(list(PINS.values()), 2) + "\n" + FENCE),
-    ]
-    read = bundle.read(good)
-    return [
-        ("a fence image pinned beside the parts is read", False, refuses(lambda: bundle.read(good))),
-        ("the fence image is read as pinned", True,
-         read.images == {"fence": {"image": "ghcr.io/lemonfiber/fence", "tag": "0.18.0", "digest": f"sha256:{'a' * 64}"}}),
-        ("a fence commit image is read", False,
-         refuses(lambda: bundle.read(good.replace('"0.18.0"\ndigest', '"main-8de8b3aa2b24"\ndigest')))),
-        ("a bundle without a fence pins none", True, bundle.read(stack_of(PINS)).images == {}),
-        *((what, True, refuses(lambda text=text: bundle.read(text))) for what, text in refused),
-    ]
-
-
 def tree_refusals() -> list[tuple[str, str, tuple[str, dict]]]:
     """Each way a schema 2 copy can fail its pin or the contract, what is said of it, and the
     bundle and copies, each pin following its digests."""
@@ -670,9 +597,11 @@ def tree_refusals() -> list[tuple[str, str, tuple[str, dict]]]:
          changed("sabnzbd", "plugin.toml", b'forms = ["dl", "full"]', b'forms = ["dl"]')),
         ("a licence that is not OSI refused", "'Plex-EULA' is not an OSI identifier",
          changed("caddy", "plugin.toml", b'"Apache-2.0"', b'"Plex-EULA"')),
-        ("lemonfiber's own image under another licence refused", 'carries Hippocratic-3.0',
-         changed("jellyfin", "plugin.toml", b'"https://github.com/jellyfin/jellyfin"',
-                 b'"https://github.com/lemonfiber/plugin-jellyfin"')),
+        *((f"lemonfiber's own image, its upstream in {org}, under another licence refused",
+           'carries Hippocratic-3.0',
+           changed("jellyfin", "plugin.toml", b'"https://github.com/jellyfin/jellyfin"',
+                   f'"https://github.com/{org}/{repository}"'.encode()))
+          for org, repository in (("lemonfiber-plugins", "jellyfin"), ("lemonfiber", "lemonfiber-jellyfin"))),
         ("a built image not tagged at the release refused", "not the pinned release '0.18.0'",
          changed("jellyfin", "plugin.toml", b'tag = "0.18.0"', b'tag = "main-0123456789ab"')),
         ("a fill nothing provides refused", "fills 'proxy.front'",
@@ -760,7 +689,7 @@ def trees_held() -> list[Case]:
     unpinned = {key: dict(files) for key, files in TREES.items()}
     unpinned["caddy"]["config/caddy/caddy.json"] += b"\n"
     released_without_image = stack_of({**PINS, "caddy": {**PINS["caddy"], "release": "0.18.0"}})
-    unbuilt_jelly = changed("jellyfin", "plugin.toml", b'"ghcr.io/lemonfiber/plugin-jellyfin"',
+    unbuilt_jelly = changed("jellyfin", "plugin.toml", b'"ghcr.io/lemonfiber-plugins/jellyfin"',
                             b'"docker.io/jellyfin/adapter"')
     return [
         ("copies that are their pins' trees hold", True, offline(good) == []),
@@ -776,39 +705,13 @@ def trees_held() -> list[Case]:
         ("a pin of an image-building plugin may name no release", True, offline(
             stack_of({**PINS, "jellyfin": {k: v for k, v in PINS["jellyfin"].items() if k != "release"}})) == []),
         ("a release names a plugin that builds an image", True, bool(offline(*unbuilt_jelly))),
+        ("an upstream under neither organisation is not lemonfiber's own code", True,
+         parts.licence_problems({"license": "GPL-2.0-only",
+                                 "upstream": "https://github.com/lemonfiber-pluginsx/jellyfin"},
+                                [{"image": "ghcr.io/lemonfiber-plugins/jellyfin"}]) == []),
         ("a copy no pin names refused", True,
          bool(offline(stack_of({k: v for k, v in PINS.items() if k != "caddy"})))),
         *upstream_held(),
-        *fenced_held(),
-        *egressed_held(),
-    ]
-
-
-def fenced_held() -> list[Case]:
-    """A fenced service against the fence image the bundle pins, or does not (ARCH-R363)."""
-    text, trees = changed("sabnzbd", "plugin.toml", b'provides = ["download.usenet"]\n',
-                          b'provides = ["download.usenet"]\nnetwork = { fenced = true }\n')
-    with_fence = text.replace("\n[[plugin]]", "\n" + FENCE + "[[plugin]]", 1)
-    said = "its service 'sabnzbd' is fenced, and the bundle pins no [fence] image"
-    return [
-        ("a fenced service with no fence image pinned refused", True, said in offline(text, trees)),
-        ("a fenced service beside a pinned fence image holds", True, offline(with_fence, trees) == []),
-        ("a fence image pinned for no fenced service holds", True,
-         offline(stack_of(PINS).replace("\n[[plugin]]", "\n" + FENCE + "[[plugin]]", 1)) == []),
-    ]
-
-
-def egressed_held() -> list[Case]:
-    """A service declaring egress against the egress image the bundle pins, or does not (ARCH-R498)."""
-    text, trees = changed("sabnzbd", "plugin.toml", b'provides = ["download.usenet"]\n',
-                          b'provides = ["download.usenet"]\negress = { hosts = [] }\n')
-    with_egress = text.replace("\n[[plugin]]", "\n" + EGRESS + "[[plugin]]", 1)
-    said = "its service 'sabnzbd' declares egress, and the bundle pins no [egress] image"
-    return [
-        ("a service declaring egress with no egress image pinned refused", True, said in offline(text, trees)),
-        ("a service declaring egress beside a pinned egress image holds", True, offline(with_egress, trees) == []),
-        ("an egress image pinned for no service declaring egress holds", True,
-         offline(stack_of(PINS).replace("\n[[plugin]]", "\n" + EGRESS + "[[plugin]]", 1)) == []),
     ]
 
 
@@ -933,11 +836,14 @@ def first_pins() -> list[Case]:
             ("upstream", BUILT_ON_UPSTREAM), ("base", BUILT_ON_A_BASE),
             ("untagged", b"FROM docker.io/jellyfin/jellyfin\n"))}
         laid(root / "trees", {**trees, "none": TREES["jellyfin"]})
-        unshipped = {name: parts.unshipped_problems("jellyfin", bundle.parsed(TREES["jellyfin"]["plugin.toml"]),
-                                                    root / "trees" / name)
+        manifest = bundle.parsed(TREES["jellyfin"]["plugin.toml"])
+        unshipped = {name: parts.unshipped_problems(PINS["jellyfin"], manifest, root / "trees" / name)
                      for name in ("upstream", "base", "untagged", "none")}
+        origins = {name: parts.unshipped_problems({**PINS["jellyfin"], "origin": f"https://github.com/{name}"},
+                                                  manifest, root / "trees" / "upstream")
+                   for name in ("lemonfiber/lemonfiber-jellyfin", "else/jellyfin")}
         own = bundle.parsed(TREES["jellyfin"]["plugin.toml"].replace(
-            b'image = "docker.io/jellyfin/jellyfin"', b'image = "ghcr.io/lemonfiber/jellyfin"'))
+            b'image = "docker.io/jellyfin/jellyfin"', b'image = "ghcr.io/lemonfiber-plugins/jellyfin"'))
         refused_move = refuses(lambda: bundle.moved_tree(PINS["jellyfin"], "f" * 40, root / "trees" / "upstream", read))
         moved_beside_a_base, _ = bundle.moved_tree(PINS["jellyfin"], "f" * 40, root / "trees" / "base", read)
         revision = committed(root / "origin", trees["upstream"])
@@ -956,11 +862,14 @@ def first_pins() -> list[Case]:
              "from localhost:5000/x/y:1\n", "RUN true\n")] == ["caddy", "localhost:5000/x/y", None]),
         ("a part still running what its Dockerfile builds on ships nothing, at any digest", True,
          bool(unshipped["upstream"]) and bool(unshipped["untagged"])
-         and "ghcr.io/lemonfiber/jellyfin" in unshipped["upstream"][0]),
+         and "not ghcr.io/lemonfiber-plugins/jellyfin, the image it builds" in unshipped["upstream"][0]),
+        ("the image it builds is the one its origin builds, in either organisation, or none named", True,
+         "not ghcr.io/lemonfiber/jellyfin, the image it builds" in origins["lemonfiber/lemonfiber-jellyfin"][0]
+         and "not the image it builds" in origins["else/jellyfin"][0]),
         ("a Dockerfile building on another image, or none, ships", True,
          unshipped["base"] == [] and unshipped["none"] == []),
         ("a part running the image it builds ships", True,
-         parts.unshipped_problems("jellyfin", own, root) == []),
+         parts.unshipped_problems(PINS["jellyfin"], own, root) == []),
         ("the train does not move a pin to a revision before its first pin", True, refused_move),
         ("the train moves a pin to a revision building on another image", True,
          moved_beside_a_base["revision"] == "f" * 40),
@@ -971,6 +880,7 @@ def first_pins() -> list[Case]:
 
 def self_test() -> int:
     """Each rule, against the shape it exists to refuse."""
+    import test_images
     import test_proxied
     import test_rolling
     import test_stack
@@ -980,7 +890,7 @@ def self_test() -> int:
     kept, keyed.identity = keyed.identity, lambda origin, tag: test_keyed.SUBJECT
     try:
         cases = (*shapes(), *pairs(), *held_copies(), *moves(), *bindings(), *vector(), *escapes(),
-                 *test_stack.cases(), *fence_shapes(), *egress_shapes(), *trees_held(), *test_proxied.cases(),
+                 *test_stack.cases(), *test_images.cases(), *trees_held(), *test_proxied.cases(),
                  *tree_moves(), *tree_apply(), *test_targets.cases(), *first_pins(),
                  *test_rolling.cases(), *keyed.cases(), *test_keyed.cases())
     finally:
