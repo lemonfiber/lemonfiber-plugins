@@ -1,5 +1,5 @@
 {
-  "recorded_from": "docker.io/emby/embyserver@sha256:cc19db1b53db4874143d4356bb5e1cdd6dac590f2818c02898d346dee3e460c7",
+  "recorded_from": "docker.io/emby/embyserver@sha256:3313223be3d014300d53f75e4d3ea891848125b9a36058dca366d6333af5d808",
   "note": "Emby holds no list of origins and answers every origin, so the adapter answers unsupported and the core never relies on it.",
   "request": {"method": "POST", "path": "/lemonfiber/media.serve/v1/allow_only", "accept": "application/json"},
   "response": {

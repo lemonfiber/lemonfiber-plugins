@@ -1,5 +1,5 @@
 {
-  "recorded_from": "docker.io/emby/embyserver@sha256:cc19db1b53db4874143d4356bb5e1cdd6dac590f2818c02898d346dee3e460c7",
+  "recorded_from": "docker.io/emby/embyserver@sha256:3313223be3d014300d53f75e4d3ea891848125b9a36058dca366d6333af5d808",
   "note": "The internal TLS port turned on with the throwaway certificate lemonfiber wrote into Emby's configuration directory: the server's configuration is written and read back, and Emby loads a certificate only when it starts, so it is in force once Emby restarts.",
   "request": {"method": "POST", "path": "/lemonfiber/media.serve/v1/serve_tls", "accept": "application/json"},
   "response": {"status": 205}
