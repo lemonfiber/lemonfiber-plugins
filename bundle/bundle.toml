@@ -177,13 +177,13 @@ profiles    = ["search", "usenet", "torrent", "tv", "movies", "music", "books", 
 id          = "library"
 name        = "Library"
 description = "Serve what exists. Requires no third-party accounts."
-profiles    = ["media"]
+profiles    = ["media", "proxy"]
 
 [[form]]
 id          = "full"
 name        = "Full"
 description = "The lot."
-profiles    = ["search", "usenet", "torrent", "tv", "movies", "music", "books", "subs", "media", "tuning", "dash"]
+profiles    = ["search", "usenet", "torrent", "tv", "movies", "music", "books", "subs", "media", "tuning", "dash", "proxy"]
 
 [[form]]
 id          = "proxy"
@@ -316,10 +316,9 @@ repository = "https://github.com/lemonfiber/plugin-bindery"
 [[plugin]]
 id           = "caddy"
 origin       = "https://github.com/lemonfiber/plugin-caddy"
-release      = "0.19.0"
-revision     = "8fc1dc08791b48213bd633af83ad210dd41a863f"
-manifest     = "sha256:ae930d6e5127423ea94fcbd36bcbc6398fa62f7d86a4ed3ac19e4c49c820c617"
-tree         = "sha256:6084ec747552dc95b457d3ff916c0f37ffc88275eecb592a8b8e0bfae31546fa"
+revision     = "012d2dd1e88ba09e8a930c0d215e8e065f7faf42"
+manifest     = "sha256:0d04073547842756eb878086af6385f7d8f49e1d5f54a35cd4c7d14cea92f256"
+tree         = "sha256:634a804bca81678d464c08540427776f5734fbc071bea971a12593ed682c6b2c"
 fills        = ["proxy.front"]
 stage        = "installed"
 profile      = "proxy"
@@ -334,7 +333,7 @@ repository = "https://github.com/lemonfiber/lemonfiber-caddy"
 [[plugin.key]]
 service    = "caddy-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-caddy"
 
 [[plugin]]
@@ -804,17 +803,16 @@ repository = "https://github.com/lemonfiber/plugin-nzbget"
 [[offered]]
 id           = "traefik"
 origin       = "https://github.com/lemonfiber/plugin-traefik"
-release      = "0.19.0"
-revision     = "4d9f1a9999479bf3fe98b2f3a1dfe39cff1b7063"
-manifest     = "sha256:979b0837047fe1dd828cabd157e3b2140dbf85d69e56621148fc799ed4c7b73c"
-tree         = "sha256:aaad244e6d5cea3238ecfb3d9e8c97dd9c89f0f9ec5c2bd506e1fb65e6a58a17"
+revision     = "15469d157e7c339fe3333e6f973c0f59f06e2f73"
+manifest     = "sha256:15c235f074b0dfd923d7e671f110b6b896d93597ee2d7b6e68aeae8fe390272b"
+tree         = "sha256:ef2332dc711d54cbbd483c6f0c2f336934bedb30bf15ac35dc0062959caf66f2"
 profile      = "proxy"
 last_release = "2026-11-13"
 
 [[offered.key]]
 service    = "traefik-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-traefik"
 
 [[offered]]

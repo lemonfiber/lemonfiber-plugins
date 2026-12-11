@@ -3,12 +3,12 @@ schema_version = 1
 [plugin]
 id          = "traefik"
 name        = "Traefik"
-version     = "0.19.0"
+version     = "0.19.1"
 description = "Friendly hostnames instead of ports"
 without_it  = "Use localhost:8989 and friends"
 upstream    = "https://github.com/traefik/traefik"
 license     = "MIT"
-forms       = ["proxy"]
+forms       = ["library", "full", "proxy"]
 
 [[service]]
 id          = "traefik"
@@ -36,8 +36,8 @@ listens = 8443
 id            = "traefik-adapter"
 name          = "Traefik adapter"
 image         = "ghcr.io/lemonfiber/traefik-adapter"
-digest        = "sha256:8d61db25bda1a08d97102973422af506d123041cb8af2ea7d2e5178ca2013b33"
-tag           = "0.19.0"
+digest        = "sha256:d716df17312811f27036de210a88b27aaa282ac76b72c019d83f9269bd3b5853"
+tag           = "main-af7fd8091799"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's proxy.front contract by writing the routes lemonfiber hands it into the dynamic configuration Traefik, beside it, watches and takes up at once."
