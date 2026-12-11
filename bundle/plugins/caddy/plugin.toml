@@ -3,12 +3,12 @@ schema_version = 1
 [plugin]
 id          = "caddy"
 name        = "Caddy"
-version     = "0.19.0"
+version     = "0.19.1"
 description = "Friendly hostnames instead of ports"
 without_it  = "Use localhost:8989 and friends"
 upstream    = "https://github.com/caddyserver/caddy"
 license     = "Apache-2.0"
-forms       = ["proxy"]
+forms       = ["library", "full", "proxy"]
 
 [[service]]
 id          = "caddy"
@@ -46,8 +46,8 @@ to   = "/config"
 id            = "caddy-adapter"
 name          = "Caddy adapter"
 image         = "ghcr.io/lemonfiber/caddy-adapter"
-digest        = "sha256:47e2ef916c234f861dea352f4d113bab65f1a2afe45248462f2fa5bd439fa1f9"
-tag           = "0.19.0"
+digest        = "sha256:7b6c5553c283da8465123b4c9f5136af9f4d78812ae66925db1a14582fc7fcba"
+tag           = "main-2b530d8764d2"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's proxy.front contract by writing the routes lemonfiber hands it into the JSON configuration Caddy, beside it, reads when it starts."
