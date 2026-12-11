@@ -298,10 +298,10 @@ repository = "https://github.com/lemonfiber/plugin-bazarr"
 [[plugin]]
 id           = "bindery"
 origin       = "https://github.com/lemonfiber/plugin-bindery"
-release      = "0.19.0"
-revision     = "6bcca5a3729859e4bf9562cbd3ebd64b147bb9fe"
-manifest     = "sha256:4e616d1a0e52c189ade94343fcabb20d263982845541f9ad80b5ab597122c908"
-tree         = "sha256:30ed2300c424b35ad465ccbaa2f56b1e5699a246822a09c13d67216d335ad847"
+release      = "0.19.1"
+revision     = "5f14f51826115019134247047df400ae35617cfd"
+manifest     = "sha256:482b58464c0c9407a10ff634dd4acc0da824268d8ce707bb414a1140f8b6504f"
+tree         = "sha256:bee3d1a412cd5ceb7cd2e4e284a49d35b23d19ba45d8993e8339217b77c205ff"
 fills        = ["books.curate", "library.curate"]
 stage        = "installed"
 profile      = "books"
@@ -310,7 +310,7 @@ last_release = "2026-11-16"
 [[plugin.key]]
 service    = "bindery-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-bindery"
 
 [[plugin]]
