@@ -280,10 +280,10 @@ repository = "https://github.com/lemonfiber/plugin-audiobookshelf"
 [[plugin]]
 id           = "bazarr"
 origin       = "https://github.com/lemonfiber/plugin-bazarr"
-release      = "0.19.0"
-revision     = "126ab750f39df506b283138a242e67d13314b2c5"
-manifest     = "sha256:240e04be1488ccac975a3bfbe4c066bb9c54a135720140514051982545a36573"
-tree         = "sha256:d4bcb52794a30607990f2a6029bb26e20678853961bba57fc57f741a47e0c05f"
+release      = "0.19.1"
+revision     = "906ad21354f29ebb399d2800d40d9e13ff11a03d"
+manifest     = "sha256:42462c93f05db91885113fb5a838e4db9711f094a85f727365b41ce867425c68"
+tree         = "sha256:036a1d39fd51c0adccf0a6328f222f9e63b8ac826926a23a410eddbd54695109"
 fills        = ["subtitles.fetch"]
 stage        = "installed"
 profile      = "subs"
@@ -292,7 +292,7 @@ last_release = "2026-09-26"
 [[plugin.key]]
 service    = "bazarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-bazarr"
 
 [[plugin]]
