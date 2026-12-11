@@ -536,10 +536,10 @@ repository = "https://github.com/lemonfiber/plugin-prowlarr"
 [[plugin]]
 id           = "qbittorrent"
 origin       = "https://github.com/lemonfiber/plugin-qbittorrent"
-release      = "0.19.0"
-revision     = "4af552f472ca7af2e02c168596235d7edd6224e1"
-manifest     = "sha256:274125dc4f3481a7f22a1c62f97071ccc14cfe163cb369cf25d4e28d989a1d1f"
-tree         = "sha256:e118fe1448bb6f139a2f8d732108b77f8dbb88854c676fbcce413fd416c8082e"
+release      = "0.19.1"
+revision     = "8c0b796e1a716d4fddb45f7b06b923a9b3861609"
+manifest     = "sha256:1e0164dbbb9abe85af6b0cd64965052cef7d5edcba6fc7c084d87043840afa86"
+tree         = "sha256:a7c1cf8162bcef90c5ab4a249242abe2de90489af140caa6bfa93642e4a3760f"
 fills        = ["download.torrent"]
 stage        = "installed"
 profile      = "torrent"
@@ -548,7 +548,7 @@ last_release = "2026-09-28"
 [[plugin.key]]
 service    = "qbittorrent-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-qbittorrent"
 
 [[plugin]]
