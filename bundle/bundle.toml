@@ -392,10 +392,10 @@ repository = "https://github.com/lemonfiber/lemonfiber-door"
 [[plugin]]
 id           = "flaresolverr"
 origin       = "https://github.com/lemonfiber/plugin-flaresolverr"
-release      = "0.19.0"
-revision     = "e474c2540e0ff22596f1fa9a92bb19cabfc8a972"
-manifest     = "sha256:c18fdc5ecc56f6cf76c12bf422aa23e7c02e99ac0bf69f6137086cd56acd99d1"
-tree         = "sha256:459a372f5d2444ba36b6ea3ea0d5666ffccbbd856d8d474fb699b53dee906306"
+release      = "0.19.1"
+revision     = "88188beb92a702009bf0b4a01d3a2297c32d28dc"
+manifest     = "sha256:d8c58f8437dfc80bf0aeb0b208b7734c4c9cf447646ceedcd29b0a584774cc72"
+tree         = "sha256:6ad4cc6a073fa96afad4e2a6ea55e7df18642c9818d017545cbf6d26efb13f00"
 fills        = ["indexer.proxy"]
 stage        = "installed"
 profile      = "search"
@@ -404,7 +404,7 @@ last_release = "2026-09-12"
 [[plugin.key]]
 service    = "flaresolverr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-flaresolverr"
 
 [[plugin]]
