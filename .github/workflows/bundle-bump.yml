@@ -17,6 +17,9 @@
 # commit on the rolling branch's head, carrying the moves already there, and moves
 # the branch only as a fast-forward from that head, so a run that lost the race
 # builds again on the head that won and on the `main` that holds every merged move.
+# A train releases every plugin at once, so a run keeps losing for as long as the
+# burst lasts: it tries again until `RETRY_FOR_S` has passed, after a random wait
+# of a few seconds, so the runs that lost together do not build again together.
 #
 # Only the release App dispatches it, from a plugin's own release, and only against
 # main: a run asked for or re-run by anyone else, or from another ref, is refused
@@ -52,7 +55,11 @@ env:
   # (a plugin's own release workflow) and a built part's (spec's first-party-image).
   ADAPTER_PIN_BRANCH: release/adapter-pin
   IMAGE_PIN_BRANCH: release/image-pin
-  ATTEMPTS: 5
+  # How long a run keeps building again after losing the race, and the bounds of
+  # the random wait between its tries, in seconds.
+  RETRY_FOR_S: 2400
+  RETRY_WAIT_MIN_S: 5
+  RETRY_WAIT_SPREAD_S: 25
 
 jobs:
   bump:
@@ -60,7 +67,7 @@ jobs:
       github.ref == 'refs/heads/main'
       && endsWith(github.actor, '[bot]') && endsWith(github.triggering_actor, '[bot]')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 50
     outputs:
       branch: ${{ env.BRANCH }}
       head: ${{ steps.said.outputs.head }}
@@ -140,7 +147,10 @@ jobs:
             || { echo "::error::'${ORIGIN}' is not a repository address"; exit 1; }
           staging="${BRANCH}-${PLUGIN}-staging"
 
-          for attempt in $(seq "$ATTEMPTS"); do
+          deadline=$((SECONDS + RETRY_FOR_S))
+          attempt=0
+          while :; do
+            attempt=$((attempt + 1))
             main="$(python3 registry/rolling.py --newest-main)"
             [[ "$main" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::main named '${main}'"; exit 1; }
             python3 registry/bundle.py --self-test
@@ -263,10 +273,14 @@ jobs:
               echo "built=${built}" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            echo "::notice::attempt ${attempt}: another run moved the rolling branch first; building again on its head."
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "::error::the rolling branch moved under every one of ${attempt} attempts in ${RETRY_FOR_S} seconds"
+              exit 1
+            fi
+            wait_s=$((RETRY_WAIT_MIN_S + RANDOM % RETRY_WAIT_SPREAD_S))
+            echo "::notice::attempt ${attempt}: another run moved the rolling branch first; building again on its head in ${wait_s} seconds."
+            sleep "$wait_s"
           done
-          echo "::error::the rolling branch moved under every one of ${ATTEMPTS} attempts"
-          exit 1
 
       # A run that lost the race to a later one leaves the pull request to it: the
       # later run's commit carries this move, and that run opens or edits and arms
