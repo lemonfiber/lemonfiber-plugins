@@ -590,10 +590,10 @@ repository = "https://github.com/lemonfiber/plugin-recyclarr"
 [[plugin]]
 id           = "request-gate"
 origin       = "https://github.com/lemonfiber/lemonfiber-request-gate"
-release      = "0.19.0"
-revision     = "b213cd70caa3cc1f1010bcd031a65dff48515cbe"
-manifest     = "sha256:cd433ac056629514298abf81ecf0e2cf4796e5d7c860615d4822b10021e5233b"
-tree         = "sha256:ed3ec5b7817a85745732972aef21f476893c7eda92d393ec5e970dbb9f6edebe"
+release      = "0.19.1"
+revision     = "26da701ff6d1925639cbdbfae9f04dd18ad0724d"
+manifest     = "sha256:1b2c201052b0bf7207ea59576847a5a83cb4cf9e1ff7b626a681488a369c158d"
+tree         = "sha256:07ffd82983ecfbad656f92f78cdc5952af5c9aa6e9002d0714720e7b6912496e"
 fills        = ["request.gate"]
 stage        = "installed"
 profile      = "media"
@@ -602,13 +602,13 @@ last_release = "2026-10-06"
 [[plugin.key]]
 service    = "request-gate"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/lemonfiber-request-gate"
 
 [[plugin.key]]
 service    = "request-gate-egress"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/lemonfiber-request-gate"
 
 [[plugin]]
