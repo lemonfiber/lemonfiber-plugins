@@ -615,10 +615,10 @@ repository = "https://github.com/lemonfiber/lemonfiber-request-gate"
 [[plugin]]
 id           = "sabnzbd"
 origin       = "https://github.com/lemonfiber/plugin-sabnzbd"
-release      = "0.19.1"
-revision     = "c44b1d3271248ff58ec9d6c01bff589e4e4e6667"
-manifest     = "sha256:4aacc972407a678695931864ccb8a41097cb95c4a3378324f1441255fe369f06"
-tree         = "sha256:e5f8cbb114504a02df03dbfab2c0a4f1dc4d9ca7c220efc5eb5e258f1fc2615c"
+release      = "0.19.2"
+revision     = "b816629ef40241f4bbfc5f417f1e6afe9321605a"
+manifest     = "sha256:9b3ac513e7ad9e70b15b545b82e6bfb6b0021055afa29aa5b3e5840473db7049"
+tree         = "sha256:2e493fee6de602872ccc97ea58bdb11f5155ca7f8af3980bd806ef47e59555b7"
 fills        = ["download.usenet"]
 stage        = "installed"
 profile      = "usenet"
@@ -627,7 +627,7 @@ last_release = "2026-09-08"
 [[plugin.key]]
 service    = "sabnzbd-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-sabnzbd"
 
 [[plugin]]
