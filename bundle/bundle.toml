@@ -757,10 +757,10 @@ repository = "https://github.com/lemonfiber/plugin-emby"
 [[offered]]
 id           = "medusa"
 origin       = "https://github.com/lemonfiber/plugin-medusa"
-release      = "0.19.1"
-revision     = "a9fd618b2bdcda7665efbff83e00f3d2dd33ae11"
-manifest     = "sha256:e41f53b2d11013ca08a659d4fc40e3b4a5ff4faab7cbc33d7d0ffac004c9580a"
-tree         = "sha256:90b5a6d1f2512fd53d1329e3c4c03869e0bc87129d5361c48808c61268aa0e1a"
+release      = "0.19.2"
+revision     = "2fc72a97f3fe53a29ccb1af3b93ca6daa21711df"
+manifest     = "sha256:a0d20d4634e4b210dd84a7bd7ba5b637a06d54e2a24341f75b366d82040aafff"
+tree         = "sha256:395d3b603f5937ba825682720a1ed4f5397a7d1326718afa0003a39e2d28fe70"
 profile      = "tv"
 last_release = "2026-10-18"
 
@@ -773,7 +773,7 @@ repository = "https://github.com/lemonfiber/lemonfiber-medusa"
 [[offered.key]]
 service    = "medusa-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-medusa"
 
 [[offered]]
