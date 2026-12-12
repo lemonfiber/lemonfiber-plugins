@@ -669,10 +669,10 @@ repository = "https://github.com/lemonfiber/plugin-sonarr"
 [[plugin]]
 id           = "unpackerr"
 origin       = "https://github.com/lemonfiber/plugin-unpackerr"
-release      = "0.19.0"
-revision     = "3ac20b1a058ae0b0da464ceb76f52931bdbb7f35"
-manifest     = "sha256:2bceeece39ef7ef59e57efdd3849b9b893909a8d017f9fe78bd5d66b7ac372cd"
-tree         = "sha256:fd535739d0ce356aec015df899f5de43f79ea375094e7640f598e374e9f73985"
+release      = "0.19.1"
+revision     = "e49719efc91d488ced023beed85cf91001ac30ff"
+manifest     = "sha256:8adfe95c2e8354daaf09be193a2ba44c746145e7b18f1eaff4f3b2fcb79c1618"
+tree         = "sha256:8380eba2a0a9ab5ea12483e38d37cde3d0b486ad86e548cb28e4180cd03c56ae"
 fills        = ["archive.extract"]
 stage        = "installed"
 profile      = "tuning"
@@ -681,7 +681,7 @@ last_release = "2026-08-31"
 [[plugin.key]]
 service    = "unpackerr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-unpackerr"
 
 [[offered]]
