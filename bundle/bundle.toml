@@ -358,10 +358,10 @@ repository = "https://github.com/lemonfiber/plugin-calibre-web-automated"
 [[plugin]]
 id           = "decline"
 origin       = "https://github.com/lemonfiber/lemonfiber-decline"
-release      = "0.19.1"
-revision     = "1bf0a87b6406dc548c909bade17be22ad0870373"
-manifest     = "sha256:af59ba82dc12547e408248abd5c034c54124357b4713608cef97a1555e4e987e"
-tree         = "sha256:dd94d73c527fcd6f82ffa63ea9eb5f2d62f7165cbb3f6c92eb829ec35164ef77"
+release      = "0.19.2"
+revision     = "2136697c6706d0cd4280580d374075a7cb9ee43e"
+manifest     = "sha256:f90f45948577e49f6964060ef4f00bf7cde57c306f09be060984297c1bed28a9"
+tree         = "sha256:33487430c8f202fc252dd4bd64cb2a24b2d6b47b5717b90a13c39adad1517afc"
 fills        = ["invite.decline"]
 stage        = "installed"
 profile      = "media"
@@ -370,7 +370,7 @@ last_release = "2026-10-06"
 [[plugin.key]]
 service    = "decline"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@84c664ecf225c3f262d9ae160dee828925238574"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/lemonfiber-decline"
 
 [[plugin]]
