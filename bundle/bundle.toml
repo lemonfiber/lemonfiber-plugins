@@ -804,17 +804,17 @@ repository = "https://github.com/lemonfiber/plugin-nzbget"
 [[offered]]
 id           = "traefik"
 origin       = "https://github.com/lemonfiber/plugin-traefik"
-release      = "0.19.1"
-revision     = "fd77b640644647b44c0a66457b7f13ec3b05e1b5"
-manifest     = "sha256:9e1ecd70c3780dd50dbdb4abaf1f9ea1ea6a3703889cbbb29d111bf8e7096837"
-tree         = "sha256:aa5fa6e65f1733f0f5ba6d05dcb71b82b6e8683ca1f41a004e89f9f67257d0fa"
+release      = "0.19.2"
+revision     = "2fb227293e651aeac831769df409ec8ac72184e8"
+manifest     = "sha256:f16147052e43aab08dc28f26d91567d540da21ed93b4111098394f77ebd08236"
+tree         = "sha256:26aae88a07c5f8ab32a38115ace0d31a46a370b32f34934957c46e048963fe1e"
 profile      = "proxy"
 last_release = "2026-11-13"
 
 [[offered.key]]
 service    = "traefik-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-traefik"
 
 [[offered]]
