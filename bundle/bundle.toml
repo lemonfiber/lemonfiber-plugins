@@ -687,17 +687,17 @@ repository = "https://github.com/lemonfiber/plugin-unpackerr"
 [[offered]]
 id           = "byparr"
 origin       = "https://github.com/lemonfiber/plugin-byparr"
-release      = "0.19.1"
-revision     = "63247aa4301f0fcab9e42c533159cf4a33400db6"
-manifest     = "sha256:a45d678396c64411786346e73569a754074d34c7e30f2f03a1b170213b39d39a"
-tree         = "sha256:191aeb916f7d33ff0aa1c9b22491753f0c6c4b67db44186a89c149d8685483b7"
+release      = "0.19.2"
+revision     = "a964a164cb3c962a139e1a8b8ceaaef7bfd950a0"
+manifest     = "sha256:dc3943e2ac5dabf250057dd484f955e628a9dd8fa16b08905abb0058d166eae0"
+tree         = "sha256:8f02c80473abcc46147ae4ee07f6fbfe04a56ad2568c83de5636025d6e84be84"
 profile      = "search"
 last_release = "2026-11-05"
 
 [[offered.key]]
 service    = "byparr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-byparr"
 
 [[offered]]
