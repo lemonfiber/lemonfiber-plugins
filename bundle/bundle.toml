@@ -482,10 +482,10 @@ repository = "https://github.com/lemonfiber/plugin-lidarr"
 [[plugin]]
 id           = "navidrome"
 origin       = "https://github.com/lemonfiber/plugin-navidrome"
-release      = "0.19.0"
-revision     = "fac1c084048c5178c2ba96453e9d838867f2d1d8"
-manifest     = "sha256:bcb88f7e7ee52a9496ba8462208672ecf64abdc3f6f940759ba622ad8313c1cc"
-tree         = "sha256:9e27b5e8d4a171e688e918fb8c2b95d687e363441829665c66f8da8939cb2d4e"
+release      = "0.19.1"
+revision     = "0eeb887a33a2be0944372424a2a3fed4851a0a2f"
+manifest     = "sha256:afe3e92b456c2069720eba65c9364aa438c4aee72a09f99ef80042e4c878b431"
+tree         = "sha256:8d5d6ed0f69e2b11147aa5b86597a3a76bc2c9a619cfc39f6dcb7596258e8cc4"
 fills        = ["media.serve"]
 stage        = "installed"
 profile      = "media"
@@ -494,7 +494,7 @@ last_release = "2026-09-24"
 [[plugin.key]]
 service    = "navidrome-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-navidrome"
 
 [[plugin]]
