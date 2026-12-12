@@ -633,10 +633,10 @@ repository = "https://github.com/lemonfiber/plugin-sabnzbd"
 [[plugin]]
 id           = "seerr"
 origin       = "https://github.com/lemonfiber/plugin-seerr"
-release      = "0.19.1"
-revision     = "56a8f9d6e088394b4fcfefd3c15340b54b680db2"
-manifest     = "sha256:c150be0f0e0168f88eed8c0fe07911f18a3f2d4e0d69c8a4037ccadc2496e8c9"
-tree         = "sha256:f83edda67b7b8c6823c34aa6ce16063a63355fc68410e8e759e71ec72fd428a2"
+release      = "0.19.2"
+revision     = "febb359f351f561d8d058a7fba6fea0dec5c7ba6"
+manifest     = "sha256:322dd0236a1ff897a800b8e64df8d71c0ff52be69dfadad07e0eefbecad5233f"
+tree         = "sha256:8748257f4a42eb9dabd797d01663a396010f602343ce61f6f741a9c1eecb98d4"
 fills        = ["request.intake"]
 stage        = "installed"
 profile      = "media"
@@ -645,7 +645,7 @@ last_release = "2026-09-28"
 [[plugin.key]]
 service    = "seerr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-seerr"
 
 [[plugin]]
