@@ -788,17 +788,17 @@ last_release = "2026-11-04"
 [[offered]]
 id           = "nzbget"
 origin       = "https://github.com/lemonfiber/plugin-nzbget"
-release      = "0.19.1"
-revision     = "0a1c5e760f6d7f7e3c3fb858f55047cafbd2c766"
-manifest     = "sha256:825e6fc7e0c3e2f47d0b801a62f76f9f6466d33fb35ecd50595aa0a404acd29b"
-tree         = "sha256:5cf730770f2300213c09f67d9521b62fdd11535d79dbc7f004ba83480f235ea2"
+release      = "0.19.2"
+revision     = "b58e53bd37dd542a24ee363f260e0fb44c26161f"
+manifest     = "sha256:59225e12c4cdae491a5464dc5b9861382d34eaed33dee6fedb061463a53b146e"
+tree         = "sha256:2d5963f8d50c26c9711a7316626f4ab5b04e937a6da9f4b67542be3c402df70d"
 profile      = "usenet"
 last_release = "2026-08-27"
 
 [[offered.key]]
 service    = "nzbget-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-nzbget"
 
 [[offered]]
