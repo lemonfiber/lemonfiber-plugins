@@ -555,10 +555,10 @@ repository = "https://github.com/lemonfiber/plugin-qbittorrent"
 [[plugin]]
 id           = "radarr"
 origin       = "https://github.com/lemonfiber/plugin-radarr"
-release      = "0.19.1"
-revision     = "3a98da55249adb41cec858d7a07ab30e3c21bcf4"
-manifest     = "sha256:d6ad46e44cfa310ba21b9e02f581e10ffe4eb08618b553395cfce61711ad939d"
-tree         = "sha256:ea60ae974bd67fe97fa954bbbb8fa53cbd0c78406f300fbeff4155760b97ad3d"
+release      = "0.19.2"
+revision     = "95b0c3b9e8a34cd1860d88363274bf628e5098c8"
+manifest     = "sha256:79989a984d3b8389a1adbd5f8270b8e54d307631b340c36e1d7bfadf64b495ae"
+tree         = "sha256:b07c7722d781509778f1c02a95333544930397462925c2c54f92d43ffbb91f8e"
 fills        = ["library.curate"]
 stage        = "installed"
 profile      = "movies"
@@ -567,7 +567,7 @@ last_release = "2026-11-16"
 [[plugin.key]]
 service    = "radarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-radarr"
 
 [[plugin]]
