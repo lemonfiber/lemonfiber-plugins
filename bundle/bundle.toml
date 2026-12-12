@@ -518,10 +518,10 @@ repository = "https://github.com/lemonfiber/plugin-nzbhydra2"
 [[plugin]]
 id           = "prowlarr"
 origin       = "https://github.com/lemonfiber/plugin-prowlarr"
-release      = "0.19.0"
-revision     = "f653daa79ddede50eae4ff087d87e71d5e34853e"
-manifest     = "sha256:2d6d8a17a1f58163414a71697345159d695709a93f796446aaec3351a66342af"
-tree         = "sha256:860c2e773301227452ad8159cc138d68ce31c2b00d606646e3a303f630b7a92e"
+release      = "0.19.1"
+revision     = "dc3fd6e3a25a2e61d399e144096b4dad5a186bc7"
+manifest     = "sha256:3afeed15858f755d5d21e41f3a92c2f195cdd8fb0118766d90e1a87ffb00ab4d"
+tree         = "sha256:ec3396117d172656ad5fe779c5ce1826bafa1bedeabaa9250b26441408b286f8"
 fills        = ["indexer.search"]
 stage        = "installed"
 profile      = "search"
@@ -530,7 +530,7 @@ last_release = "2026-09-16"
 [[plugin.key]]
 service    = "prowlarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-prowlarr"
 
 [[plugin]]
