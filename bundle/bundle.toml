@@ -804,9 +804,10 @@ repository = "https://github.com/lemonfiber/plugin-nzbget"
 [[offered]]
 id           = "traefik"
 origin       = "https://github.com/lemonfiber/plugin-traefik"
-revision     = "15469d157e7c339fe3333e6f973c0f59f06e2f73"
-manifest     = "sha256:15c235f074b0dfd923d7e671f110b6b896d93597ee2d7b6e68aeae8fe390272b"
-tree         = "sha256:ef2332dc711d54cbbd483c6f0c2f336934bedb30bf15ac35dc0062959caf66f2"
+release      = "0.19.1"
+revision     = "fd77b640644647b44c0a66457b7f13ec3b05e1b5"
+manifest     = "sha256:9e1ecd70c3780dd50dbdb4abaf1f9ea1ea6a3703889cbbb29d111bf8e7096837"
+tree         = "sha256:aa5fa6e65f1733f0f5ba6d05dcb71b82b6e8683ca1f41a004e89f9f67257d0fa"
 profile      = "proxy"
 last_release = "2026-11-13"
 
