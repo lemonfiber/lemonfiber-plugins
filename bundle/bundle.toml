@@ -741,17 +741,17 @@ repository = "https://github.com/lemonfiber/plugin-dashy"
 [[offered]]
 id           = "emby"
 origin       = "https://github.com/lemonfiber/plugin-emby"
-release      = "0.19.1"
-revision     = "350dccab4a5c095f3bad512a097834e9197aec7e"
-manifest     = "sha256:fb4ed9f2799af39b41a50b1c64dbd1c294e839d9329b36f85346bb848634f8f7"
-tree         = "sha256:a34f25222a78803d5aaf15a02db65c7f4b0e0ba0d15876c036ee7f51b20e9981"
+release      = "0.19.2"
+revision     = "4202545c53cf0027c07db8427bd0b363b54ae8f2"
+manifest     = "sha256:b6f9afa8231673278b180b144a13589dc92448c313ffef983c36dd8f9f791d6f"
+tree         = "sha256:ce0bb33450bedd0dc77764e01deab7adbfebc9550c8f72131bdc65bb37fd6e1c"
 profile      = "media"
 last_release = "2026-10-20"
 
 [[offered.key]]
 service    = "emby-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-emby"
 
 [[offered]]
