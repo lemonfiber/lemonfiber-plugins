@@ -316,10 +316,10 @@ repository = "https://github.com/lemonfiber/plugin-bindery"
 [[plugin]]
 id           = "caddy"
 origin       = "https://github.com/lemonfiber/plugin-caddy"
-release      = "0.19.1"
-revision     = "a1f9d64a7845c5aed01c9f029184237e0485ce54"
-manifest     = "sha256:cdcf2c7c2b85beb9575b91d1587bf18995ba1a20bf6c5081c0351061da729288"
-tree         = "sha256:301022a11579ace770beb32b59fea8cb8191f3c43111946f2d107858db15b867"
+release      = "0.19.2"
+revision     = "2101b8903337bb1945b9cc847101371cec0bbc3e"
+manifest     = "sha256:ef1748cc74d48f5ad1584a1e7d9480912e7f1b27973a23a4edf76ca3eed8a214"
+tree         = "sha256:b24e967e7d1ffd5ce2e0a99c85912db32718b424961121611e9006e3c0d5bbab"
 fills        = ["proxy.front"]
 stage        = "installed"
 profile      = "proxy"
@@ -334,7 +334,7 @@ repository = "https://github.com/lemonfiber/lemonfiber-caddy"
 [[plugin.key]]
 service    = "caddy-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-caddy"
 
 [[plugin]]
