@@ -465,10 +465,10 @@ repository = "https://github.com/lemonfiber/plugin-jellyfin"
 [[plugin]]
 id           = "lidarr"
 origin       = "https://github.com/lemonfiber/plugin-lidarr"
-release      = "0.19.1"
-revision     = "bf96243f11a33d114b3575868de5b91fafdd7ebb"
-manifest     = "sha256:f641d9de2d87e0ee3e9d770ad4ee83461766e5051e740b250f938429f79049ef"
-tree         = "sha256:8b38ab4b1432af1bf069574a7f8fc038389b6d3ec15954fb70d5aeb98d185238"
+release      = "0.19.2"
+revision     = "5e667b01142d78398f6b0a982dffd6cb70962e2f"
+manifest     = "sha256:d009ca9aef6e4f74fb8aa11c922245525e052eefcafbf1a04523abc05b0b54a4"
+tree         = "sha256:0bba9126c8139bfca0491708d58c68c85a45a168e43b904c78f4d99aae91d77a"
 fills        = ["library.curate", "music.curate"]
 stage        = "installed"
 profile      = "music"
@@ -477,7 +477,7 @@ last_release = "2026-10-26"
 [[plugin.key]]
 service    = "lidarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-lidarr"
 
 [[plugin]]
