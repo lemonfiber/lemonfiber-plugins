@@ -573,10 +573,10 @@ repository = "https://github.com/lemonfiber/plugin-radarr"
 [[plugin]]
 id           = "recyclarr"
 origin       = "https://github.com/lemonfiber/plugin-recyclarr"
-release      = "0.19.1"
-revision     = "083d9f74c49ce55c8fff495a901a2d281eae4bc1"
-manifest     = "sha256:67b79c0a33a92dc2407187027851f30666810b5659037588cf4ed9efdd9a049b"
-tree         = "sha256:1d94d380de20f84846b2a5625f987356c1658be0c72881de073ee6f81c8dd4a6"
+release      = "0.19.2"
+revision     = "fcc95ac5c635f0331529255be73b667360192946"
+manifest     = "sha256:89ff01d97e334f6d4345aad2289fb05314726c4d1ce23666f0eab1ef61ab5623"
+tree         = "sha256:bf3c582f20756ed65e0eb2c8785bd75731f0ef2a1cce69c13d31e3673c50cefa"
 fills        = ["quality.sync"]
 stage        = "installed"
 profile      = "tuning"
@@ -585,7 +585,7 @@ last_release = "2026-10-05"
 [[plugin.key]]
 service    = "recyclarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-recyclarr"
 
 [[plugin]]
