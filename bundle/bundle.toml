@@ -429,10 +429,10 @@ repository = "https://github.com/lemonfiber/plugin-gluetun"
 [[plugin]]
 id           = "homepage"
 origin       = "https://github.com/lemonfiber/plugin-homepage"
-release      = "0.19.1"
-revision     = "2b41c92962e09877124e73796c014c5c7ef70e38"
-manifest     = "sha256:bda4748b73ab723fc3ded4e981ed7731623156bd984e6b0f478489b030911156"
-tree         = "sha256:d9bef37f6ffb71230937ccf38c69e7c06439db5784c074a1544d3982c9d8440e"
+release      = "0.19.2"
+revision     = "dd074a2de18fde66fcc20b8c1852074815ec861d"
+manifest     = "sha256:c1af3463e5456c96f8164888b225b7d712ccb830044cc41267f484b2c0d788c9"
+tree         = "sha256:b415899eef282695d6d0176f1543a414a2f53b2714cfa10b798285a6eb086ec4"
 fills        = ["dashboard.show"]
 stage        = "installed"
 profile      = "dash"
@@ -441,7 +441,7 @@ last_release = "2026-09-17"
 [[plugin.key]]
 service    = "homepage-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-homepage"
 
 [[plugin]]
