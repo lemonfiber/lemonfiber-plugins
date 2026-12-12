@@ -316,9 +316,10 @@ repository = "https://github.com/lemonfiber/plugin-bindery"
 [[plugin]]
 id           = "caddy"
 origin       = "https://github.com/lemonfiber/plugin-caddy"
-revision     = "012d2dd1e88ba09e8a930c0d215e8e065f7faf42"
-manifest     = "sha256:0d04073547842756eb878086af6385f7d8f49e1d5f54a35cd4c7d14cea92f256"
-tree         = "sha256:634a804bca81678d464c08540427776f5734fbc071bea971a12593ed682c6b2c"
+release      = "0.19.1"
+revision     = "a1f9d64a7845c5aed01c9f029184237e0485ce54"
+manifest     = "sha256:cdcf2c7c2b85beb9575b91d1587bf18995ba1a20bf6c5081c0351061da729288"
+tree         = "sha256:301022a11579ace770beb32b59fea8cb8191f3c43111946f2d107858db15b867"
 fills        = ["proxy.front"]
 stage        = "installed"
 profile      = "proxy"
