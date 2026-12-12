@@ -703,17 +703,17 @@ repository = "https://github.com/lemonfiber/plugin-byparr"
 [[offered]]
 id           = "configarr"
 origin       = "https://github.com/lemonfiber/plugin-configarr"
-release      = "0.19.1"
-revision     = "4ab7ac9ccf95330824639875dc650f6edbe2a930"
-manifest     = "sha256:ecdf5ea554d88d69afd359f2c095c788a3223c71da6791df133c7530dbfb4763"
-tree         = "sha256:340e82fc5e45d82d74e6254f1abba13965bb993af1dd52419e2d8f5733b39312"
+release      = "0.19.2"
+revision     = "6d86548cc2a04d53152d61d0a4577cdf7b18beff"
+manifest     = "sha256:3f1da732de5e49e6ed00bf03a320c509c4b96726d81b44bb42fb489db56edafb"
+tree         = "sha256:c60669aa8e868abdc8692ed1f252800b1961f30c28cc96aa3f65ed5c32ec03b7"
 profile      = "tuning"
 last_release = "2026-11-16"
 
 [[offered.key]]
 service    = "configarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-configarr"
 
 [[offered]]
