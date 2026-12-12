@@ -411,10 +411,10 @@ repository = "https://github.com/lemonfiber/plugin-flaresolverr"
 [[plugin]]
 id           = "gluetun"
 origin       = "https://github.com/lemonfiber/plugin-gluetun"
-release      = "0.19.0"
-revision     = "b063b80ceb59da868b24c29134373fcd7cc00c44"
-manifest     = "sha256:de06f291347618d76696837153ef17a2316656a7a86f6c91b22d80ef9fc7d49f"
-tree         = "sha256:35f43519466390ec4fad509a3e329f1b68bde3e1799d30c349672e6b1e471860"
+release      = "0.19.1"
+revision     = "6abf8fee70335c7e47cb11b9ce38e32302d11655"
+manifest     = "sha256:06c56244f1cb9661eb63504f8434ed26e14da3566c02fc32c6c36699f28dc1ac"
+tree         = "sha256:83ba546d59870e7e1fd36a86aa59755c1158b0438208591cfd9803c8a1ca9c52"
 fills        = ["network.egress-guard"]
 stage        = "installed"
 profile      = "torrent"
@@ -423,7 +423,7 @@ last_release = "2026-07-30"
 [[plugin.key]]
 service    = "gluetun-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-gluetun"
 
 [[plugin]]
