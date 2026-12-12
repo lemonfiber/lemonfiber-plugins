@@ -501,10 +501,10 @@ repository = "https://github.com/lemonfiber/plugin-navidrome"
 [[plugin]]
 id           = "nzbhydra2"
 origin       = "https://github.com/lemonfiber/plugin-nzbhydra2"
-release      = "0.19.0"
-revision     = "b8e2b06b5f9e17138a47916aafdd5c227737fe08"
-manifest     = "sha256:729fe84d4e9eab28931d21100e4a32afdc4a33630b41f42f6bd20dc1c87caece"
-tree         = "sha256:5afc99712819c4332a01b84bfe7121569e94f3b4bc721397c641631508178f6f"
+release      = "0.19.1"
+revision     = "010ca517c72513a29c0fbcf030743d6258eb0748"
+manifest     = "sha256:2aeb3867a967056ebdcfb8ce32f8e63262c774ad969032cdbbf34c86a09c185b"
+tree         = "sha256:e12d8816ed57289ca9c8886f89f31f33c5a9a3ad702a65c7485ff7d3f1a20507"
 fills        = ["indexer.search"]
 stage        = "installed"
 profile      = "search"
@@ -513,7 +513,7 @@ last_release = "2026-09-24"
 [[plugin.key]]
 service    = "nzbhydra2-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@059588568abd1b5e72b35f6ddd1274a3928cd0a9"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@6a2d5722d9f4df69014d779603092440bb9d3b66"
 repository = "https://github.com/lemonfiber/plugin-nzbhydra2"
 
 [[plugin]]
