@@ -8,6 +8,6 @@ schema = 1
 
 [plugin]
 id       = "komga"
-origin   = "https://github.com/lemonfiber/plugin-komga"
+origin   = "https://github.com/lemonfiber-plugins/komga"
 revision = "8fa05ba718f70624f2c122f8c0371d47e6c90d0e"
 note     = "Read comics, manga and digital magazines in a browser, and on the reading apps you already use."

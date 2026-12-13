@@ -261,7 +261,7 @@ digest = "sha256:2976b621d98d9900917db3e1c336b3ca3eb6747c5529caa5427c188acf19f08
 
 [[plugin]]
 id           = "audiobookshelf"
-origin       = "https://github.com/lemonfiber/plugin-audiobookshelf"
+origin       = "https://github.com/lemonfiber-plugins/audiobookshelf"
 release      = "0.19.2"
 revision     = "6502da6a691fad1578299531cd3b93ac7349da1d"
 manifest     = "sha256:03c4c599a9643325e7a77f9325296f1fd2176fc7078b13811dcb21aae9393523"
@@ -279,7 +279,7 @@ repository = "https://github.com/lemonfiber/plugin-audiobookshelf"
 
 [[plugin]]
 id           = "bazarr"
-origin       = "https://github.com/lemonfiber/plugin-bazarr"
+origin       = "https://github.com/lemonfiber-plugins/bazarr"
 release      = "0.19.2"
 revision     = "38677aa049a1cd6e9e628f381084cd0efc60d4e8"
 manifest     = "sha256:37b9251bdbfb94d62531f2a6549cd2f73fe57592a6c2fae5f47eaf32f510e60e"
@@ -297,7 +297,7 @@ repository = "https://github.com/lemonfiber/plugin-bazarr"
 
 [[plugin]]
 id           = "bindery"
-origin       = "https://github.com/lemonfiber/plugin-bindery"
+origin       = "https://github.com/lemonfiber-plugins/bindery"
 release      = "0.19.2"
 revision     = "1dd8beede2387ce244a22356c41fa7d2e8dbeb55"
 manifest     = "sha256:e32408444237b80c6281b489d9f6dc41f394c9c19327e5ea77d58919d0c672a5"
@@ -315,7 +315,7 @@ repository = "https://github.com/lemonfiber/plugin-bindery"
 
 [[plugin]]
 id           = "caddy"
-origin       = "https://github.com/lemonfiber/plugin-caddy"
+origin       = "https://github.com/lemonfiber-plugins/caddy"
 release      = "0.19.2"
 revision     = "2101b8903337bb1945b9cc847101371cec0bbc3e"
 manifest     = "sha256:ef1748cc74d48f5ad1584a1e7d9480912e7f1b27973a23a4edf76ca3eed8a214"
@@ -339,7 +339,7 @@ repository = "https://github.com/lemonfiber/plugin-caddy"
 
 [[plugin]]
 id           = "calibre-web-automated"
-origin       = "https://github.com/lemonfiber/plugin-calibre-web-automated"
+origin       = "https://github.com/lemonfiber-plugins/calibre-web-automated"
 release      = "0.19.2"
 revision     = "c7e98a3a5bfc2df592a5bbeba60dea4dde86a89b"
 manifest     = "sha256:1ed8652aff45ecf6ed2161433afb8612ab6e5123a56912a33fc9b7af58baeb3a"
@@ -375,7 +375,7 @@ repository = "https://github.com/lemonfiber/lemonfiber-decline"
 
 [[plugin]]
 id           = "door"
-origin       = "https://github.com/lemonfiber/plugin-door"
+origin       = "https://github.com/lemonfiber-plugins/door"
 revision     = "e8c3993f82d96219b1e9ff2552962685283e5cc8"
 manifest     = "sha256:379f4376e715145e1d56b8e00174f380ae5bf27ec58a8f5e72d33b2af5615047"
 tree         = "sha256:ba1b0fa5d8f55a55afb974223d8e0ea00665cef9bbdef36dec75f3e400f6af65"
@@ -392,7 +392,7 @@ repository = "https://github.com/lemonfiber/lemonfiber-door"
 
 [[plugin]]
 id           = "flaresolverr"
-origin       = "https://github.com/lemonfiber/plugin-flaresolverr"
+origin       = "https://github.com/lemonfiber-plugins/flaresolverr"
 release      = "0.19.2"
 revision     = "7e2d62e0e531cad0f1b9b8c74efa034185dff102"
 manifest     = "sha256:b1991f608503ce320124c0061fb14945626c8a95168aeba871365a1ccec6f04b"
@@ -410,7 +410,7 @@ repository = "https://github.com/lemonfiber/plugin-flaresolverr"
 
 [[plugin]]
 id           = "gluetun"
-origin       = "https://github.com/lemonfiber/plugin-gluetun"
+origin       = "https://github.com/lemonfiber-plugins/gluetun"
 release      = "0.19.2"
 revision     = "0672c75a813be04f878ad5225419a321002ed85c"
 manifest     = "sha256:129e74ff3bbd4e3f01a8ae09df836b4ef6f1adc964e5784ca983756bcde7d68a"
@@ -428,7 +428,7 @@ repository = "https://github.com/lemonfiber/plugin-gluetun"
 
 [[plugin]]
 id           = "homepage"
-origin       = "https://github.com/lemonfiber/plugin-homepage"
+origin       = "https://github.com/lemonfiber-plugins/homepage"
 release      = "0.19.2"
 revision     = "dd074a2de18fde66fcc20b8c1852074815ec861d"
 manifest     = "sha256:c1af3463e5456c96f8164888b225b7d712ccb830044cc41267f484b2c0d788c9"
@@ -446,7 +446,7 @@ repository = "https://github.com/lemonfiber/plugin-homepage"
 
 [[plugin]]
 id           = "jellyfin"
-origin       = "https://github.com/lemonfiber/plugin-jellyfin"
+origin       = "https://github.com/lemonfiber-plugins/jellyfin"
 release      = "0.19.2"
 revision     = "e0186ef34efd07ac095dc42229851b2d0ccee359"
 manifest     = "sha256:91fce95280150296f0a886dcfccea4a9712a1ab3c114bea85cfbfa08c2c1dd0b"
@@ -464,7 +464,7 @@ repository = "https://github.com/lemonfiber/plugin-jellyfin"
 
 [[plugin]]
 id           = "lidarr"
-origin       = "https://github.com/lemonfiber/plugin-lidarr"
+origin       = "https://github.com/lemonfiber-plugins/lidarr"
 release      = "0.19.2"
 revision     = "5e667b01142d78398f6b0a982dffd6cb70962e2f"
 manifest     = "sha256:d009ca9aef6e4f74fb8aa11c922245525e052eefcafbf1a04523abc05b0b54a4"
@@ -482,7 +482,7 @@ repository = "https://github.com/lemonfiber/plugin-lidarr"
 
 [[plugin]]
 id           = "navidrome"
-origin       = "https://github.com/lemonfiber/plugin-navidrome"
+origin       = "https://github.com/lemonfiber-plugins/navidrome"
 release      = "0.19.2"
 revision     = "ed80fb5713aecff5df48621bdda04ac0cfe28c37"
 manifest     = "sha256:a6e0e1ff50156725fcdceeeb2d03a02b016963fd88c0b2f2d506be5fc4e40a1d"
@@ -500,7 +500,7 @@ repository = "https://github.com/lemonfiber/plugin-navidrome"
 
 [[plugin]]
 id           = "nzbhydra2"
-origin       = "https://github.com/lemonfiber/plugin-nzbhydra2"
+origin       = "https://github.com/lemonfiber-plugins/nzbhydra2"
 release      = "0.19.2"
 revision     = "071bae2b9d2bd9180d6673e66298184a94b1fb0b"
 manifest     = "sha256:0dc166d2792e724af1186683617f7bf6c50e7ad802597c90835066aca1bfdb33"
@@ -518,7 +518,7 @@ repository = "https://github.com/lemonfiber/plugin-nzbhydra2"
 
 [[plugin]]
 id           = "prowlarr"
-origin       = "https://github.com/lemonfiber/plugin-prowlarr"
+origin       = "https://github.com/lemonfiber-plugins/prowlarr"
 release      = "0.19.2"
 revision     = "54e6c63b125e907bad831b85af2a2a5caf378e03"
 manifest     = "sha256:09962bc1ebd63c1bbace9888fb589cbaa2836f08619344dca3c3919ac35ab8ce"
@@ -536,7 +536,7 @@ repository = "https://github.com/lemonfiber/plugin-prowlarr"
 
 [[plugin]]
 id           = "qbittorrent"
-origin       = "https://github.com/lemonfiber/plugin-qbittorrent"
+origin       = "https://github.com/lemonfiber-plugins/qbittorrent"
 release      = "0.19.2"
 revision     = "997ea644a3904ce2425cc1085e3ccdcf7c03a769"
 manifest     = "sha256:32720c7ee2262a55fe02eb90d3795dc3e73264ace963c80335ba28536076b967"
@@ -554,7 +554,7 @@ repository = "https://github.com/lemonfiber/plugin-qbittorrent"
 
 [[plugin]]
 id           = "radarr"
-origin       = "https://github.com/lemonfiber/plugin-radarr"
+origin       = "https://github.com/lemonfiber-plugins/radarr"
 release      = "0.19.2"
 revision     = "95b0c3b9e8a34cd1860d88363274bf628e5098c8"
 manifest     = "sha256:79989a984d3b8389a1adbd5f8270b8e54d307631b340c36e1d7bfadf64b495ae"
@@ -572,7 +572,7 @@ repository = "https://github.com/lemonfiber/plugin-radarr"
 
 [[plugin]]
 id           = "recyclarr"
-origin       = "https://github.com/lemonfiber/plugin-recyclarr"
+origin       = "https://github.com/lemonfiber-plugins/recyclarr"
 release      = "0.19.2"
 revision     = "fcc95ac5c635f0331529255be73b667360192946"
 manifest     = "sha256:89ff01d97e334f6d4345aad2289fb05314726c4d1ce23666f0eab1ef61ab5623"
@@ -614,7 +614,7 @@ repository = "https://github.com/lemonfiber/lemonfiber-request-gate"
 
 [[plugin]]
 id           = "sabnzbd"
-origin       = "https://github.com/lemonfiber/plugin-sabnzbd"
+origin       = "https://github.com/lemonfiber-plugins/sabnzbd"
 release      = "0.19.2"
 revision     = "b816629ef40241f4bbfc5f417f1e6afe9321605a"
 manifest     = "sha256:9b3ac513e7ad9e70b15b545b82e6bfb6b0021055afa29aa5b3e5840473db7049"
@@ -632,7 +632,7 @@ repository = "https://github.com/lemonfiber/plugin-sabnzbd"
 
 [[plugin]]
 id           = "seerr"
-origin       = "https://github.com/lemonfiber/plugin-seerr"
+origin       = "https://github.com/lemonfiber-plugins/seerr"
 release      = "0.19.2"
 revision     = "febb359f351f561d8d058a7fba6fea0dec5c7ba6"
 manifest     = "sha256:322dd0236a1ff897a800b8e64df8d71c0ff52be69dfadad07e0eefbecad5233f"
@@ -650,7 +650,7 @@ repository = "https://github.com/lemonfiber/plugin-seerr"
 
 [[plugin]]
 id           = "sonarr"
-origin       = "https://github.com/lemonfiber/plugin-sonarr"
+origin       = "https://github.com/lemonfiber-plugins/sonarr"
 release      = "0.19.2"
 revision     = "31fce88e94654b8b778faa62761098b5c1805844"
 manifest     = "sha256:9fcf2c269915b460ee205bff7da117ad93316c8a503331fd3fe4017853970357"
@@ -668,7 +668,7 @@ repository = "https://github.com/lemonfiber/plugin-sonarr"
 
 [[plugin]]
 id           = "unpackerr"
-origin       = "https://github.com/lemonfiber/plugin-unpackerr"
+origin       = "https://github.com/lemonfiber-plugins/unpackerr"
 release      = "0.19.2"
 revision     = "1cd2edd92f13d80e70483a661d35f6720b787d8f"
 manifest     = "sha256:f214bd48e54304d015daa58f9a7b90bb3347c3010ccec678e460303d4b5a6737"
@@ -686,7 +686,7 @@ repository = "https://github.com/lemonfiber/plugin-unpackerr"
 
 [[offered]]
 id           = "byparr"
-origin       = "https://github.com/lemonfiber/plugin-byparr"
+origin       = "https://github.com/lemonfiber-plugins/byparr"
 release      = "0.19.2"
 revision     = "a964a164cb3c962a139e1a8b8ceaaef7bfd950a0"
 manifest     = "sha256:dc3943e2ac5dabf250057dd484f955e628a9dd8fa16b08905abb0058d166eae0"
@@ -702,7 +702,7 @@ repository = "https://github.com/lemonfiber/plugin-byparr"
 
 [[offered]]
 id           = "configarr"
-origin       = "https://github.com/lemonfiber/plugin-configarr"
+origin       = "https://github.com/lemonfiber-plugins/configarr"
 release      = "0.19.2"
 revision     = "6d86548cc2a04d53152d61d0a4577cdf7b18beff"
 manifest     = "sha256:3f1da732de5e49e6ed00bf03a320c509c4b96726d81b44bb42fb489db56edafb"
@@ -718,7 +718,7 @@ repository = "https://github.com/lemonfiber/plugin-configarr"
 
 [[offered]]
 id           = "dashy"
-origin       = "https://github.com/lemonfiber/plugin-dashy"
+origin       = "https://github.com/lemonfiber-plugins/dashy"
 release      = "0.19.2"
 revision     = "f5c5824cb0be578178a88cb84ddc7b47f4332e19"
 manifest     = "sha256:d36a23d97cd109730b38becc9565e7be4490ca1169448cd66d56999e50dda4fb"
@@ -740,7 +740,7 @@ repository = "https://github.com/lemonfiber/plugin-dashy"
 
 [[offered]]
 id           = "emby"
-origin       = "https://github.com/lemonfiber/plugin-emby"
+origin       = "https://github.com/lemonfiber-plugins/emby"
 release      = "0.19.2"
 revision     = "4202545c53cf0027c07db8427bd0b363b54ae8f2"
 manifest     = "sha256:b6f9afa8231673278b180b144a13589dc92448c313ffef983c36dd8f9f791d6f"
@@ -756,7 +756,7 @@ repository = "https://github.com/lemonfiber/plugin-emby"
 
 [[offered]]
 id           = "medusa"
-origin       = "https://github.com/lemonfiber/plugin-medusa"
+origin       = "https://github.com/lemonfiber-plugins/medusa"
 release      = "0.19.2"
 revision     = "2fc72a97f3fe53a29ccb1af3b93ca6daa21711df"
 manifest     = "sha256:a0d20d4634e4b210dd84a7bd7ba5b637a06d54e2a24341f75b366d82040aafff"
@@ -778,7 +778,7 @@ repository = "https://github.com/lemonfiber/plugin-medusa"
 
 [[offered]]
 id           = "ntfy"
-origin       = "https://github.com/lemonfiber/plugin-ntfy"
+origin       = "https://github.com/lemonfiber-plugins/ntfy"
 revision     = "c8d0755e35fb46c71649597f0235100d405b3dd7"
 manifest     = "sha256:737dbe336548146634865be375261f94c8609ca084d1ad0802824298809b1519"
 tree         = "sha256:5b0f7727359782c1f52dff13d3d3951cc1ebc8f7b63bdb458699b066af2daa7b"
@@ -787,7 +787,7 @@ last_release = "2026-11-04"
 
 [[offered]]
 id           = "nzbget"
-origin       = "https://github.com/lemonfiber/plugin-nzbget"
+origin       = "https://github.com/lemonfiber-plugins/nzbget"
 release      = "0.19.2"
 revision     = "b58e53bd37dd542a24ee363f260e0fb44c26161f"
 manifest     = "sha256:59225e12c4cdae491a5464dc5b9861382d34eaed33dee6fedb061463a53b146e"
@@ -803,7 +803,7 @@ repository = "https://github.com/lemonfiber/plugin-nzbget"
 
 [[offered]]
 id           = "traefik"
-origin       = "https://github.com/lemonfiber/plugin-traefik"
+origin       = "https://github.com/lemonfiber-plugins/traefik"
 release      = "0.19.2"
 revision     = "2fb227293e651aeac831769df409ec8ac72184e8"
 manifest     = "sha256:f16147052e43aab08dc28f26d91567d540da21ed93b4111098394f77ebd08236"
@@ -819,7 +819,7 @@ repository = "https://github.com/lemonfiber/plugin-traefik"
 
 [[offered]]
 id           = "transmission"
-origin       = "https://github.com/lemonfiber/plugin-transmission"
+origin       = "https://github.com/lemonfiber-plugins/transmission"
 release      = "0.19.2"
 revision     = "9c50238b317d801b8b3e8c5e94be1a35e5c33245"
 manifest     = "sha256:865ed8696576aa8939503b6d8179c9b174f3c90cac4b7c5416b5252567bbd78e"

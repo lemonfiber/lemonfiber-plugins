@@ -39,7 +39,7 @@ on:
         description: "The commit its pin pull request merged, 40 hex."
         required: true
       origin:
-        description: "The repository asking, e.g. https://github.com/lemonfiber/plugin-jellyfin."
+        description: "The repository asking, e.g. https://github.com/lemonfiber-plugins/jellyfin."
         required: true
 
 permissions:
@@ -317,7 +317,7 @@ jobs:
     if: needs.bump.outputs.head != ''
     permissions:
       contents: read
-    uses: lemonfiber/spec/.github/workflows/rolling-pull-request.yml@066961551d0894651f8d85aa324448aff9b53422 # v1.0.197
+    uses: lemonfiber/spec/.github/workflows/rolling-pull-request.yml@9336e7760d7f8cdec1ef7a3a41c5ae966bc2827a # v1.0.199
     with:
       branch: ${{ needs.bump.outputs.branch }}
       head: ${{ needs.bump.outputs.head }}

@@ -282,7 +282,7 @@ GOOD = """schema = 1
 
 [plugin]
 id       = "komga"
-origin   = "https://github.com/lemonfiber/plugin-komga"
+origin   = "https://github.com/lemonfiber-plugins/komga"
 revision = "0123456789abcdef0123456789abcdef01234567"
 """
 
@@ -308,8 +308,8 @@ pem     = """{TEST_PEM}"""
 [[plugin.key]]
 service = "komga"
 issuer  = "https://token.actions.githubusercontent.com"
-subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/release.yml@refs/heads/main"
-repository = "https://github.com/lemonfiber/plugin-komga"
+subject = "https://github.com/lemonfiber-plugins/komga/.github/workflows/release.yml@refs/heads/main"
+repository = "https://github.com/lemonfiber-plugins/komga"
 '''
 
 #: The file the good entry is registered in: named for the id it registers.
@@ -329,20 +329,20 @@ def key_refusals() -> int:
          KEYED.replace('[[plugin.key]]\nservice = "komga"\nissuer', "issuer", 1),
          "[[plugin.key]] 1 says issuer, pem, repository, subject"),
         ("a key with an issuer and no subject refused",
-         KEYED.replace('subject = "https://github.com/lemonfiber/plugin-komga/.github/workflows/'
+         KEYED.replace('subject = "https://github.com/lemonfiber-plugins/komga/.github/workflows/'
                        'release.yml@refs/heads/main"\n', ""),
          "[[plugin.key]] 2 says issuer, repository;"),
         ("a key with an issuer and a subject and no repository refused",
-         KEYED.replace('repository = "https://github.com/lemonfiber/plugin-komga"\n', ""),
+         KEYED.replace('repository = "https://github.com/lemonfiber-plugins/komga"\n', ""),
          "[[plugin.key]] 2 says issuer, subject;"),
         ("a repository that is not https refused",
          KEYED.replace('repository = "https://', 'repository = "http://'),
-         "[[plugin.key]] 2: repository 'http://github.com/lemonfiber/plugin-komga' is not"),
+         "[[plugin.key]] 2: repository 'http://github.com/lemonfiber-plugins/komga' is not"),
         ("a repository written with .git refused",
-         KEYED.replace('plugin-komga"\n', 'plugin-komga.git"\n'),
-         "[[plugin.key]] 2: repository 'https://github.com/lemonfiber/plugin-komga.git' is not"),
+         KEYED.replace('plugins/komga"\n', 'plugins/komga.git"\n'),
+         "[[plugin.key]] 2: repository 'https://github.com/lemonfiber-plugins/komga.git' is not"),
         ("a repository naming only a host refused",
-         KEYED.replace('repository = "https://github.com/lemonfiber/plugin-komga"', 'repository = "https://github.com"'),
+         KEYED.replace('repository = "https://github.com/lemonfiber-plugins/komga"', 'repository = "https://github.com"'),
          "[[plugin.key]] 2: repository 'https://github.com' is not"),
         ("a key saying nothing lemonfiber reads refused",
          GOOD + '\n[[plugin.key]]\nservice = "komga"\nfingerprint = "abc"\n',
@@ -362,7 +362,7 @@ def key_refusals() -> int:
          KEYED.replace('issuer  = "https://', 'issuer  = "ftp://'),
          "[[plugin.key]] 2: issuer 'ftp://token.actions.githubusercontent.com' is not an https URL"),
         ("an empty subject refused",
-         KEYED.replace('"https://github.com/lemonfiber/plugin-komga/.github/workflows/release.yml'
+         KEYED.replace('"https://github.com/lemonfiber-plugins/komga/.github/workflows/release.yml'
                        '@refs/heads/main"', '""'),
          "[[plugin.key]] 2: subject '' names no one"),
     ]
@@ -404,9 +404,9 @@ def self_test() -> int:
         ("an origin carrying credentials refused", GOOD_FILE,
          GOOD.replace("https://github.com/", "https://token@github.com/")),
         ("an origin naming no repository refused", GOOD_FILE,
-         GOOD.replace("https://github.com/lemonfiber/plugin-komga", "https://github.com")),
+         GOOD.replace("https://github.com/lemonfiber-plugins/komga", "https://github.com")),
         ("an origin carrying a fragment refused", GOOD_FILE,
-         GOOD.replace("plugin-komga", "plugin-komga#anything")),
+         GOOD.replace("plugins/komga", "plugins/komga#anything")),
         ("a branch where a commit belongs refused", GOOD_FILE,
          GOOD.replace('"0123456789abcdef0123456789abcdef01234567"', '"main"')),
         ("a short commit refused", GOOD_FILE,
@@ -448,8 +448,8 @@ def self_test() -> int:
             failures += 1
 
     twice = [
-        {"id": "komga", "origin": "https://github.com/lemonfiber/plugin-komga", "revision": "a" * 40},
-        {"id": "comics", "origin": "https://github.com/lemonfiber/plugin-komga.git", "revision": "b" * 40},
+        {"id": "komga", "origin": "https://github.com/lemonfiber-plugins/komga", "revision": "a" * 40},
+        {"id": "comics", "origin": "https://github.com/lemonfiber-plugins/komga.git", "revision": "b" * 40},
     ]
     if collisions(twice):
         print("  ok   one origin registered under two names refused")

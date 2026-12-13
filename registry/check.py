@@ -100,8 +100,8 @@ import reader  # noqa: E402
 # it. Neither fires when the template stops holding for a reason that is a commit in
 # neither repository — this catalogue moving to a release that reads it differently.
 TEMPLATE = {
-    "id": "plugin-template",
-    "origin": "https://github.com/lemonfiber/plugin-template",
+    "id": "template",
+    "origin": "https://github.com/lemonfiber-plugins/template",
     "revision": "main",
 }
 

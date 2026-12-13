@@ -25,7 +25,7 @@ hooks:
 #                                              `hooks` above is what turns it on
 #   harness                                    `.github/reader/` here is compared
 #                                              byte for byte against
-#                                              plugin-template's, which needs
+#                                              lemonfiber-plugins/template's, which needs
 #                                              both trees
 #   shared-files, pins, workflow-pins          need a lemonfiber/spec checkout and
 #                                              the forge to compare against

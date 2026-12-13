@@ -8,6 +8,6 @@ schema = 1
 
 [plugin]
 id       = "uptime-kuma"
-origin   = "https://github.com/lemonfiber/plugin-uptime-kuma"
+origin   = "https://github.com/lemonfiber-plugins/uptime-kuma"
 revision = "784774b6aec7ffcbc78bc6311775cccabf478b15"
 note     = "Watch the services and connections your stack depends on, and see which one stopped answering."

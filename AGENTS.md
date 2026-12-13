@@ -40,8 +40,8 @@ spec's `70-operations/plugins.toml` and answers a different question. Spec page:
 - **`revision` is a full commit.** Never a tag, never a branch. A name can be
   repointed after it was read.
 - **The harness is the template's harness, byte for byte.** `.github/reader/`
-  is copied from `plugin-template` and diffed against it in CI. Change it there
-  and bring the copy across; never change it here alone.
+  is copied from `lemonfiber-plugins/template` and diffed against it in CI.
+  Change it there and bring the copy across; never change it here alone.
 - **Nothing here describes the manifest format** (`F10-R2`), and nothing here
   decides a verdict. The harness fetches the release `targets.toml` names, or
   builds the commit of lemonfiber's `main` it names while no release reads what
@@ -59,8 +59,9 @@ spec's `70-operations/plugins.toml` and answers a different question. Spec page:
 - **A version number of its own.** The catalogue is not a stream the version
   train cuts (`OPS-R59`), and a plugin landing here moves no version number in
   this organisation.
-- **An entry for `plugin-template`.** The README says why: it is the thing an
-  author copies rather than a thing an operator installs, and the release train
+- **An entry for the template, `lemonfiber-plugins/template`.** The README says
+  why: it is the thing an author copies rather than a thing an operator
+  installs, and the release train
   already gates on it where that question belongs. It is still *checked* here —
   `check.py --template` holds it to these same commands, at `main` rather than
   at a reviewed revision — because an author's CI is a copy of them. A check is

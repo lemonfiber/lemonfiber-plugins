@@ -9,8 +9,8 @@ the stack's proxy, and adds its checks to `lemonfiber doctor`. This list is wher
 
 | Plugin | What it gives you | Reviewed revision |
 | --- | --- | --- |
-| [Komga](https://github.com/lemonfiber/plugin-komga) | Read comics, manga and digital magazines in a browser, and on the reading apps you already use | [`plugins/komga.toml`](plugins/komga.toml) |
-| [Uptime Kuma](https://github.com/lemonfiber/plugin-uptime-kuma) | Watch the services and connections your stack depends on, and see which one stopped answering | [`plugins/uptime-kuma.toml`](plugins/uptime-kuma.toml) |
+| [Komga](https://github.com/lemonfiber-plugins/komga) | Read comics, manga and digital magazines in a browser, and on the reading apps you already use | [`plugins/komga.toml`](plugins/komga.toml) |
+| [Uptime Kuma](https://github.com/lemonfiber-plugins/uptime-kuma) | Watch the services and connections your stack depends on, and see which one stopped answering | [`plugins/uptime-kuma.toml`](plugins/uptime-kuma.toml) |
 
 Each plugin's own README says what it needs, what it changes on your machine,
 what it sends anywhere, and how to install, update and remove it.
@@ -27,10 +27,10 @@ lemonfiber 0.16.0 installs a plugin from a directory on your machine. Get a copy
 of the plugin's repository at the revision listed here, then install it:
 
 ```sh
-git clone https://github.com/lemonfiber/plugin-komga.git
-git -C plugin-komga checkout <revision from plugins/komga.toml>
-lemonfiber plugin install ./plugin-komga --dry-run
-lemonfiber plugin install ./plugin-komga
+git clone https://github.com/lemonfiber-plugins/komga.git
+git -C komga checkout <revision from plugins/komga.toml>
+lemonfiber plugin install ./komga --dry-run
+lemonfiber plugin install ./komga
 ```
 
 Keep the `./`: it marks a directory on this machine rather than the name of a
