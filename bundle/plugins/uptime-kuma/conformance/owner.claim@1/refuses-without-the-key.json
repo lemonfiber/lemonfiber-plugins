@@ -1,0 +1,6 @@
+{
+  "recorded_from": "docker.io/louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+  "note": "Asked without the plugin's key: the kit refuses it before the adapter is reached.",
+  "request": {"method": "POST", "path": "/lemonfiber/owner.claim/v1/owner", "accept": "application/json"},
+  "response": {"status": 401}
+}

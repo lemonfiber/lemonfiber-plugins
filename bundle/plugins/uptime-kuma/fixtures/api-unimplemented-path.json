@@ -1,0 +1,10 @@
+{
+  "recorded_from": "docker.io/louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+  "note": "A path this service does not implement. It answers 200 with the single-page app, which is why a proof about this service must assert a body and never a status, and why this path, rather than /api/push/<token>, is the one recorded.",
+  "request": {"method": "GET", "path": "/api/not-a-real-path"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "text/html; charset=utf-8"},
+    "body_starts_with": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\">\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/icon.svg\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"theme-color\" id=\"theme-color\" content=\"\" />\n    <meta name=\"description\" content=\"Uptime Kuma monitoring tool\" />\n    <title>Uptime Kuma</title>\n    <style>        .noscript-message {\n            font-size: 20px;\n            text-align: center;\n            padding: 10px;\n            max-width: 500px;\n            margin: 0 auto;\n        }\n    </style>\n  <script type=\"module\" crossorigin src=\"/assets/index-BaiO5Z1x.js\"></script>\n  <link rel=\"stylesheet\" crossorigin href=\"/assets/index-CKgv4T0N.css\">\n</head>\n<body>\n<noscript>\n<div class=\"noscript-message\">\n    Sorry, you don't seem to have JavaScript enabled or your browser\n    doesn't support it"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/autobrr/autobrr@sha256:31e3bddf14c9e9ade98610b3f105626dbc67e99b9574e03f3c3866dac01f5fb4",
+  "note": "A dry run of handing it the case's qBittorrent: autobrr holds no download client, so the adapter answers that it would change them, and writes nothing.",
+  "request": {"method": "POST", "path": "/lemonfiber/release.announce/v1/use_destinations", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": "changed"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/autobrr/autobrr@sha256:31e3bddf14c9e9ade98610b3f105626dbc67e99b9574e03f3c3866dac01f5fb4",
+  "note": "No download client has been handed yet, so no destination is listed.",
+  "request": {"method": "POST", "path": "/lemonfiber/release.announce/v1/destinations", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": []
+  }
+}

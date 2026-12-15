@@ -119,6 +119,12 @@ description = "A self-hosted push channel"
 beside      = true
 
 [[profile]]
+id          = "watch"
+name        = "Watching"
+description = "Watches the stack from outside"
+beside      = true
+
+[[profile]]
 id          = "proxy"
 name        = "Proxy"
 description = "Friendly hostnames"
@@ -685,6 +691,21 @@ subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-relea
 repository = "https://github.com/lemonfiber/plugin-unpackerr"
 
 [[offered]]
+id           = "autobrr"
+origin       = "https://github.com/lemonfiber-plugins/autobrr"
+revision     = "f31bb44880f915ac07a7134ddbca3ee0a5554d7d"
+manifest     = "sha256:6ae422adc6cb80c66f912e559dece3bf4dfec59f8e7772c0217f0550f4d6d4d2"
+tree         = "sha256:4a0cc2eab97b24d700aea3ac4cb9e8d096fc37598900028cc81599ba8e4fb20a"
+profile      = "torrent"
+last_release = "2026-12-03"
+
+[[offered.key]]
+service    = "autobrr-adapter"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@549347f39082c19da8c2b44c49a35f735aeb0b89"
+repository = "https://github.com/lemonfiber-plugins/autobrr"
+
+[[offered]]
 id           = "byparr"
 origin       = "https://github.com/lemonfiber-plugins/byparr"
 release      = "0.19.2"
@@ -715,6 +736,21 @@ service    = "configarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
 subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-configarr"
+
+[[offered]]
+id           = "cross-seed"
+origin       = "https://github.com/lemonfiber-plugins/cross-seed"
+revision     = "90c19d387bcc78d8b8cf4419f39b704741c88e32"
+manifest     = "sha256:984ccb21778935e7034c9f46bb363b701affaef58a5f57ccbb618884fba988c9"
+tree         = "sha256:53e2eb3de514cef3b8f6b0e1d704974e8d25f02a8dd85f0965b4bc38d35f5b3f"
+profile      = "torrent"
+last_release = "2026-12-11"
+
+[[offered.key]]
+service    = "cross-seed-adapter"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@82b04d4abb8b2b8d7a2141c30d657f90e4e11f69"
+repository = "https://github.com/lemonfiber-plugins/cross-seed"
 
 [[offered]]
 id           = "dashy"
@@ -753,6 +789,21 @@ service    = "emby-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
 subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-emby"
+
+[[offered]]
+id           = "gatus"
+origin       = "https://github.com/lemonfiber-plugins/gatus"
+revision     = "99ec93936fced7d603fc75c3dcfcae3d508181b3"
+manifest     = "sha256:64bc4618f90647c27fd95225f809265fd5e4e9475789c1b2b07aa8a30373f019"
+tree         = "sha256:5cf1a09f9161d8dfc2b3a3fcecb7c55a6d26d90fe118a5a6d5bf7d7216362cb4"
+profile      = "watch"
+last_release = "2026-10-28"
+
+[[offered.key]]
+service    = "gatus-adapter"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@82b04d4abb8b2b8d7a2141c30d657f90e4e11f69"
+repository = "https://github.com/lemonfiber-plugins/gatus"
 
 [[offered]]
 id           = "medusa"
@@ -832,3 +883,18 @@ service    = "transmission-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
 subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-transmission"
+
+[[offered]]
+id           = "uptime-kuma"
+origin       = "https://github.com/lemonfiber-plugins/uptime-kuma"
+revision     = "07b7203c1d4c414877022f435bfa6dcc18941107"
+manifest     = "sha256:49a313c5efd53bbe53883c9969c36d69fe92bf75575c8f66beaec573fd2b853e"
+tree         = "sha256:147549eecee7c9a7841ad978ca4b94c9f2c050372c6cbf51e86e9f667b7cd361"
+profile      = "watch"
+last_release = "2026-12-01"
+
+[[offered.key]]
+service    = "uptime-kuma-adapter"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@82b04d4abb8b2b8d7a2141c30d657f90e4e11f69"
+repository = "https://github.com/lemonfiber-plugins/uptime-kuma"

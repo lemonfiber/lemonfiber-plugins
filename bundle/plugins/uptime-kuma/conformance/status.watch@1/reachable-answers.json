@@ -1,0 +1,10 @@
+{
+  "recorded_from": "docker.io/louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+  "note": "Asked after the claim: the minted administrator signs in over Uptime Kuma's socket, so the watcher answers, with no reason given.",
+  "request": {"method": "POST", "path": "/lemonfiber/status.watch/v1/reachable", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": {"reachable": true, "why": null}
+  }
+}

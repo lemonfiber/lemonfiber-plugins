@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/autobrr/autobrr@sha256:31e3bddf14c9e9ade98610b3f105626dbc67e99b9574e03f3c3866dac01f5fb4",
+  "note": "autobrr's IRC networks, asked of a fresh instance from the pinned image by a caller presenting no key and no session: refused before anything is answered.",
+  "request": {"method": "GET", "path": "/api/irc"},
+  "response": {
+    "status": 403,
+    "headers": {"content-type": "text/plain; charset=utf-8"},
+    "body_starts_with": "Forbidden\n"
+  }
+}

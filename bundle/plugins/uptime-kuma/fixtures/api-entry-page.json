@@ -1,0 +1,10 @@
+{
+  "recorded_from": "docker.io/louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+  "note": "A fresh instance, its SQLite database made at start because the environment names it. The one path that answers with Uptime Kuma's own state rather than with the single-page app.",
+  "request": {"method": "GET", "path": "/api/entry-page"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json; charset=utf-8"},
+    "json": {"entryPage": null, "type": "entryPage"}
+  }
+}

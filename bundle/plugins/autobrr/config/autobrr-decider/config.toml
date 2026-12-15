@@ -1,0 +1,6 @@
+host = "0.0.0.0"
+port = 7474
+baseUrlModeLegacy = true
+logLevel = "DEBUG"
+logPath = "/config/log/autobrr.log"
+checkForUpdates = false

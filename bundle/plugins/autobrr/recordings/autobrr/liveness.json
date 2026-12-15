@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/autobrr/autobrr@sha256:31e3bddf14c9e9ade98610b3f105626dbc67e99b9574e03f3c3866dac01f5fb4",
+  "note": "autobrr's liveness probe, asked of a fresh instance from the pinned image started on its starting configuration by a caller presenting nothing: the one route it answers without a key or a session.",
+  "request": {"method": "GET", "path": "/api/healthz/liveness"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "text/plain"},
+    "body_starts_with": "OK"
+  }
+}
