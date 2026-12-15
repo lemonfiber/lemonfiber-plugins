@@ -1,0 +1,102 @@
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/37f7ecfe2364095b34cff7036b16a7350198f98b/contract/plugin-manifest.schema.json
+# Gatus, which the bundle neither ships nor offers, standing in for Uptime Kuma as the
+# outside watcher. The adapter this repository builds speaks lemonfiber's status.watch
+# contract in front of it: it tells Gatus lemonfiber's monitors in one file of Gatus's
+# configuration directory, which Gatus reads again as it changes, reads what each found
+# from Gatus's API, and checks a job in at its external endpoint.
+#
+# Contract: https://github.com/lemonfiber/spec/blob/main/20-architecture/contracts/plugin-manifest.md
+
+schema_version = 1
+
+[plugin]
+id          = "gatus"
+name        = "Gatus"
+version     = "0.19.2"
+description = "Watches the things the stack depends on and tells you which one went, rather than that something did"
+without_it  = "You find out an indexer, a tracker or the connection itself is down from whatever stopped working because of it"
+upstream    = "https://github.com/TwiN/gatus"
+license     = "Apache-2.0"
+forms       = ["search", "dl", "hunt", "tv", "movies", "music", "books", "auto", "library", "full", "proxy"]
+
+[[service]]
+id          = "gatus"
+name        = "Gatus"
+image       = "docker.io/twinproduction/gatus"
+digest      = "sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415"
+tag         = "v5.38.0"
+port        = 3003
+listens     = 8080
+bind        = "loopback"
+health      = { kind = "http", path = "/health", timeout_s = 60 }
+criticality = "enhancing"
+memory_mib  = 100
+reaches     = "whatever it is told to watch"
+asks_for    = "Checks each address, port and name it is told to watch, and records each job's check-in."
+config_path = "/config"
+takes_data  = false
+user_mode   = "uid"
+
+[service.env]
+GATUS_CONFIG_PATH = "/config"
+
+[[service]]
+id            = "gatus-adapter"
+name          = "Gatus adapter"
+image         = "ghcr.io/lemonfiber-plugins/gatus"
+digest        = "sha256:696313e68971c9aba90e695aac1e01cb7d785481e2a1983965102019f2a3296a"
+tag           = "main-e01faa871b0a"
+criticality   = "enhancing"
+reaches       = ""
+asks_for      = "Nothing beyond this machine. It answers lemonfiber's status.watch contract in front of Gatus, beside it: it writes the monitors lemonfiber provisions into lemonfiber.yaml in Gatus's configuration directory, reads what each found from Gatus's API, and checks a job in at its heartbeat."
+config_path   = "/config"
+listens       = 8080
+speaks        = ["status.watch@1"]
+provides      = ["status.watch"]
+fronts        = "gatus"
+shares_config = "/gatus"
+
+[[wiring]]
+service         = "gatus"
+dashboard_group = "Automation"
+
+[[proof]]
+id      = "gatus.up"
+service = "gatus"
+title   = "Gatus says it is up on the declared health path"
+fixture = "recordings/gatus/health.json"
+why     = """
+The health check lifecycle waits on is Gatus's own, which answers only once it
+has read its configuration and is checking what that names. Its answer says so
+in its own words, which a proxy or a page in front of it would not.
+"""
+request = { method = "GET", path = "/health" }
+expect  = { status = 200, json = { "/status" = "UP" } }
+
+[[proof]]
+id      = "gatus.watches-itself"
+service = "gatus"
+title   = "Gatus answers the monitor its starting configuration names by its key"
+fixture = "recordings/gatus/uptime.json"
+why     = """
+Gatus refuses to start from a configuration naming no monitor, so the one it
+starts with watches Gatus itself. Its uptime over the last hour answering by
+that monitor's key, where a key Gatus holds no monitor for is refused, says the
+configuration directory lemonfiber wrote is the one Gatus read.
+"""
+request = { method = "GET", path = "/api/v1/endpoints/_gatus/uptimes/1h" }
+expect  = { status = 200, content_type = "text/plain" }
+
+[[proof]]
+id      = "gatus.keys-are-answered"
+service = "gatus"
+title   = "A key Gatus holds no monitor for is refused, not answered empty"
+fixture = "recordings/gatus/no-such-key.json"
+why     = """
+The adapter reads each monitor's readings by the key Gatus makes of its group
+and its name. A key Gatus does not hold answering 404, rather than an empty
+reading, is what lets a monitor Gatus has not read yet be told apart from one
+it reads as never having answered.
+"""
+request = { method = "GET", path = "/api/v1/endpoints/no-such-key/statuses" }
+expect  = { status = 404, body_starts_with = "endpoint not found" }

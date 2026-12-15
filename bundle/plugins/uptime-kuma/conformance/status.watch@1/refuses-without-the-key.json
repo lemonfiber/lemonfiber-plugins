@@ -1,0 +1,6 @@
+{
+  "recorded_from": "docker.io/louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+  "note": "Asked with no key: the adapter answers 401 before it asks Uptime Kuma anything, so nobody without the plugin's key reads or changes a monitor.",
+  "request": {"method": "POST", "path": "/lemonfiber/status.watch/v1/reachable", "accept": "application/json"},
+  "response": {"status": 401}
+}

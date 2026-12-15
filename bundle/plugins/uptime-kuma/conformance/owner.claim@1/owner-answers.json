@@ -1,0 +1,10 @@
+{
+  "recorded_from": "docker.io/louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+  "note": "Asked after the claim: Uptime Kuma no longer waits to be set up, and the minted administrator signs in, so the part is ours.",
+  "request": {"method": "POST", "path": "/lemonfiber/owner.claim/v1/owner", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": "ours"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "recorded_from": "docker.io/louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+  "note": "Uptime Kuma is claimed with the administrator lemonfiber minted rather than an account at an outside service, so this is unsupported.",
+  "request": {"method": "POST", "path": "/lemonfiber/owner.claim/v1/claimed_by", "accept": "application/json"},
+  "response": {
+    "status": 500,
+    "headers": {"content-type": "application/problem+json"},
+    "json": {"detail": "Uptime Kuma is claimed with the administrator lemonfiber minted, which no outside service names", "type": "unsupported"}
+  }
+}

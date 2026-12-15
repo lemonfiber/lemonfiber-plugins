@@ -1,0 +1,10 @@
+{
+  "recorded_from": "docker.io/louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+  "note": "Asked of an Uptime Kuma just claimed: it holds no monitor yet, so the list it emits to its administrator is read as empty.",
+  "request": {"method": "POST", "path": "/lemonfiber/status.watch/v1/monitors", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": []
+  }
+}
