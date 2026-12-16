@@ -793,9 +793,9 @@ repository = "https://github.com/lemonfiber/plugin-emby"
 [[offered]]
 id           = "gatus"
 origin       = "https://github.com/lemonfiber-plugins/gatus"
-revision     = "83d033e1f15e445f7b8ef3d56c1e2229a4bb3f8d"
-manifest     = "sha256:3a0b331a59337eb830877d0204f791f98c2a919799ef8a76734def32cfc929db"
-tree         = "sha256:36d66efbe09b2f91a742debcaf70b8035c348eb843b0f54e70ce16bd65fbbcf0"
+revision     = "16952b254700caaf97bc3e7964e5fcb5df974e83"
+manifest     = "sha256:509d697656424567de76a9e0843e2d1ccd55a46cc7f504c50b620a020462df03"
+tree         = "sha256:f46689d62bdaf15c4f3b444d08bc8be512f6a8b1902c09c1ac0683548ecf515b"
 profile      = "watch"
 last_release = "2026-10-28"
 
