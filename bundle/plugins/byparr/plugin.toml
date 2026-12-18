@@ -35,12 +35,12 @@ STEALTHFOX_GEOIP_MMDB = "/nonexistent/geoip.mmdb"
 [[service]]
 id          = "byparr-adapter"
 name        = "Byparr adapter"
-image       = "ghcr.io/lemonfiber/byparr-adapter"
-digest      = "sha256:ff3816b4072242d99bd7c8b9b3d27f237276e4b85f9a8dad33d1121197da518b"
-tag         = "0.19.2"
+image       = "ghcr.io/lemonfiber-plugins/byparr"
+digest      = "sha256:55839f62954145a4c219baf526d099695c95bc3962529598d46774b582343551"
+tag         = "main-fd97c67083ea"
 criticality = "enhancing"
 reaches     = ""
-asks_for    = "Nothing beyond this machine but the names it looks up. It answers lemonfiber's indexer.proxy contract by handing Byparr, beside it, each address that passes its screen."
+asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.proxy contract by handing Byparr, beside it, each address that passes its screen."
 config_path = "/config"
 listens     = 8080
 speaks      = ["indexer.proxy@1"]
