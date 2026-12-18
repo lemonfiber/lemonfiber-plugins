@@ -399,10 +399,9 @@ repository = "https://github.com/lemonfiber/lemonfiber-door"
 [[plugin]]
 id           = "flaresolverr"
 origin       = "https://github.com/lemonfiber-plugins/flaresolverr"
-release      = "0.19.2"
-revision     = "7e2d62e0e531cad0f1b9b8c74efa034185dff102"
-manifest     = "sha256:b1991f608503ce320124c0061fb14945626c8a95168aeba871365a1ccec6f04b"
-tree         = "sha256:06dbb31affefe2ccf967178ec9c7c47c2bc4def8f797732491961a28c4a1da76"
+revision     = "7c19906be9b5b3e92db448627411829ebf15e96c"
+manifest     = "sha256:2cfa3b4e2e6748506435814cd4fc35fc867891bfac9ae7cdc977749a296456a9"
+tree         = "sha256:9d527c86b6ac2a73b34e93d3c3adbfe6a54ef99d414f6bacde03c502cee1e334"
 fills        = ["indexer.proxy"]
 stage        = "installed"
 profile      = "search"
@@ -411,8 +410,8 @@ last_release = "2026-09-12"
 [[plugin.key]]
 service    = "flaresolverr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-flaresolverr"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@15d4a80a0e2510dac9693b5672dee1c9342a6688"
+repository = "https://github.com/lemonfiber-plugins/flaresolverr"
 
 [[plugin]]
 id           = "gluetun"
@@ -707,18 +706,17 @@ repository = "https://github.com/lemonfiber-plugins/autobrr"
 [[offered]]
 id           = "byparr"
 origin       = "https://github.com/lemonfiber-plugins/byparr"
-release      = "0.19.2"
-revision     = "a964a164cb3c962a139e1a8b8ceaaef7bfd950a0"
-manifest     = "sha256:dc3943e2ac5dabf250057dd484f955e628a9dd8fa16b08905abb0058d166eae0"
-tree         = "sha256:8f02c80473abcc46147ae4ee07f6fbfe04a56ad2568c83de5636025d6e84be84"
+revision     = "91a3914271f749c4a238228e60f5dfcb2264f5e1"
+manifest     = "sha256:39699f3f10e347bc2a17a185adc82212530154e93c204db716e95f2008729880"
+tree         = "sha256:d2c400c2fe9341c31c1178582862685764beda3e1e92cfd89c391ca8e7310a8e"
 profile      = "search"
 last_release = "2026-11-05"
 
 [[offered.key]]
 service    = "byparr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-byparr"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@15d4a80a0e2510dac9693b5672dee1c9342a6688"
+repository = "https://github.com/lemonfiber-plugins/byparr"
 
 [[offered]]
 id           = "configarr"
