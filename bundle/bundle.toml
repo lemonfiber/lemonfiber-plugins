@@ -596,9 +596,9 @@ repository = "https://github.com/lemonfiber/plugin-recyclarr"
 [[plugin]]
 id           = "request-gate"
 origin       = "https://github.com/lemonfiber/lemonfiber-request-gate"
-revision     = "59ceffdd8734591e25a868c1d09f027845dfd22d"
-manifest     = "sha256:c9667d9dccd65821e611aea4656ebee7a1d70fc2e068c321864491e6be97304d"
-tree         = "sha256:84a9427bfb1b6aa1282070bcf9808d710f5c1bfdc7e6c36758ed70320ee70c4f"
+revision     = "1aaa9e4f4f065e1b181f8757ae66f84b063c187d"
+manifest     = "sha256:01442443ea56ed2938d5f17e800542298e05eb4b03c3cb536bf0660feeb8e991"
+tree         = "sha256:3a83e18603e152ef43b59f4bd397663c0755a242a53151ede233b57a70de8e32"
 fills        = ["request.gate"]
 stage        = "installed"
 profile      = "media"
