@@ -1,0 +1,14 @@
+{
+  "recorded_from": "ghcr.io/lemonfiber-plugins/trackarr/trackarr-app@sha256:d6ad176cb926e59b8c2c3f687532b942cbac0fac13eec2d6f3b49f976035cead",
+  "note": "Trackarr at the pinned digest, started fresh: the adapter hands on Trackarr's Torznab API at its address on the stack's network, with the key's stand-in and each category Trackarr's capabilities name, subcategories with their parents, each once and in order. Taken with the stand-ins the manifest declares for NUXT_PUBLIC_TRACKER_HTTP_URL, TRACKER_HTTP_URL, never with an operator's value.",
+  "request": {"method": "POST", "path": "/lemonfiber/indexer.source/v1/torznab", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": {
+      "api_key": "tk_0000000000000000000000000000000000000000",
+      "categories": [1000, 1040, 1180, 2000, 2030, 2040, 2045, 2050, 3000, 3010, 3040, 4000, 4020, 4030, 4050, 5000, 5030, 5040, 5045, 5070, 5080, 6000, 7000, 7010, 7020, 7030, 8000],
+      "url": "http://trackarr-app:3000/api/torznab"
+    }
+  }
+}
