@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/lemonfiber-plugins/trackarr/trackarr-app@sha256:d6ad176cb926e59b8c2c3f687532b942cbac0fac13eec2d6f3b49f976035cead",
+  "note": "Trackarr at the pinned digest, started fresh, asked for its Torznab settings by a caller presenting nothing. A refusal is the pass: only an administrator signed in to Trackarr reads them. Taken with the stand-ins the manifest declares for NUXT_PUBLIC_TRACKER_HTTP_URL, TRACKER_HTTP_URL, never with an operator's value.",
+  "request": {"method": "GET", "path": "/api/admin/torznab"},
+  "response": {
+    "status": 401,
+    "headers": {"content-type": "application/json"},
+    "json": {"error": true, "message": "Unauthorized", "statusCode": 401, "statusMessage": "Server Error", "url": "http://127.0.0.1:3000/api/admin/torznab"}
+  }
+}

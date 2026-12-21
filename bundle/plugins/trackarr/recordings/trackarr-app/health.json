@@ -1,0 +1,19 @@
+{
+  "recorded_from": "ghcr.io/lemonfiber-plugins/trackarr/trackarr-app@sha256:d6ad176cb926e59b8c2c3f687532b942cbac0fac13eec2d6f3b49f976035cead",
+  "note": "Trackarr at the pinned digest, started fresh beside its database and cache, answering its own health path to a caller presenting nothing: it says it is healthy, and that its database and its cache each answered. Its timestamp, uptime and latencies differ on every run. Taken with the stand-ins the manifest declares for NUXT_PUBLIC_TRACKER_HTTP_URL, TRACKER_HTTP_URL, never with an operator's value.",
+  "request": {"method": "GET", "path": "/api/health"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": {
+      "checks": {
+        "postgres": {"latency": 1, "status": "ok"},
+        "redis": {"latency": 2, "status": "ok"}
+      },
+      "status": "healthy",
+      "timestamp": "2026-12-20T21:46:45.162Z",
+      "totalLatency": 3,
+      "uptime": 7.463271668
+    }
+  }
+}

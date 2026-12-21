@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/lemonfiber-plugins/trackarr/trackarr-app@sha256:d6ad176cb926e59b8c2c3f687532b942cbac0fac13eec2d6f3b49f976035cead",
+  "note": "Trackarr at the pinned digest, started fresh with no account, searched through its Torznab API with a well-formed key no account holds. A refusal with Torznab's code 100 for wrong credentials is the pass: the API searches only for a key an account holds. Taken with the stand-ins the manifest declares for NUXT_PUBLIC_TRACKER_HTTP_URL, TRACKER_HTTP_URL, never with an operator's value.",
+  "request": {"method": "GET", "path": "/api/torznab/api?t=search&q=lemonfiber&apikey=tk_ffffffffffffffffffffffffffffffffffffffff"},
+  "response": {
+    "status": 401,
+    "headers": {"content-type": "application/xml; charset=utf-8"},
+    "body_starts_with": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<error code=\"100\" description=\"Incorrect user credentials\"/>"
+  }
+}

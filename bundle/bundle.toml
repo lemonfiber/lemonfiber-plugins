@@ -37,12 +37,13 @@
 # [[offered.key]].
 #
 # One [[offered]] table per first-party plugin the stack does not ship, after every
-# [[plugin]], ordered by id: a second filler of a capability a part fills, or a service
-# the stack runs beside its parts and fills nothing, installed only where the operator
-# asks. It names `id`, `origin`, `release`, `revision`, `manifest`,
-# `tree`, `profile` and `last_release` as a [[plugin]] does, and neither `fills` nor
-# `stage` (ARCH-R394). One in a beside profile names every form in `[plugin].forms`
-# (ARCH-R410). bundle/plugins/<id>/ holds its tree as it does a part's.
+# [[plugin]], ordered by id: a second filler of a capability a part fills, the first
+# filler of a capability no part fills, or a service the stack runs beside its parts and
+# fills nothing, installed only where the operator asks. It names `id`, `origin`,
+# `release`, `revision`, `manifest`, `tree`, `profile` and `last_release` as a [[plugin]]
+# does, and neither `fills` nor `stage` (ARCH-R394). One in a beside profile names every
+# form in `[plugin].forms` (ARCH-R410). bundle/plugins/<id>/ holds its tree as it does a
+# part's.
 #
 # The train moves `release`, `revision`, `manifest`, `tree`, the keys it writes and
 # the copy of a plugin that builds an image (OPS-R86). A plugin that builds none, and every other field,
@@ -846,6 +847,21 @@ service    = "nzbget-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
 subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-nzbget"
+
+[[offered]]
+id           = "trackarr"
+origin       = "https://github.com/lemonfiber-plugins/trackarr"
+revision     = "33386a89b2bad17f468921df16ca92283ad2d86d"
+manifest     = "sha256:c6911cdeb6096eba8db1f4ed6dd38e15dcba198fbbe5acec46c2fefeff34f06c"
+tree         = "sha256:9546eedc532ccd624e9be11de2cd6a9e6864443013ab68976d61ccfe42903197"
+profile      = "search"
+last_release = "2026-12-21"
+
+[[offered.key]]
+service    = "trackarr-adapter"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@15d4a80a0e2510dac9693b5672dee1c9342a6688"
+repository = "https://github.com/lemonfiber-plugins/trackarr"
 
 [[offered]]
 id           = "traefik"
