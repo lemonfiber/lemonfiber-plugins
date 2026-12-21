@@ -41,8 +41,9 @@
 # filler of a capability no part fills, or a service the stack runs beside its parts and
 # fills nothing, installed only where the operator asks. It names `id`, `origin`,
 # `release`, `revision`, `manifest`, `tree`, `profile` and `last_release` as a [[plugin]]
-# does, and neither `fills` nor `stage` (ARCH-R394). One in a beside profile names every form in `[plugin].forms`
-# (ARCH-R410). bundle/plugins/<id>/ holds its tree as it does a part's.
+# does, and neither `fills` nor `stage` (ARCH-R394). One in a beside profile names every
+# form in `[plugin].forms` (ARCH-R410). bundle/plugins/<id>/ holds its tree as it does a
+# part's.
 #
 # The train moves `release`, `revision`, `manifest`, `tree`, the keys it writes and
 # the copy of a plugin that builds an image (OPS-R86). A plugin that builds none, and every other field,
