@@ -851,16 +851,16 @@ repository = "https://github.com/lemonfiber/plugin-nzbget"
 [[offered]]
 id           = "trackarr"
 origin       = "https://github.com/lemonfiber-plugins/trackarr"
-revision     = "33386a89b2bad17f468921df16ca92283ad2d86d"
-manifest     = "sha256:c6911cdeb6096eba8db1f4ed6dd38e15dcba198fbbe5acec46c2fefeff34f06c"
-tree         = "sha256:9546eedc532ccd624e9be11de2cd6a9e6864443013ab68976d61ccfe42903197"
+revision     = "1af5f051f9cc8b1e9e612b02574ac94984d6cd99"
+manifest     = "sha256:51b206a75e9de32629367663a93318323bcb6ec8478822898ba04517483b128d"
+tree         = "sha256:a326b98df5574b093b9a10fff14828626bc94133125853e2873ff2f755d24a99"
 profile      = "search"
 last_release = "2026-12-21"
 
 [[offered.key]]
 service    = "trackarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@15d4a80a0e2510dac9693b5672dee1c9342a6688"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fd796ff0e429cd0e8ee0c811ec4af4896371fc19"
 repository = "https://github.com/lemonfiber-plugins/trackarr"
 
 [[offered]]

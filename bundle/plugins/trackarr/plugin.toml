@@ -133,8 +133,8 @@ health      = { kind = "command", run = ["redis-cli", "ping"] }
 id          = "trackarr-adapter"
 name        = "Trackarr adapter"
 image       = "ghcr.io/lemonfiber-plugins/trackarr"
-digest      = "sha256:3cfe44996508113fa10cf354a5a9e6a9b7982940748dcfada449d20c7d08c887"
-tag         = "main-3e6937440115"
+digest      = "sha256:ddcc4d9e322a53a89086f540823a233816116971fa880ee7885386fd4a47834a"
+tag         = "main-33386a89b2ba"
 criticality = "enhancing"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.source contract in front of Trackarr, beside it: it reads Trackarr's release and the categories its Torznab API names, and hands that API on with the key you copied from Trackarr."
@@ -180,6 +180,10 @@ id     = "internal-token"
 of     = "trackarr-tracker"
 minted = true
 why    = "The token Trackarr's application presents to the tracker's private API"
+
+[[ask]]
+service    = "trackarr-app"
+capability = "proxy.front"
 
 [[wiring]]
 service         = "trackarr-app"
