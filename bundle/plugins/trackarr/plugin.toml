@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e268891aae280c8a1448cd8de82d686f779c4c0e/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/171ecd904251343596020dd93d86ec1e3c4c7de2/contract/plugin-manifest.schema.json
 # Trackarr, a private tracker of your own: its application, the tracker peers announce to,
 # and the database and cache both keep their state in. The adapter this repository builds
 # speaks lemonfiber's indexer.source contract in front of the application, handing on the
@@ -19,11 +19,11 @@ license     = "MIT"
 forms       = ["search", "hunt", "tv", "movies", "music", "books", "auto", "full"]
 
 [[service]]
-id          = "trackarr-app"
+id          = "trackarr"
 name        = "Trackarr"
-image       = "ghcr.io/lemonfiber-plugins/trackarr/trackarr-app"
-digest      = "sha256:d6ad176cb926e59b8c2c3f687532b942cbac0fac13eec2d6f3b49f976035cead"
-tag         = "v1.6.2-e04e72ee7194"
+image       = "ghcr.io/lemonfiber-plugins/trackarr/trackarr"
+digest      = "sha256:4ba3a9b0bce2bbe8ed4ea579ae8370fd2e0dbcd3f9070f7c53552fc599cba8f1"
+tag         = "v1.6.2-bebc0bcd3e24"
 port        = 3030
 listens     = 3000
 bind        = "lan"
@@ -34,15 +34,16 @@ reaches     = "pixhost.to, a third-party image host, only while you turn on trac
 asks_for    = "Tells every torrent's peers to announce to the announce URL you set: the address of Trackarr's tracker as peers outside this machine reach it, such as http://192.168.1.20:6969/announce on your home network. Until you set one it waits, since an address only this machine answers reaches no peer. With trackarr:screenshots on, the screenshots the upload assistant takes are sent to pixhost.to, a third-party image host, automatically and with no confirmation for each image; with it off that step fails and the torrent is published without screenshots."
 config_path = "/config"
 user_mode   = "uid"
-joins       = ["trackarr-postgres", "trackarr-redis"]
+replaces    = "trackarr"
+joins       = ["trackarr-postgres", "trackarr-valkey"]
 mount       = [{ from = "uploads", to = "/app/public/uploads" }]
 
 [service.env]
 NODE_ENV                     = "production"
 DATABASE_URL                 = { secret = "db-password", within = "postgres://trackarr:{secret}@trackarr-postgres:5432/trackarr" }
 DB_SSL                       = "false"
-REDIS_URL                    = "redis://trackarr-redis:6379"
-REDIS_PASSWORD               = { secret = "redis-password" }
+REDIS_URL                    = "redis://trackarr-valkey:6379"
+REDIS_PASSWORD               = { secret = "valkey-password" }
 NUXT_APP_SECRET              = { secret = "app-secret" }
 IP_HASH_SECRET               = { secret = "ip-hash-secret" }
 TRACKER_INTERNAL_URL         = "http://trackarr-tracker:8090"
@@ -53,7 +54,7 @@ UPDATE_CHECK                 = "false"
 NPM_CONFIG_UPDATE_NOTIFIER   = "false"
 
 [service.egress]
-read_at = "v1.6.2-e04e72ee7194"
+read_at = "v1.6.2-bebc0bcd3e24"
 hosts   = []
 
 [[service.egress.opens]]
@@ -77,14 +78,14 @@ reaches     = ""
 asks_for    = "Nothing outside the stack: a fence holds it to the stack's own networks. It answers the announces of torrent clients, checks each against Trackarr's database and hands its counts to Trackarr's website through the cache."
 user_mode   = "uid"
 network     = { internal = true }
-joins       = ["trackarr-postgres", "trackarr-redis"]
+joins       = ["trackarr-postgres", "trackarr-valkey"]
 
 [service.env]
 NODE_ENV               = "production"
 DATABASE_URL           = { secret = "db-password", within = "postgres://trackarr:{secret}@trackarr-postgres:5432/trackarr?sslmode=disable" }
 DB_SSL                 = "false"
-REDIS_URL              = "redis://trackarr-redis:6379"
-REDIS_PASSWORD         = { secret = "redis-password" }
+REDIS_URL              = "redis://trackarr-valkey:6379"
+REDIS_PASSWORD         = { secret = "valkey-password" }
 IP_HASH_SECRET         = { secret = "ip-hash-secret" }
 TRACKER_INTERNAL_TOKEN = { secret = "internal-token" }
 TRACKER_TRUST_PROXY    = "false"
@@ -113,28 +114,28 @@ POSTGRES_PASSWORD = { secret = "db-password" }
 PGDATA            = "/var/lib/postgresql/data/pgdata"
 
 [[service]]
-id          = "trackarr-redis"
+id          = "trackarr-valkey"
 name        = "Trackarr cache"
-image       = "docker.io/library/redis"
-digest      = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
-tag         = "7.4.12-alpine"
+image       = "docker.io/valkey/valkey"
+digest      = "sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c"
+tag         = "9.2.2-alpine"
 criticality = "enhancing"
 memory_mib  = 64
 reaches     = ""
 asks_for    = "Nothing: it has no route off this machine. It keeps Trackarr's counts of completed downloads and what its website and tracker hand each other, and only they reach it."
-config_path = "/usr/local/etc/redis"
+config_path = "/usr/local/etc/valkey"
 config_ro   = true
 user_mode   = "uid"
 mount       = [{ from = "data", to = "/data" }]
-args        = ["redis-server", "/usr/local/etc/redis/redis.conf"]
-health      = { kind = "command", run = ["redis-cli", "ping"] }
+args        = ["valkey-server", "/usr/local/etc/valkey/valkey.conf"]
+health      = { kind = "command", run = ["valkey-cli", "ping"] }
 
 [[service]]
 id          = "trackarr-adapter"
 name        = "Trackarr adapter"
 image       = "ghcr.io/lemonfiber-plugins/trackarr"
-digest      = "sha256:ddcc4d9e322a53a89086f540823a233816116971fa880ee7885386fd4a47834a"
-tag         = "main-33386a89b2ba"
+digest      = "sha256:a77fd5ad1034f5ed39cd8ae753854462b4b7ac22f5095b534a6ee8a674a3ad8e"
+tag         = "main-a8656805eb49"
 criticality = "enhancing"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.source contract in front of Trackarr, beside it: it reads Trackarr's release and the categories its Torznab API names, and hands that API on with the key you copied from Trackarr."
@@ -142,12 +143,12 @@ config_path = "/config"
 listens     = 8080
 speaks      = ["indexer.source@1"]
 provides    = ["indexer.source"]
-fronts      = "trackarr-app"
+fronts      = "trackarr"
 upstream    = { key = { secret = "key" } }
 
 [[secret]]
 id            = "key"
-of            = "trackarr-app"
+of            = "trackarr"
 recorded_with = "tk_0000000000000000000000000000000000000000"
 why           = "The API key the indexer search reaches Trackarr's Torznab API with. Copy it from Integrations in Trackarr's settings, signed in as the account it should search as; the same key can also upload torrents as that account."
 
@@ -158,20 +159,20 @@ minted = true
 why    = "The password Trackarr's application and tracker sign in to its database with"
 
 [[secret]]
-id     = "redis-password"
-of     = "trackarr-redis"
+id     = "valkey-password"
+of     = "trackarr-valkey"
 minted = true
 why    = "The password Trackarr's application and tracker sign in to its cache with"
 
 [[secret]]
 id     = "app-secret"
-of     = "trackarr-app"
+of     = "trackarr"
 minted = true
 why    = "The key Trackarr's application signs its sessions with"
 
 [[secret]]
 id     = "ip-hash-secret"
-of     = "trackarr-app"
+of     = "trackarr"
 minted = true
 why    = "The key Trackarr's application and tracker hash a peer's address with, so no address is kept as itself"
 
@@ -182,11 +183,11 @@ minted = true
 why    = "The token Trackarr's application presents to the tracker's private API"
 
 [[ask]]
-service    = "trackarr-app"
+service    = "trackarr"
 capability = "proxy.front"
 
 [[wiring]]
-service         = "trackarr-app"
+service         = "trackarr"
 hostname        = "trackarr"
 dashboard_group = "Automation"
 dashboard_icon  = "mdi-magnet"
@@ -197,9 +198,9 @@ dashboard_hidden = true
 
 [[proof]]
 id      = "trackarr.up"
-service = "trackarr-app"
+service = "trackarr"
 title   = "Trackarr says it, its database and its cache are up on its own health path"
-fixture = "recordings/trackarr-app/health.json"
+fixture = "recordings/trackarr/health.json"
 why     = """
 Trackarr answers its health path to anybody, in its own words, only once it
 reaches its database and its cache. The adapter's readiness is this answer.
@@ -209,9 +210,9 @@ expect  = { status = 200, json = { status = "healthy" } }
 
 [[proof]]
 id      = "trackarr.guarded"
-service = "trackarr-app"
+service = "trackarr"
 title   = "Trackarr answers its Torznab settings to nobody signed out"
-fixture = "recordings/trackarr-app/torznab-settings-guarded.json"
+fixture = "recordings/trackarr/torznab-settings-guarded.json"
 why     = """
 Trackarr's Torznab settings say whether its Torznab API answers at all and how
 often. Only an administrator signed in to Trackarr reads them, so a caller
@@ -222,9 +223,9 @@ expect  = { status = 401 }
 
 [[proof]]
 id      = "trackarr.keyed"
-service = "trackarr-app"
+service = "trackarr"
 title   = "Trackarr's Torznab API refuses a key no account holds"
-fixture = "recordings/trackarr-app/torznab-unkeyed.json"
+fixture = "recordings/trackarr/torznab-unkeyed.json"
 why     = """
 The Torznab API the adapter hands on searches only for a key an account of
 Trackarr holds, which the indexer search is given with it. Trackarr refuses
