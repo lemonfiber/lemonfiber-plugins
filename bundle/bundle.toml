@@ -670,6 +670,23 @@ subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-relea
 repository = "https://github.com/lemonfiber/plugin-sonarr"
 
 [[plugin]]
+id           = "trackarr"
+origin       = "https://github.com/lemonfiber-plugins/trackarr"
+revision     = "1c35db72e059daa4ed7efeb9984e2e409bebdc8e"
+manifest     = "sha256:b414948eee655127fc2471310ae6305e6d557c7750588a74cf51139497f0701a"
+tree         = "sha256:798e76c3c687eda98eef1288bab25917daf358877b8404c615316e23df167f6f"
+fills        = ["indexer.source"]
+stage        = "installed"
+profile      = "search"
+last_release = "2026-12-21"
+
+[[plugin.key]]
+service    = "trackarr-adapter"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@4ca775370903bbbe4c6b625f24cfde13ee7f45c1"
+repository = "https://github.com/lemonfiber-plugins/trackarr"
+
+[[plugin]]
 id           = "unpackerr"
 origin       = "https://github.com/lemonfiber-plugins/unpackerr"
 release      = "0.19.2"
@@ -847,21 +864,6 @@ service    = "nzbget-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
 subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
 repository = "https://github.com/lemonfiber/plugin-nzbget"
-
-[[offered]]
-id           = "trackarr"
-origin       = "https://github.com/lemonfiber-plugins/trackarr"
-revision     = "1af5f051f9cc8b1e9e612b02574ac94984d6cd99"
-manifest     = "sha256:51b206a75e9de32629367663a93318323bcb6ec8478822898ba04517483b128d"
-tree         = "sha256:a326b98df5574b093b9a10fff14828626bc94133125853e2873ff2f755d24a99"
-profile      = "search"
-last_release = "2026-12-21"
-
-[[offered.key]]
-service    = "trackarr-adapter"
-issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fd796ff0e429cd0e8ee0c811ec4af4896371fc19"
-repository = "https://github.com/lemonfiber-plugins/trackarr"
 
 [[offered]]
 id           = "traefik"
