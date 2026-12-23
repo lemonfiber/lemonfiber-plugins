@@ -1,5 +1,5 @@
 {
-  "recorded_from": "docker.io/library/traefik@sha256:72627d0bb6cf903d5bf83bc5c7ed623172b1d1abc3dd750cc00fb8f6890fe531",
+  "recorded_from": "docker.io/library/traefik@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09",
   "note": "The front page asked for over plain HTTP, presenting nothing. Traefik's plain-HTTP entry point answers every request with a permanent redirect to HTTPS at the same name on 8443, the port lemonfiber publishes its HTTPS entry point on.",
   "request": {"method": "GET", "path": "/"},
   "response": {"status": 301, "body_starts_with": "Moved Permanently"}

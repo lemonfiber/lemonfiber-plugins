@@ -8,7 +8,7 @@ description = "Friendly hostnames instead of ports"
 without_it  = "Use localhost:8989 and friends"
 upstream    = "https://github.com/caddyserver/caddy"
 license     = "Apache-2.0"
-forms       = ["library", "full", "proxy"]
+forms       = ["search", "hunt", "tv", "movies", "music", "books", "auto", "library", "full", "proxy"]
 
 [[service]]
 id          = "caddy"
@@ -45,9 +45,9 @@ to   = "/config"
 [[service]]
 id            = "caddy-adapter"
 name          = "Caddy adapter"
-image         = "ghcr.io/lemonfiber/caddy-adapter"
-digest        = "sha256:54a69da7ed3c4178ae06dfa639ca3ff8f05ef137b77b77e701ed724a4e0bf514"
-tag           = "0.19.2"
+image         = "ghcr.io/lemonfiber-plugins/caddy"
+digest        = "sha256:abb5a9974afed25c34b29cfc28c59143331807d2160b7742e402928b01bc22e8"
+tag           = "main-50fbd8b47f87"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's proxy.front contract by writing the routes lemonfiber hands it into the JSON configuration Caddy, beside it, reads when it starts."

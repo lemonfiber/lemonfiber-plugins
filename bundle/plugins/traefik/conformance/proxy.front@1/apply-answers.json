@@ -1,5 +1,5 @@
 {
-  "recorded_from": "docker.io/library/traefik@sha256:72627d0bb6cf903d5bf83bc5c7ed623172b1d1abc3dd750cc00fb8f6890fe531",
+  "recorded_from": "docker.io/library/traefik@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09",
   "note": "The case's routes written as Traefik's dynamic configuration, which its file provider watches, and read back as written, with the route's lan port added as an entry point to Traefik's starting configuration, which is in force once Traefik starts again.",
   "request": {"method": "POST", "path": "/lemonfiber/proxy.front/v1/apply", "accept": "application/json"},
   "response": {"status": 205}
