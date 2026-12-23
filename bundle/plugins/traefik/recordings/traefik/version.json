@@ -1,8 +1,8 @@
 {
-  "recorded_from": "docker.io/library/traefik@sha256:72627d0bb6cf903d5bf83bc5c7ed623172b1d1abc3dd750cc00fb8f6890fe531",
+  "recorded_from": "docker.io/library/traefik@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09",
   "note": "The pinned image's own Traefik, run as the operator's user with no network, names its release; only that line of what it prints is kept, since the rest names the machine's architecture.",
   "run": {
     "args": ["sh", "-c", "set -o pipefail; traefik version | grep '^Version:'"]
   },
-  "result": {"exit": 0, "stdout_starts_with": "Version:      3.8.2\n"}
+  "result": {"exit": 0, "stdout_starts_with": "Version:      3.8.3\n"}
 }

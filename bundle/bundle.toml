@@ -135,8 +135,8 @@ description = "Friendly hostnames"
 [[form]]
 id          = "search"
 name        = "Search"
-description = "Find things. Nothing else runs."
-profiles    = ["search"]
+description = "Find things. Only the indexers and the proxy run."
+profiles    = ["search", "proxy"]
 
 [[form]]
 id          = "dl"
@@ -148,37 +148,37 @@ profiles    = ["usenet", "torrent"]
 id          = "hunt"
 name        = "Hunt"
 description = "Search and grab, manually."
-profiles    = ["search", "usenet", "torrent"]
+profiles    = ["search", "usenet", "torrent", "proxy"]
 
 [[form]]
 id          = "tv"
 name        = "TV"
 description = "Search, download and automate television"
-profiles    = ["search", "usenet", "torrent", "tv", "subs"]
+profiles    = ["search", "usenet", "torrent", "tv", "subs", "proxy"]
 
 [[form]]
 id          = "movies"
 name        = "Movies"
 description = "Search, download and automate film"
-profiles    = ["search", "usenet", "torrent", "movies", "subs"]
+profiles    = ["search", "usenet", "torrent", "movies", "subs", "proxy"]
 
 [[form]]
 id          = "music"
 name        = "Music"
 description = "Search, download and automate music"
-profiles    = ["search", "usenet", "torrent", "music"]
+profiles    = ["search", "usenet", "torrent", "music", "proxy"]
 
 [[form]]
 id          = "books"
 name        = "Books"
 description = "Search, download and automate books and audiobooks"
-profiles    = ["search", "usenet", "torrent", "books"]
+profiles    = ["search", "usenet", "torrent", "books", "proxy"]
 
 [[form]]
 id          = "auto"
 name        = "Auto"
 description = "Everything automated, nothing served"
-profiles    = ["search", "usenet", "torrent", "tv", "movies", "music", "books", "subs", "tuning"]
+profiles    = ["search", "usenet", "torrent", "tv", "movies", "music", "books", "subs", "tuning", "proxy"]
 
 [[form]]
 id          = "library"
@@ -323,10 +323,9 @@ repository = "https://github.com/lemonfiber/plugin-bindery"
 [[plugin]]
 id           = "caddy"
 origin       = "https://github.com/lemonfiber-plugins/caddy"
-release      = "0.19.2"
-revision     = "2101b8903337bb1945b9cc847101371cec0bbc3e"
-manifest     = "sha256:ef1748cc74d48f5ad1584a1e7d9480912e7f1b27973a23a4edf76ca3eed8a214"
-tree         = "sha256:b24e967e7d1ffd5ce2e0a99c85912db32718b424961121611e9006e3c0d5bbab"
+revision     = "f16a027eb0ef9f356d11aef00183247ecb2efbce"
+manifest     = "sha256:f2dc84b6713bacc18840bb56c89bacb74f456a9b5f8033ddadf3f96b2ec692eb"
+tree         = "sha256:a1135cc9ad084d6ce3a3c737bd0c892b6e681f824c5d0a59d814bfc53f0289cc"
 fills        = ["proxy.front"]
 stage        = "installed"
 profile      = "proxy"
@@ -341,8 +340,8 @@ repository = "https://github.com/lemonfiber/lemonfiber-caddy"
 [[plugin.key]]
 service    = "caddy-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-caddy"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+repository = "https://github.com/lemonfiber-plugins/caddy"
 
 [[plugin]]
 id           = "calibre-web-automated"
@@ -868,18 +867,17 @@ repository = "https://github.com/lemonfiber/plugin-nzbget"
 [[offered]]
 id           = "traefik"
 origin       = "https://github.com/lemonfiber-plugins/traefik"
-release      = "0.19.2"
-revision     = "2fb227293e651aeac831769df409ec8ac72184e8"
-manifest     = "sha256:f16147052e43aab08dc28f26d91567d540da21ed93b4111098394f77ebd08236"
-tree         = "sha256:26aae88a07c5f8ab32a38115ace0d31a46a370b32f34934957c46e048963fe1e"
+revision     = "95fd3ed8269c9d85d4b13f6883415182d2f528a4"
+manifest     = "sha256:425293246dcf191b06f5e427d7e04232a97fa374596c58baf69e5e1ed776bf58"
+tree         = "sha256:b140a8b68bb74166376bbd905dfd57cb7a7182f31337504d7172075b4b5bc86c"
 profile      = "proxy"
 last_release = "2026-11-13"
 
 [[offered.key]]
 service    = "traefik-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-traefik"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@15d4a80a0e2510dac9693b5672dee1c9342a6688"
+repository = "https://github.com/lemonfiber-plugins/traefik"
 
 [[offered]]
 id           = "transmission"

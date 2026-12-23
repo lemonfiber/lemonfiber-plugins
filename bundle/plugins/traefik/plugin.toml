@@ -8,14 +8,14 @@ description = "Friendly hostnames instead of ports"
 without_it  = "Use localhost:8989 and friends"
 upstream    = "https://github.com/traefik/traefik"
 license     = "MIT"
-forms       = ["library", "full", "proxy"]
+forms       = ["search", "hunt", "tv", "movies", "music", "books", "auto", "library", "full", "proxy"]
 
 [[service]]
 id          = "traefik"
 name        = "Traefik"
 image       = "docker.io/library/traefik"
-digest      = "sha256:72627d0bb6cf903d5bf83bc5c7ed623172b1d1abc3dd750cc00fb8f6890fe531"
-tag         = "v3.8.2"
+digest      = "sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09"
+tag         = "v3.8.3"
 port        = 8080
 bind        = "lan"
 listens     = 8080
@@ -35,9 +35,9 @@ listens = 8443
 [[service]]
 id            = "traefik-adapter"
 name          = "Traefik adapter"
-image         = "ghcr.io/lemonfiber/traefik-adapter"
-digest        = "sha256:ac7e269becab06945708156d0634e3e7a96d73577cc75c4ccb685058ba7be6e8"
-tag           = "0.19.2"
+image         = "ghcr.io/lemonfiber-plugins/traefik"
+digest        = "sha256:4a99c33ee2aba98de615a33d44755d7d720baa22795a61eea3ddfe57bbce3986"
+tag           = "main-61b1957ab667"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's proxy.front contract by writing the routes lemonfiber hands it into the dynamic configuration Traefik, beside it, watches and takes up at once."
@@ -97,7 +97,7 @@ id      = "traefik.version"
 service = "traefik"
 title   = "The image's own Traefik says which release it is"
 run     = { args = ["sh", "-c", "set -o pipefail; traefik version | grep '^Version:'"] }
-expect  = { exit = 0, stdout_starts_with = "Version:      3.8.2\n" }
+expect  = { exit = 0, stdout_starts_with = "Version:      3.8.3\n" }
 fixture = "recordings/traefik/version.json"
 why     = """
 A redirect is a status the configuration chose, which another server could give
