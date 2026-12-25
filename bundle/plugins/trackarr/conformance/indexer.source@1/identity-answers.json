@@ -1,6 +1,6 @@
 {
   "recorded_from": "ghcr.io/lemonfiber-plugins/trackarr/trackarr@sha256:4ba3a9b0bce2bbe8ed4ea579ae8370fd2e0dbcd3f9070f7c53552fc599cba8f1",
-  "note": "Trackarr at the pinned digest, started fresh with no account: the adapter reads the release the runtime settings on Trackarr's registration page name, the page Trackarr serves a caller presenting nothing, and answers it with Trackarr's name. Taken with the stand-ins the manifest declares for NUXT_PUBLIC_TRACKER_HTTP_URL, TRACKER_HTTP_URL, never with an operator's value.",
+  "note": "Trackarr at the pinned digest, claimed first: the adapter reads the release the runtime settings on Trackarr's registration page name, the page Trackarr serves a caller presenting nothing, and answers it with Trackarr's name. Taken with the stand-ins the manifest declares for NUXT_PUBLIC_TRACKER_HTTP_URL, TRACKER_HTTP_URL, never with an operator's value.",
   "request": {"method": "POST", "path": "/lemonfiber/indexer.source/v1/identity", "accept": "application/json"},
   "response": {
     "status": 200,

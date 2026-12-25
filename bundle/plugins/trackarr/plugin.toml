@@ -1,8 +1,9 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/171ecd904251343596020dd93d86ec1e3c4c7de2/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/50c2ed35dcfa5711eec72eb2e14123491190a645/contract/plugin-manifest.schema.json
 # Trackarr, a private tracker of your own: its application, the tracker peers announce to,
 # and the database and cache both keep their state in. The adapter this repository builds
-# speaks lemonfiber's indexer.source contract in front of the application, handing on the
-# Torznab API it serves with the key the operator copied from its Integrations page.
+# speaks lemonfiber's owner.claim and indexer.source contracts in front of the application:
+# it registers Trackarr's first account, its administrator, with the passwords lemonfiber
+# mints, and hands on the Torznab API Trackarr serves with that administrator's key.
 #
 # Contract: https://github.com/lemonfiber/spec/blob/main/20-architecture/contracts/plugin-manifest.md
 
@@ -79,6 +80,7 @@ asks_for    = "Nothing outside the stack: a fence holds it to the stack's own ne
 user_mode   = "uid"
 network     = { internal = true }
 joins       = ["trackarr-postgres", "trackarr-valkey"]
+with        = "trackarr"
 
 [service.env]
 NODE_ENV               = "production"
@@ -134,23 +136,30 @@ health      = { kind = "command", run = ["valkey-cli", "ping"] }
 id          = "trackarr-adapter"
 name        = "Trackarr adapter"
 image       = "ghcr.io/lemonfiber-plugins/trackarr"
-digest      = "sha256:a77fd5ad1034f5ed39cd8ae753854462b4b7ac22f5095b534a6ee8a674a3ad8e"
-tag         = "main-a8656805eb49"
+digest      = "sha256:aa8c9eec66d9050dcb13e5ae0678c0d8fb787a126a2db54f89ee5b8f0a063a93"
+tag         = "main-4c27dc4140f4"
 criticality = "enhancing"
 reaches     = ""
-asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.source contract in front of Trackarr, beside it: it reads Trackarr's release and the categories its Torznab API names, and hands that API on with the key you copied from Trackarr."
+asks_for    = "Nothing beyond this machine. It answers lemonfiber's owner.claim and indexer.source contracts in front of Trackarr, beside it: it registers Trackarr's first account, the administrator lemonfiber, while Trackarr holds none, signs in as it, and hands Trackarr's Torznab API on with that administrator's key. The key also uploads torrents as the administrator, past Trackarr's moderation, and it goes nowhere but the stack's own network. It keeps the mark Trackarr sets on a browser that signed in, in its own configuration."
 config_path = "/config"
 listens     = 8080
-speaks      = ["indexer.source@1"]
+speaks      = ["owner.claim@1", "indexer.source@1"]
 provides    = ["indexer.source"]
 fronts      = "trackarr"
-upstream    = { key = { secret = "key" } }
+with        = "trackarr"
+upstream    = { password = { secret = "admin-password" }, panic = { secret = "panic-password" } }
 
 [[secret]]
-id            = "key"
-of            = "trackarr"
-recorded_with = "tk_0000000000000000000000000000000000000000"
-why           = "The API key the indexer search reaches Trackarr's Torznab API with. Copy it from Integrations in Trackarr's settings, signed in as the account it should search as; the same key can also upload torrents as that account."
+id     = "admin-password"
+of     = "trackarr"
+minted = true
+why    = "The password of the administrator lemonfiber Trackarr is claimed for, which the adapter in front of it signs in with"
+
+[[secret]]
+id     = "panic-password"
+of     = "trackarr"
+minted = true
+why    = "The panic password Trackarr's first account is registered with, which encrypts every account and torrent Trackarr holds and restores them"
 
 [[secret]]
 id     = "db-password"
