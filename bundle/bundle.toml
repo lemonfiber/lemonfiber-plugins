@@ -671,9 +671,9 @@ repository = "https://github.com/lemonfiber/plugin-sonarr"
 [[plugin]]
 id           = "trackarr"
 origin       = "https://github.com/lemonfiber-plugins/trackarr"
-revision     = "1c35db72e059daa4ed7efeb9984e2e409bebdc8e"
-manifest     = "sha256:b414948eee655127fc2471310ae6305e6d557c7750588a74cf51139497f0701a"
-tree         = "sha256:798e76c3c687eda98eef1288bab25917daf358877b8404c615316e23df167f6f"
+revision     = "3114fab6ca5e6957f9c189e3d40ee7ae58928d45"
+manifest     = "sha256:54220edc344bb25ea8699142032911f9756e5edd4bec3023ef6e03d3a5442bd3"
+tree         = "sha256:7c4ead4e445412fd7c6512d3303aa7eb0a3dcf971de0803b09f81b8caaacb4f7"
 fills        = ["indexer.source"]
 stage        = "installed"
 profile      = "search"
@@ -682,7 +682,7 @@ last_release = "2026-12-21"
 [[plugin.key]]
 service    = "trackarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@4ca775370903bbbe4c6b625f24cfde13ee7f45c1"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
 repository = "https://github.com/lemonfiber-plugins/trackarr"
 
 [[plugin]]

@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/lemonfiber-plugins/trackarr/trackarr@sha256:4ba3a9b0bce2bbe8ed4ea579ae8370fd2e0dbcd3f9070f7c53552fc599cba8f1",
+  "note": "Trackarr is claimed with the administrator lemonfiber minted for this plugin, which no outside service holds and no outside service keeps data under, so this is unsupported. Taken with the stand-ins the manifest declares for NUXT_PUBLIC_TRACKER_HTTP_URL, TRACKER_HTTP_URL, never with an operator's value.",
+  "request": {"method": "POST", "path": "/lemonfiber/owner.claim/v1/opt_out", "accept": "application/json"},
+  "response": {
+    "status": 500,
+    "headers": {"content-type": "application/problem+json"},
+    "json": {"detail": "Trackarr is claimed with the administrator lemonfiber minted for this plugin, which no outside service holds", "type": "unsupported"}
+  }
+}
