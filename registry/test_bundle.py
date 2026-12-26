@@ -881,6 +881,7 @@ def first_pins() -> list[Case]:
 def self_test() -> int:
     """Each rule, against the shape it exists to refuse."""
     import test_fronted
+    import test_icons
     import test_images
     import test_proxied
     import test_rolling
@@ -894,7 +895,7 @@ def self_test() -> int:
                  *test_stack.cases(), *test_images.cases(), *trees_held(), *test_proxied.cases(),
                  *tree_moves(), *tree_apply(), *test_targets.cases(), *first_pins(),
                  *test_rolling.cases(), *keyed.cases(), *test_keyed.cases(),
-                 *test_fronted.cases())
+                 *test_fronted.cases(), *test_icons.cases())
     finally:
         keyed.source_of = kept
     for what, expected, got in cases:

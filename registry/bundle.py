@@ -40,6 +40,9 @@ copy does not declare; every key is in a shape a catalogue entry's may take (F5-
 to its origin, each key the train writes is read again from the tree that built its image
 (F5-R17, `keyed.py`).
 
+The pictures the dashboard shows, in `bundle/icons/`, are held to what `icons.toml` there
+says of them, and each is read again from its source (REPO-R121, `icons.py`).
+
 `--offline` holds the bundle and every copy to the contract with nothing fetched. The
 train runs it on the files it is about to commit.
 
@@ -82,6 +85,7 @@ sys.path.insert(0, str(HERE))
 import check  # noqa: E402
 import entry as entries_module  # noqa: E402
 import fronted  # noqa: E402
+import icons  # noqa: E402
 import index  # noqa: E402
 import keyed  # noqa: E402
 import parts  # noqa: E402
@@ -90,6 +94,7 @@ import tree  # noqa: E402
 BUNDLE_FILE = "bundle.toml"
 BUNDLE = ROOT / "bundle" / BUNDLE_FILE
 COPIES = ROOT / "bundle" / "plugins"
+ICONS = ROOT / "bundle" / "icons"
 
 SCHEMAS = (1, 2)
 
@@ -888,7 +893,7 @@ def offline_problems(bundle: Bundle, held: dict[str, pathlib.Path]) -> dict[str,
             found[pin["id"]] += parts.egressed_problems(manifest, bundle.images.get("egress"))
             found[pin["id"]] += keyed.unkeyed_problems(pin, manifest)
     complete = len(manifests) == len(bundle.pins)
-    found[""] = parts.across(bundle.table("wiring"), manifests, held) if complete else []
+    found[""] = (parts.across(bundle.table("wiring"), manifests, held) if complete else []) + icons.problems(ICONS, manifests)
     return found
 
 
@@ -930,7 +935,7 @@ def checked(offline: bool = False) -> int:
         return 2
     print(f"Asked of {version}, which this catalogue targets.\n")
     found = offline_problems(bundle, held)
-    general = found.pop("", [])
+    general = found.pop("", []) + (icons.copied_problems(ICONS) if bundle.schema > 1 else [])
     for line in general:
         print(f"::error::the bundle: {line}")
     refused = sum(

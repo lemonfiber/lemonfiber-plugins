@@ -48,7 +48,10 @@ spec's `70-operations/plugins.toml` and answers a different question. Spec page:
   the bundled plugins declare (`REPO-R56`), and asks it `lemonfiber plugin
   claims`; every verdict this catalogue reports is that build's own.
 - **Everything must be reviewable as a diff** (`REPO-R60`). No archives, no
-  encoded blobs, no generated artefacts.
+  encoded blobs, no generated artefacts. The one exception is `bundle/icons/`,
+  the pictures the dashboard shows (`REPO-R121`): `icons.toml` there names each
+  one's source, commit and digest, and `registry/bundle.py` refuses a picture
+  that is not its source's file.
 - **This is not a service** (`REPO-R59`) and nothing here is resolved at run
   time (`REPO-R58`). No backend, no database, no state beyond the repository.
 
