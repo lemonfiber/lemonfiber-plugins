@@ -671,9 +671,9 @@ repository = "https://github.com/lemonfiber/plugin-sonarr"
 [[plugin]]
 id           = "trackarr"
 origin       = "https://github.com/lemonfiber-plugins/trackarr"
-revision     = "3114fab6ca5e6957f9c189e3d40ee7ae58928d45"
-manifest     = "sha256:54220edc344bb25ea8699142032911f9756e5edd4bec3023ef6e03d3a5442bd3"
-tree         = "sha256:7c4ead4e445412fd7c6512d3303aa7eb0a3dcf971de0803b09f81b8caaacb4f7"
+revision     = "0d3b9fb21a4119b5357393f543c8c168a615c47f"
+manifest     = "sha256:5e9409722fb41fa3e7af2af203e24275ee2024e8e8382612c983972105661cc0"
+tree         = "sha256:1030702c535f90cb5c6294a7f2f1281e90162710ef8f08b7ed7c3a383d0bf19d"
 fills        = ["indexer.source"]
 stage        = "installed"
 profile      = "search"
