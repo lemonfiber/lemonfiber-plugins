@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/50c2ed35dcfa5711eec72eb2e14123491190a645/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/82fbcd48f2aa57bc356d91b96a8d058bc3137f25/contract/plugin-manifest.schema.json
 # Trackarr, a private tracker of your own: its application, the tracker peers announce to,
 # and the database and cache both keep their state in. The adapter this repository builds
 # speaks lemonfiber's owner.claim and indexer.source contracts in front of the application:
@@ -37,6 +37,8 @@ config_path = "/config"
 user_mode   = "uid"
 replaces    = "trackarr"
 joins       = ["trackarr-postgres", "trackarr-valkey"]
+accounts_in = ["trackarr-postgres"]
+native      = "torznab"
 mount       = [{ from = "uploads", to = "/app/public/uploads" }]
 
 [service.env]
@@ -136,8 +138,8 @@ health      = { kind = "command", run = ["valkey-cli", "ping"] }
 id          = "trackarr-adapter"
 name        = "Trackarr adapter"
 image       = "ghcr.io/lemonfiber-plugins/trackarr"
-digest      = "sha256:fff8927946ef0e24645de3978f3b3a902a7e381f61a4f1ae05bd3d059c70a662"
-tag         = "main-561425f70d59"
+digest      = "sha256:2c133c2f2a6d8fdda9658db8526f7a84e45273fb435d53771333aadd2fa9e428"
+tag         = "main-204a171be7be"
 criticality = "enhancing"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's owner.claim and indexer.source contracts in front of Trackarr, beside it: it registers Trackarr's first account, the administrator lemonfiber, while Trackarr holds none, signs in as it, and hands Trackarr's Torznab API on with that administrator's key. The key also uploads torrents as the administrator, past Trackarr's moderation, and it goes nowhere but the stack's own network. It keeps the mark Trackarr sets on a browser that signed in, in its own configuration."

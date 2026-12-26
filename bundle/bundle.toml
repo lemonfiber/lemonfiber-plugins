@@ -523,10 +523,9 @@ repository = "https://github.com/lemonfiber/plugin-nzbhydra2"
 [[plugin]]
 id           = "prowlarr"
 origin       = "https://github.com/lemonfiber-plugins/prowlarr"
-release      = "0.19.2"
-revision     = "54e6c63b125e907bad831b85af2a2a5caf378e03"
-manifest     = "sha256:09962bc1ebd63c1bbace9888fb589cbaa2836f08619344dca3c3919ac35ab8ce"
-tree         = "sha256:c5145c36503a9fd050f5ed28b6de676e2393c04cfed8c25367df9d7bba0e5f36"
+revision     = "6c8d6b3e1ea85cb67093eca396d6fd14a79ddf36"
+manifest     = "sha256:69929ec7051a8e9971d2790f8a692fbd7823f819f05f7615923834656b28fd3c"
+tree         = "sha256:e8804c0be48becc9ebd892905a29a61a9c6ae39d39f9599ea12a850291357ce4"
 fills        = ["indexer.search"]
 stage        = "installed"
 profile      = "search"
@@ -535,8 +534,8 @@ last_release = "2026-09-16"
 [[plugin.key]]
 service    = "prowlarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-prowlarr"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+repository = "https://github.com/lemonfiber-plugins/prowlarr"
 
 [[plugin]]
 id           = "qbittorrent"
@@ -671,9 +670,9 @@ repository = "https://github.com/lemonfiber/plugin-sonarr"
 [[plugin]]
 id           = "trackarr"
 origin       = "https://github.com/lemonfiber-plugins/trackarr"
-revision     = "0d3b9fb21a4119b5357393f543c8c168a615c47f"
-manifest     = "sha256:5e9409722fb41fa3e7af2af203e24275ee2024e8e8382612c983972105661cc0"
-tree         = "sha256:1030702c535f90cb5c6294a7f2f1281e90162710ef8f08b7ed7c3a383d0bf19d"
+revision     = "74763472ad9522bc2506b9f0bb80b02fe4e0bc53"
+manifest     = "sha256:9887ff1bd50ce10d6de89dbdacae907d4d79e9ef14027a00745b9a03eb805a68"
+tree         = "sha256:166dfffb4607f5badf7d3434d0d026b79a56c540d17095750d4c1379af7a527a"
 fills        = ["indexer.source"]
 stage        = "installed"
 profile      = "search"
@@ -867,16 +866,16 @@ repository = "https://github.com/lemonfiber/plugin-nzbget"
 [[offered]]
 id           = "traefik"
 origin       = "https://github.com/lemonfiber-plugins/traefik"
-revision     = "95fd3ed8269c9d85d4b13f6883415182d2f528a4"
-manifest     = "sha256:425293246dcf191b06f5e427d7e04232a97fa374596c58baf69e5e1ed776bf58"
-tree         = "sha256:b140a8b68bb74166376bbd905dfd57cb7a7182f31337504d7172075b4b5bc86c"
+revision     = "73758dd4266e38d5e18cc51411166d071165210e"
+manifest     = "sha256:c500f85d34e58cce3be66c7562aa987da7c71ccad9df3e3237afa98e5acb26fe"
+tree         = "sha256:d06c57f8b4d3da8443a225f10136989bc3c09928a2f9fff1ca203218e58fbec6"
 profile      = "proxy"
 last_release = "2026-11-13"
 
 [[offered.key]]
 service    = "traefik-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@15d4a80a0e2510dac9693b5672dee1c9342a6688"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
 repository = "https://github.com/lemonfiber-plugins/traefik"
 
 [[offered]]
