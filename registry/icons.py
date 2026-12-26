@@ -11,8 +11,8 @@ Every service of a pinned plugin the dashboard has an entry for has a picture, b
 name its wiring gives or its id, or is listed as showing the generic one, and why. A name a
 manifest gives that no picture can have is read as none (ARCH-R313).
 
-`copied_problems` reads each source at its commit, so a picture is what its source holds
-and not only what its digest here says. The rest needs no network.
+`copied_problems` reads each source at its commit and compares the file held here with it,
+so a picture is what its source holds and not only what its digest here says. The rest needs no network.
 """
 
 from __future__ import annotations
@@ -22,16 +22,28 @@ import pathlib
 import re
 import struct
 import tomllib
+import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Iterable
 
 import parts
+import tree
 
 INDEX = "icons.toml"
 SCHEMA = 1
 #: A picture's name: a service's id, or a name like one.
 NAMED = re.compile(r"\A[a-z0-9]+(?:-[a-z0-9]+)*\.png\Z")
+#: The one picture drawn here, which every service with none of its own shows.
+GENERIC = "generic.png"
+#: What it was drawn from, and where a licence's text lies: a file here and nowhere else.
+DRAWING = re.compile(r"\A[a-z0-9]+(?:-[a-z0-9]+)*\.svg\Z")
+TEXT = re.compile(r"\Alicences/[a-z0-9]+(?:-[a-z0-9]+)*\.txt\Z")
 COMMIT = re.compile(r"\A[0-9a-f]{40}\Z")
+#: A repository on the forge, whole: an owner and a name, neither of them a step up or none.
+ORIGIN = re.compile(r"\A" + re.escape(parts.FORGE) + r"([A-Za-z0-9-]+)/((?!\.{1,2}\Z)[A-Za-z0-9._-]+)\Z")
+#: What a path in a repository may not hold, since an address reads each as something else.
+UNADDRESSED = re.compile(r"[?#%\\\x00-\x1f\x7f]")
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 #: The signature, then the length and the type of the header every PNG opens with.
 HEADER = SIGNATURE + b"\x00\x00\x00\x0dIHDR"
@@ -75,6 +87,16 @@ def twice(names: Iterable[str]) -> list[str]:
     return sorted({name for name in names if name in seen or seen.add(name)})
 
 
+def drawn_problems(drawn: object) -> list[str]:
+    """What is wrong with the row of the one picture drawn here."""
+    if not isinstance(drawn, dict) or rows({"drawn": [drawn]}, "drawn", DRAWN_FIELDS)[1]:
+        return [f"[drawn] does not name {', '.join(DRAWN_FIELDS)} and nothing else"]
+    said = [] if drawn["file"] == GENERIC else [f"[drawn] names {drawn['file']!r}, and only {GENERIC} is drawn here"]
+    if not DRAWING.match(drawn["from"]):
+        said.append(f"[drawn] is from {drawn['from']!r}, which is not a drawing beside it")
+    return said
+
+
 def index_problems(held: dict) -> list[str]:
     """What is wrong with the index itself, before any file is read."""
     if held.get("schema") != SCHEMA:
@@ -83,13 +105,18 @@ def index_problems(held: dict) -> list[str]:
     pictures, more = rows(held, "picture", PICTURE_FIELDS)
     generic, unsaid = rows(held, "generic", GENERIC_FIELDS)
     said += more + unsaid
-    drawn = held.get("drawn")
-    if not isinstance(drawn, dict) or rows({"drawn": [drawn]}, "drawn", DRAWN_FIELDS)[1]:
-        said.append(f"[drawn] does not name {', '.join(DRAWN_FIELDS)} and nothing else")
+    said += drawn_problems(held.get("drawn"))
     known = [row["id"] for row in sources]
     said += [f"{row['id']} is not at a full commit" for row in sources if not COMMIT.match(row["commit"])]
-    said += [f"{row['id']} is not a repository on {parts.FORGE}" for row in sources
-             if not row["origin"].startswith(parts.FORGE)]
+    said += [f"{row['id']}'s origin is not {parts.FORGE}<owner>/<name>, whole" for row in sources
+             if not ORIGIN.match(row["origin"])]
+    said += [f"{row['id']}'s text is not a file in licences/ here, {row['text']!r}" for row in sources
+             if not TEXT.match(row["text"])]
+    said += [f"{row['file']!r} is not a picture's name" for row in pictures if not NAMED.match(row["file"])]
+    said += [f"{GENERIC} is drawn here, and a [[picture]] says it is copied" for row in pictures
+             if row["file"] == GENERIC]
+    said += [f"{row['file']}'s path is not one inside a repository, {row['path']!r}" for row in pictures
+             if not tree.relative(row["path"]) or UNADDRESSED.search(row["path"])]
     said += [f"{row['file']} names a source {INDEX} does not have, {row['source']}" for row in pictures
              if row["source"] not in known]
     said += [f"the source {name} is named twice" for name in twice(known)]
@@ -163,24 +190,37 @@ def problems(directory: pathlib.Path, manifests: dict[str, dict]) -> list[str]:
     return file_problems(directory, held) + unpictured(held, manifests)
 
 
+class NoRedirects(urllib.request.HTTPRedirectHandler):
+    """Follows no redirect: the forge serves a file at a commit where it is asked for."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, "redirected, and no redirect is followed", headers, fp)
+
+
 def fetched(url: str) -> bytes:
     """What the forge serves at `url`, no more of it than one byte past the largest file held here."""
-    with urllib.request.urlopen(url, timeout=TIMEOUT_S) as reply:
+    with urllib.request.build_opener(NoRedirects).open(url, timeout=TIMEOUT_S) as reply:
         return reply.read(MOST_BYTES + 1)
 
 
+def address(source: dict, path: str) -> str:
+    """Where the forge serves `path` of `source`'s repository as it is at its commit."""
+    return f"{RAW}{source['origin'].removeprefix(parts.FORGE)}/{source['commit']}/{urllib.parse.quote(path)}"
+
+
 def copied_problems(directory: pathlib.Path, fetch: Fetch = fetched) -> list[str]:
-    """Each picture that is not, byte for byte, the file its source holds at its commit."""
+    """Each picture held here that is not, byte for byte, the file its source holds at its commit."""
     held, said = read(directory)
     if held is None:
         return said
-    at = {row["id"]: RAW + row["origin"].removeprefix(parts.FORGE) + "/" + row["commit"] for row in held["source"]}
+    sources = {row["id"]: row for row in held["source"]}
     for row in held["picture"]:
+        ours = directory / row["file"]
         try:
-            theirs = hashlib.sha256(fetch(f"{at[row['source']]}/{row['path']}")).hexdigest()
+            theirs = fetch(address(sources[row["source"]], row["path"]))
         except OSError as unread:
             said.append(f"{row['file']} cannot be read at its source: {unread}")
             continue
-        if theirs != row["sha256"]:
+        if ours.is_symlink() or not ours.is_file() or ours.read_bytes() != theirs:
             said.append(f"{row['file']} is not what {row['source']} holds at {row['path']}")
     return said

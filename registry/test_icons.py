@@ -3,10 +3,14 @@ exists to refuse, with the sources answered from memory."""
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import http.server
 import pathlib
 import struct
 import tempfile
+import threading
+from collections.abc import Iterator
 
 import icons
 
@@ -24,25 +28,26 @@ OURS, THEIRS = png(), png(high=32)
 
 def index(**changed: object) -> str:
     said = {"commit": COMMIT, "origin": "https://github.com/x/y", "source": "x", "generic": "plain",
-            "sha256": hashlib.sha256(THEIRS).hexdigest(), "file": "app.png", "schema": 1, "more": "", **changed}
+            "sha256": hashlib.sha256(THEIRS).hexdigest(), "file": "app.png", "schema": 1, "more": "",
+            "drawn": "generic.png", "from": "generic.svg", "path": "png/app.png", "text": "licences/x.txt", **changed}
     return f"""schema = {said["schema"]}
 [[generic]]
 service = "{said["generic"]}"
 why = "nobody drew it one"
 [drawn]
-file = "generic.png"
-from = "generic.svg"
+file = "{said["drawn"]}"
+from = "{said["from"]}"
 sha256 = "{hashlib.sha256(OURS).hexdigest()}"
 [[source]]
 id = "x"
 origin = "{said["origin"]}"
 commit = "{said["commit"]}"
 license = "MIT"
-text = "licences/x.txt"
+text = "{said["text"]}"
 [[picture]]
 file = "{said["file"]}"
 source = "{said["source"]}"
-path = "png/app.png"
+path = "{said["path"]}"
 sha256 = "{said["sha256"]}"
 {said["more"]}"""
 
@@ -74,8 +79,43 @@ def unanswered(_url: str) -> bytes:
     raise OSError("nobody there")
 
 
+class Redirecting(http.server.BaseHTTPRequestHandler):
+    """Sends whoever asks for `/asked` on to a picture elsewhere on this server."""
+
+    def do_GET(self) -> None:
+        self.send_response(302 if self.path == "/asked" else 200)
+        self.send_header("Location", "/elsewhere")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def log_message(self, *_said: object) -> None:
+        """Nothing: the self-test says what held."""
+
+
+@contextlib.contextmanager
+def redirecting() -> Iterator[str]:
+    """Where a server of this test's own redirects from."""
+    with http.server.HTTPServer(("127.0.0.1", 0), Redirecting) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/asked"
+        finally:
+            server.shutdown()
+
+
+def followed() -> str:
+    """What reading a redirected address says."""
+    with redirecting() as asked:
+        try:
+            icons.fetched(asked)
+        except OSError as refused:
+            return str(refused)
+    return ""
+
+
 def cases() -> list[Case]:
     asked: list[str] = []
+    spaced: list[str] = []
     twice = index(more='[[picture]]\nfile = "app.png"\nsource = "x"\npath = "p"\nsha256 = "0"\n')
     return [
         ("pictures that are what their index says hold", True, said(pinned=plugin("app")) == ""),
@@ -99,7 +139,26 @@ def cases() -> list[Case]:
         ("an index at another schema refused", True, "not at schema 1" in said(index(schema=2))),
         ("an index that is not TOML refused", True, "cannot be read" in said("schema =")),
         ("a source at no full commit refused", True, "full commit" in said(index(commit="main"))),
-        ("a source off the forge refused", True, "not a repository" in said(index(origin="https://else.example/x"))),
+        ("a source off the forge refused", True, "<owner>/<name>, whole" in said(index(origin="https://else.example/x"))),
+        ("an origin that is not one owner and one name refused", True,
+         all("<owner>/<name>, whole" in said(index(origin=f"https://github.com/{at}")) for at in (
+             "x", "x/", "x/y/", "x/y/z", "x/.", "x/..", "../y", "x/y?z", "x/y#z", "x/%79", "/x/y"))),
+        ("a path an address would read as another refused", True,
+         all("not one inside a repository" in said(index(path=at)) for at in (
+             "../app.png", "png/../../app.png", "/app.png", "png//app.png", "./app.png", "app.png?x", "app.png#x",
+             "png%2fapp.png", "png\\\\app.png", "app.png\\u0000"))),
+        ("a licence's text that is not a file in licences/ refused", True,
+         all("not a file in licences/" in said(index(text=at)) for at in (
+             "../LICENSE", "licences/../x.txt", "x.txt", "app.png", "licences/a/x.txt", "icons.toml"))),
+        ("a drawing that is not a file beside the picture refused", True,
+         all("not a drawing beside it" in said(index(**{"from": at})) for at in (
+             "../generic.svg", "a/generic.svg", "app.png", "icons.toml"))),
+        ("a drawn picture that is not the generic one refused", True,
+         "only generic.png is drawn here" in said(index(drawn="app.png"))),
+        ("a copied picture named as the drawn one refused", True,
+         "says it is copied" in said(index(file="generic.png"))),
+        ("a copied picture whose file is no picture's name refused", True,
+         "'../app.png' is not a picture's name" in said(index(file="../app.png"))),
         ("a picture of no named source refused", True, "does not have, z" in said(index(source="z"))),
         ("a picture named twice refused", True, "app.png is named twice" in said(twice)),
         ("a picture missing a field refused", True,
@@ -125,5 +184,11 @@ def cases() -> list[Case]:
          said(fetch=lambda url: asked.append(url) or THEIRS) == ""
          and asked == [f"https://raw.githubusercontent.com/x/y/{COMMIT}/png/app.png"]),
         ("a picture its source does not hold refused", True, "is not what x holds" in said(fetch=lambda _: OURS)),
+        ("a held picture that is not its source's refused, whatever its digest in the index", True,
+         "is not what x holds" in said(files={"app.png": OURS}, fetch=lambda _: THEIRS)),
+        ("a path is written into an address as one", True,
+         said(index(path="png/my app.png"), fetch=lambda url: spaced.append(url) or THEIRS) == ""
+         and spaced == [f"https://raw.githubusercontent.com/x/y/{COMMIT}/png/my%20app.png"]),
         ("a source that does not answer refused", True, "nobody there" in said(fetch=unanswered)),
+        ("a source that redirects refused, and the redirect not followed", True, "no redirect is followed" in followed()),
     ]
