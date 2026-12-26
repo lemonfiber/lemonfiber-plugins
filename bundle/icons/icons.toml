@@ -1,0 +1,246 @@
+# The pictures the dashboard shows beside each service (REPO-R121). The binary compiles
+# them in, so no browser in the house asks another host for one.
+#
+# A logo stays its owner's trademark: it is shown to say which service a link opens, and
+# implies no endorsement. generic.png is drawn here, from generic.svg, under this
+# repository's licence, and stands for no product.
+#
+# One [[source]] per repository a picture was copied from, with the commit it was copied
+# at, its licence and the file beside this one holding that licence's text. One
+# [[picture]] per file copied, ordered by file: the source, the path there and the
+# SHA-256 of both. Moving a picture moves its file, its source's commit and its digest.
+# A logo under a licence that binds what it ships with, as GPL and AGPL do, is never added.
+
+schema = 1
+
+# One [[generic]] per first-party service that shows generic.png, and why.
+[[generic]]
+service = "calibre-web-automated"
+why     = "dashboard-icons has none, and its own logo is under GPL-3.0, whose terms this binary does not take on."
+
+[[generic]]
+service = "decline"
+why     = "lemonfiber's own, with no picture drawn for it."
+
+[[generic]]
+service = "door"
+why     = "lemonfiber's own, with no picture drawn for it."
+
+[[generic]]
+service = "droppedneedle"
+why     = "dashboard-icons has none, and its own logo is under AGPL-3.0, whose terms this binary does not take on."
+
+[[generic]]
+service = "sublarr"
+why     = "dashboard-icons has none, and its own logo is under GPL-3.0, whose terms this binary does not take on."
+
+[drawn]
+file   = "generic.png"
+from   = "generic.svg"
+sha256 = "58be097a86bdcf71634ebceb6106c2e9c2939860f893205fa2db5d755fc00048"
+
+[[source]]
+id      = "dashboard-icons"
+origin  = "https://github.com/homarr-labs/dashboard-icons"
+commit  = "a3b1928ca23eb004d33577c7473474aeb0d58bef"
+license = "Apache-2.0"
+text    = "licences/dashboard-icons.txt"
+
+[[source]]
+id      = "trackarr"
+origin  = "https://github.com/florianjs/trackarr"
+commit  = "6a6e7a242d8a1f01d2c1e9592465d9b214dd9a67"
+license = "MIT"
+text    = "licences/trackarr.txt"
+
+[[picture]]
+file   = "audiobookshelf.png"
+source = "dashboard-icons"
+path   = "png/audiobookshelf.png"
+sha256 = "369cad08ad87c79ab8c65d381e19341114388f0519f8469c34220e04d5d1fc9d"
+
+[[picture]]
+file   = "autobrr.png"
+source = "dashboard-icons"
+path   = "png/autobrr.png"
+sha256 = "635509efb2430d9d93a151649947bdcc16909e7c0e5440a001e5322733abc98a"
+
+[[picture]]
+file   = "bazarr.png"
+source = "dashboard-icons"
+path   = "png/bazarr.png"
+sha256 = "527cc305b55657ea1db17de9d962be6611a09b3f1972b125b68a3eb3b1529e45"
+
+[[picture]]
+file   = "bindery.png"
+source = "dashboard-icons"
+path   = "png/bindery.png"
+sha256 = "53a701e6e88e676403407700be4ee0d77d27e785f7381f7b9f60656abbaf6f7e"
+
+[[picture]]
+file   = "caddy.png"
+source = "dashboard-icons"
+path   = "png/caddy.png"
+sha256 = "59a77114825e8b2760479ba3eea5b176af96eea9afa5b0150515c4b7c2099c96"
+
+[[picture]]
+file   = "dashy.png"
+source = "dashboard-icons"
+path   = "png/dashy.png"
+sha256 = "2323a91c3b3a4c84af799ad2c081eabbb84eae300fe099eb62b248000aa4c550"
+
+[[picture]]
+file   = "emby.png"
+source = "dashboard-icons"
+path   = "png/emby.png"
+sha256 = "12c420023fd1f4e4738c4f43cb96b8bad0abb95f4b652261f5c8ec45006e71c2"
+
+[[picture]]
+file   = "gatus.png"
+source = "dashboard-icons"
+path   = "png/gatus.png"
+sha256 = "1310e1ae17ab7870e8b48f4f8c3b5f1004eac25324e060f468383a7763251066"
+
+[[picture]]
+file   = "grafana.png"
+source = "dashboard-icons"
+path   = "png/grafana.png"
+sha256 = "e352637972078c6b2ed7395992a08b002f20b2fba522f3c34bc52946b27475d8"
+
+[[picture]]
+file   = "homepage.png"
+source = "dashboard-icons"
+path   = "png/homepage.png"
+sha256 = "8973bb95a4062acf4d8144fa7447f15a97c163f0514b53a69c83d47f29e63027"
+
+[[picture]]
+file   = "jackett.png"
+source = "dashboard-icons"
+path   = "png/jackett.png"
+sha256 = "01bd8a9eb701862e3be6e3b7d48df5e0708b7dfc5b61d02dfa11a4b8865f3232"
+
+[[picture]]
+file   = "jellyfin.png"
+source = "dashboard-icons"
+path   = "png/jellyfin.png"
+sha256 = "2e45c7bb04b1fdbc70737be1676c73bcfbe98dcd9f72dcd063196c7075c65b37"
+
+[[picture]]
+file   = "komga.png"
+source = "dashboard-icons"
+path   = "png/komga.png"
+sha256 = "1b9df9697107c27cd89d75bfa73f800b3129ab522d686544f8b568d6ad2b4f45"
+
+[[picture]]
+file   = "lazylibrarian.png"
+source = "dashboard-icons"
+path   = "png/lazylibrarian.png"
+sha256 = "f138feb4c80bbf6649ee2560123e853f231ac2e2fe3bc92b34681be05a0aa5dd"
+
+[[picture]]
+file   = "lidarr.png"
+source = "dashboard-icons"
+path   = "png/lidarr.png"
+sha256 = "6705cd00457fe295d19ca0b08654cf827f5e207074fc7e4c8182a6d5cae65b7c"
+
+[[picture]]
+file   = "medusa.png"
+source = "dashboard-icons"
+path   = "png/medusa.png"
+sha256 = "a3d27ac355eb1b969cafed3905320509344a2960642cefce7553bae89f0b0c3f"
+
+[[picture]]
+file   = "navidrome.png"
+source = "dashboard-icons"
+path   = "png/navidrome.png"
+sha256 = "db74f277facdac14c0161ad4bcd80c38e5d09785a8b6c93c20ba7806879a7ca9"
+
+[[picture]]
+file   = "ntfy.png"
+source = "dashboard-icons"
+path   = "png/ntfy.png"
+sha256 = "787a811e63d73f3eed2467ec306e16944478cecae62f6bc8a2f3f65774bdbc98"
+
+[[picture]]
+file   = "nzbget.png"
+source = "dashboard-icons"
+path   = "png/nzbget.png"
+sha256 = "10ab7fac4b0adf00527b5275a6dd96913aabf20cf5f71909ab54db3e6cc52f6d"
+
+[[picture]]
+file   = "nzbhydra2.png"
+source = "dashboard-icons"
+path   = "png/nzbhydra2.png"
+sha256 = "1150da4faf18421a519b7253eb1c79a08b0704defbd666c2d2cc78e8310049a7"
+
+[[picture]]
+file   = "ombi.png"
+source = "dashboard-icons"
+path   = "png/ombi.png"
+sha256 = "1ab782873ee87ce3286fe00f730f88e7f5a237accdb275c5966bf470cac681ea"
+
+[[picture]]
+file   = "plex.png"
+source = "dashboard-icons"
+path   = "png/plex.png"
+sha256 = "cf497f6727c4d9146cb7a3fe9e7797c15297f29df12e472eeeca7823e7b34697"
+
+[[picture]]
+file   = "prowlarr.png"
+source = "dashboard-icons"
+path   = "png/prowlarr.png"
+sha256 = "70fcd5bd642bfe65936e47469497de638efbdeb8d30ea916fdf7f9c743d7e908"
+
+[[picture]]
+file   = "qbittorrent.png"
+source = "dashboard-icons"
+path   = "png/qbittorrent.png"
+sha256 = "3d03a2c91440a85ab6879207f90e17a8ff9c9580ae5a26ec3a64b2c2418f7019"
+
+[[picture]]
+file   = "radarr.png"
+source = "dashboard-icons"
+path   = "png/radarr.png"
+sha256 = "2d1534f87513e2a7a3b699654dfed2ba70f6f65693ed4a015e497315135e2e67"
+
+[[picture]]
+file   = "sabnzbd.png"
+source = "dashboard-icons"
+path   = "png/sabnzbd.png"
+sha256 = "451033ee206f6ee040375e59d6e54dbf996e6c483721f631dc09f9d6b384fa8b"
+
+[[picture]]
+file   = "seerr.png"
+source = "dashboard-icons"
+path   = "png/seerr.png"
+sha256 = "a631922a007a104cf79120691f599b56862f285dd765bab0b744da0079a705cc"
+
+[[picture]]
+file   = "sonarr.png"
+source = "dashboard-icons"
+path   = "png/sonarr.png"
+sha256 = "a6d3283d0232b5a0bd0572f3d26edcbe64d07d36f43c3fc28d4f0bc155eaf49a"
+
+[[picture]]
+file   = "trackarr.png"
+source = "trackarr"
+path   = "public/apple-touch-icon.png"
+sha256 = "4eb78f76af33d09c3b8a53cb7f01b938223230d4021aba6c16655cf818f99486"
+
+[[picture]]
+file   = "traefik.png"
+source = "dashboard-icons"
+path   = "png/traefik.png"
+sha256 = "cff78b36afd96bea5892c79b8f480c9fb2524ac343007a0bcf3f561e88146b5b"
+
+[[picture]]
+file   = "transmission.png"
+source = "dashboard-icons"
+path   = "png/transmission.png"
+sha256 = "fd26752d300e11ceeff0bdbbf616dc5c4c37b60b1e525da39dabf938a5d11a25"
+
+[[picture]]
+file   = "uptime-kuma.png"
+source = "dashboard-icons"
+path   = "png/uptime-kuma.png"
+sha256 = "4ee9ec4274e02d63092ddb71da2e71c950abe40dc6be8a88042b566464c0b70c"

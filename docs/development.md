@@ -31,6 +31,7 @@ plugins/
 └── <id>.toml            where it is, and the revision somebody read
 bundle/
 ├── bundle.toml          the default bundle: each first-party plugin, pinned
+├── icons/               the pictures the dashboard shows, named by icons.toml
 └── plugins/             a copy of each pinned plugin: <id>.toml at schema 1,
                          <id>/ holding its tree at schema 2
 ```
@@ -111,6 +112,23 @@ of its services running an image lemonfiber builds, and every such image its
 origin builds is then tagged at it. A release is three numbers without a `v`,
 because the train tags no pre-release. `bundle/plugins/<id>/` holds the plugin's tree at
 the pinned revision, each file at its path in the plugin's repository.
+
+### The pictures the dashboard shows
+
+`bundle/icons/` holds `<service id>.png` for each first-party service that has a
+picture, and `generic.png` for the rest. The binary compiles them in, so no
+browser in the house asks another host for one. `icons.toml` there names each
+file's source, commit, path and digest, and its licence, whose text lies in
+`licences/`. A picture is a PNG of 16 to 1024 pixels a side and at most 128 KiB.
+
+To add or move one, copy the file unchanged from its source, and write its
+`[[picture]]` with the digest `shasum -a 256` prints. A source's commit is
+shared by all its pictures, so moving it means copying each that changed.
+Where a plugin has no picture whose licence lets it ship with the binary, add a
+`[[generic]]` naming its service and why. `registry/bundle.py --offline` checks all but the source;
+`registry/bundle.py` reads each file there too (REPO-R121).
+
+### Which repository builds an image
 
 An image names the repository that builds it (REPO-R112), its tag and digest
 aside:
