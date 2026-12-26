@@ -880,6 +880,7 @@ def first_pins() -> list[Case]:
 
 def self_test() -> int:
     """Each rule, against the shape it exists to refuse."""
+    import test_fronted
     import test_images
     import test_proxied
     import test_rolling
@@ -887,14 +888,15 @@ def self_test() -> int:
     import test_targets
 
     failures = 0
-    kept, keyed.identity = keyed.identity, lambda origin, tag: test_keyed.SUBJECT
+    kept, keyed.source_of = keyed.source_of, lambda origin, tag: keyed.Source(test_keyed.SUBJECT, {})
     try:
         cases = (*shapes(), *pairs(), *held_copies(), *moves(), *bindings(), *vector(), *escapes(),
                  *test_stack.cases(), *test_images.cases(), *trees_held(), *test_proxied.cases(),
                  *tree_moves(), *tree_apply(), *test_targets.cases(), *first_pins(),
-                 *test_rolling.cases(), *keyed.cases(), *test_keyed.cases())
+                 *test_rolling.cases(), *keyed.cases(), *test_keyed.cases(),
+                 *test_fronted.cases())
     finally:
-        keyed.identity = kept
+        keyed.source_of = kept
     for what, expected, got in cases:
         print(f"  {'ok  ' if expected == got else 'FAIL'} {what}")
         failures += expected != got

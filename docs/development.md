@@ -247,6 +247,14 @@ Traefik's parser accepts, or a rule it cannot read to its end; and an upstream i
 cannot name, a Caddy upstream dialled by placeholder or found dynamically, or a
 Traefik service that is not a plain load balancer of the same file.
 
+At schema 2, and for a part and an offered plugin alike: an adapter built for
+another upstream image than the pinned manifest names, which lemonfiber refuses
+to install (`F14-R13`). `registry/fronted.py` reads the tree the adapter's image
+was built from, the commit a `main-<12 hex>` tag names or the release's tag, and
+refuses the pin where the digest that tree's `plugin.toml` pins the fronted
+service by is not the one the pinned manifest does, naming both. The bump
+refuses to move a pin to such a revision.
+
 At schema 2, and for a part and an offered plugin alike: an upstream image a
 pinned plugin's service runs, any image neither organisation builds, whose
 pinned digest is not an index carrying both `linux/arm64` and `linux/amd64`

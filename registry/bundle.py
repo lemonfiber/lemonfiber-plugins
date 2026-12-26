@@ -81,6 +81,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import check  # noqa: E402
 import entry as entries_module  # noqa: E402
+import fronted  # noqa: E402
 import index  # noqa: E402
 import keyed  # noqa: E402
 import parts  # noqa: E402
@@ -706,11 +707,11 @@ def held_to_origin(pin: dict, copy: bytes | pathlib.Path) -> tuple[bool, list[st
         if unshipped:
             return False, unshipped
         try:
-            unkeyed = keyed.reread_problems(pin, manifest)
+            unbuilt = [*keyed.reread_problems(pin, manifest), *fronted.problems(pin, manifest)]
         except keyed.Refusal as refused:
             return False, [str(refused)]
-        if unkeyed:
-            return False, unkeyed
+        if unbuilt:
+            return False, unbuilt
         holds, said = check.holds(source, [path for path, _ in theirs if path != tree.MANIFEST])
         return holds, ["the copy is the origin's tree at the pinned revision", *said]
 
@@ -767,8 +768,11 @@ def moved_tree(pin: dict, revision: str, source: pathlib.Path, bundle: Bundle) -
         raise Refusal(f"{pin['id']} at {revision[:12]}: {'; '.join(said)}")
     try:
         to[KEY] = keyed.moved(to, parsed(manifest))
+        unbuilt = fronted.problems(to, parsed(manifest))
     except keyed.Refusal as refused:
         raise Refusal(f"{pin['id']} at {revision[:12]}: {refused}") from refused
+    if unbuilt:
+        raise Refusal(f"{pin['id']} at {revision[:12]}: {'; '.join(unbuilt)}")
     return to, files
 
 

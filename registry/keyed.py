@@ -36,10 +36,12 @@ Needs: git and the network to fetch each building repository, outside the self-t
 from __future__ import annotations
 
 import argparse
+import functools
 import pathlib
 import re
 import sys
 import tempfile
+from typing import NamedTuple
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -162,12 +164,36 @@ def on_default_branch(origin: str, prefix: str) -> str:
     return matching[0]
 
 
-def identity(origin: str, tag: str) -> str:
-    """The subject an image `origin` built and tagged `tag` is signed as."""
+class Source(NamedTuple):
+    """What the tree an image was built from says: the subject the image is signed as, and the
+    plugin manifest at the tree's root, empty where the tree holds none."""
+
+    subject: str
+    manifest: dict
+
+
+def manifest_in(root: pathlib.Path, where: str) -> dict:
+    """The plugin manifest at `root`, empty where there is none, or a refusal."""
+    if not (root / tree.MANIFEST).exists(follow_symlinks=False):
+        return {}
+    try:
+        return tree.manifest_of(root)
+    except tree.Unreadable as unread:
+        raise Refusal(f"{where}: {'; '.join(unread.problems)}") from unread
+
+
+@functools.cache
+def source_of(origin: str, tag: str) -> Source:
+    """What the tree of `origin` an image tagged `tag` was built from says, fetched once a run."""
     with tempfile.TemporaryDirectory() as box:
         root = pathlib.Path(box) / "source"
-        commit = built_from(origin, tag, root)
-        return subject(called(root), f"{origin} at {commit[:12]}")
+        where = f"{origin} at {built_from(origin, tag, root)[:12]}"
+        return Source(subject(called(root), where), manifest_in(root, where))
+
+
+def built_source(pin: dict, service: dict) -> Source:
+    """What the tree the image `service` of `pin`'s plugin runs was built from says."""
+    return source_of(builder(pin, service["image"]), str(service.get("tag")))
 
 
 def owned(manifest: dict) -> list[dict]:
@@ -178,14 +204,8 @@ def owned(manifest: dict) -> list[dict]:
 def keys_of(pin: dict, manifest: dict) -> list[dict]:
     """The key of each image lemonfiber builds that `pin`'s manifest runs, each named for
     its service, ordered by service."""
-    asked: dict[tuple[str, str], str] = {}
-    keys = []
-    for service in owned(manifest):
-        origin, tag = builder(pin, service["image"]), str(service.get("tag"))
-        if (origin, tag) not in asked:
-            asked[origin, tag] = identity(origin, tag)
-        keys.append({"service": service["id"], "issuer": ISSUER, "subject": asked[origin, tag],
-                     "repository": origin})
+    keys = [{"service": service["id"], "issuer": ISSUER, "subject": built_source(pin, service).subject,
+             "repository": builder(pin, service["image"])} for service in owned(manifest)]
     return sorted(keys, key=lambda one: one["service"])
 
 
@@ -388,7 +408,7 @@ def main() -> int:
     if not args.origin or not args.tag:
         parser.error("--origin and --tag, or --self-test")
     try:
-        print(identity(args.origin, args.tag))
+        print(source_of(args.origin, args.tag).subject)
     except Refusal as refused:
         print(f"::error::{refused}", file=sys.stderr)
         return 1
