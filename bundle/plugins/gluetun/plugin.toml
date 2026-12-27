@@ -25,6 +25,8 @@ asks_for    = "Dials the tunnel everything torrent-shaped is routed through, and
 shape       = "egress-guard"
 replaces    = "gluetun"
 config_path = "/gluetun/auth"
+stand_ins   = { "cloudflare.com" = "stand-ins/cloudflare.com.json", "github.com" = "stand-ins/github.com.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
 
 [service.env]
 HEALTH_SERVER_ADDRESS   = ":9999"
@@ -67,8 +69,8 @@ needs   = { "gluetun:provider" = [
 id            = "gluetun-adapter"
 name          = "Gluetun adapter"
 image         = "ghcr.io/lemonfiber-plugins/gluetun"
-digest        = "sha256:c0f5444dd060a7ded166199bd435f7cf0a81b40726db1b34d721bd1c6795e053"
-tag           = "main-bb10a2f12cf5"
+digest        = "sha256:082f84c1fbb5b4d6213efc46ec1e1ec8bad81412e2ac432df5cfbcb6aedf9e40"
+tag           = "main-d5073353d694"
 criticality   = "important"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's network.egress-guard contract by asking Gluetun's control server, beside it, with the key lemonfiber minted for it, and writes the role file that holds that server to the key."

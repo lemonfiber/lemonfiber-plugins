@@ -13,15 +13,16 @@ forms       = ["search", "hunt", "tv", "movies", "music", "books", "auto", "full
 [[service]]
 id          = "byparr"
 name        = "Byparr"
-image       = "ghcr.io/thephaseless/byparr"
-digest      = "sha256:c66fa161187b8fa527bfad7eefa2647ea1c553f77df68cbffd6fe83366d1787b"
-tag         = "3.1.1"
+image       = "ghcr.io/lemonfiber/byparr"
+digest      = "sha256:bd0a576dfe5a497a2d7eabe0b72680c195233d714bb2523f663ecf84dec89389"
+tag         = "main-aca2377b9b68"
+built_on    = { image = "ghcr.io/thephaseless/byparr", release = "3.1.1" }
 listens     = 8191
 health      = { kind = "tcp", timeout_s = 120 }
 criticality = "enhancing"
 memory_mib  = 1400
-reaches     = "the indexer sites that challenge it, and a lookup service for the house's public address"
-asks_for    = "Fetches a page through a headless browser when an indexer sits behind bot protection, which means it visits that indexer directly. Its browser takes the house's own time zone and language, and each time it starts it asks a lookup service for the house's public address."
+reaches     = "the indexer sites that challenge it, and what its browser asks for by itself while a page is open: Mozilla's settings, codec list and push service, Cisco's H.264 codec, Google's lists of dangerous sites and, on amd64, its Widevine module, and a few fixed names that say whether the network is up"
+asks_for    = "Fetches a page through a headless browser when an indexer sits behind bot protection, which means it visits that indexer directly. Its browser takes the house's own time zone and language. While a page is open that browser also asks, by itself, Mozilla for its settings (firefox.settings.services.mozilla.com and the hosts beside it), which codecs to fetch (aus5.mozilla.org) and a push connection (push.services.mozilla.com); Cisco for the H.264 codec (ciscobinary.openh264.org); Google for the lists of dangerous sites (safebrowsing.googleapis.com) and, on amd64, its Widevine module (update.googleapis.com, edgedl.me.gvt1.com and www.google.com); and firefox-portal-detection.com, example.org, cloudflare-dns.com and ipv4only.arpa whether the network is up. The count of its launches, its reports to Mozilla and its lookups of where the house is are off in the image lemonfiber builds."
 native      = "flaresolverr"
 network     = { fenced = true }
 
@@ -36,8 +37,8 @@ STEALTHFOX_GEOIP_MMDB = "/nonexistent/geoip.mmdb"
 id          = "byparr-adapter"
 name        = "Byparr adapter"
 image       = "ghcr.io/lemonfiber-plugins/byparr"
-digest      = "sha256:55839f62954145a4c219baf526d099695c95bc3962529598d46774b582343551"
-tag         = "main-fd97c67083ea"
+digest      = "sha256:57cfa73516e85b44fa9408d7e54d5a7de6bb6706abafff36fcbadc0bec58624f"
+tag         = "main-c78cdf82150d"
 criticality = "enhancing"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.proxy contract by handing Byparr, beside it, each address that passes its screen."

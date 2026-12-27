@@ -21,9 +21,10 @@ bind        = "lan"
 health      = { kind = "http", path = "/", timeout_s = 60 }
 criticality = "enhancing"
 memory_mib  = 150
-reaches     = ""
-asks_for    = "Nothing beyond this machine. It reads the other services' own APIs over the stack's internal network to draw their status."
+reaches     = "api.github.com for the list of Homepage's releases, when somebody opens the page in the seconds after Homepage's container is created and before the adapter beside it has the page built from your settings, or at any time once you take hideVersion out of settings.yaml, at most once every five minutes; the request names Homepage and nothing of yours or of your services, and GitHub sees the address it comes from; and any address outside the stack you add a widget or a check for yourself"
+asks_for    = "Asks the services on the page whether they are up, over the stack's internal network. Where it reads which Homepage is the newest, the page says an update is available."
 config_path = "/app/config"
+pictures    = "/app/public/icons"
 user_mode   = "puid-env"
 replaces    = "homepage"
 
@@ -34,12 +35,12 @@ HOMEPAGE_VAR_LAN_HOST  = { setting = "lan-host", default = "localhost" }
 [[service]]
 id            = "homepage-adapter"
 name          = "Homepage adapter"
-image         = "ghcr.io/lemonfiber/homepage-adapter"
-digest        = "sha256:11e88d1b79321f2c1518e585e2c477ea7e2474b212658dad8815b192678d0ef9"
-tag           = "0.19.2"
+image         = "ghcr.io/lemonfiber-plugins/homepage"
+digest        = "sha256:5f47dc2f2ad6e2c880c829e81be0b4af40486c5a28d561e25e939fab5e5ba9f4"
+tag           = "main-35e160ade0ea"
 criticality   = "optional"
 reaches       = ""
-asks_for      = "Nothing beyond this machine. It answers lemonfiber's dashboard.show contract by writing the groups and widgets lemonfiber hands it into the two files Homepage, beside it, reads."
+asks_for      = "Nothing beyond this machine. It answers lemonfiber's dashboard.show contract by writing the groups and widgets lemonfiber hands it into the two files Homepage, beside it, reads, and has Homepage build its page again whenever they change or Homepage starts."
 config_path   = "/config"
 listens       = 8080
 speaks        = ["dashboard.show@1"]

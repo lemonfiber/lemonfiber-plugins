@@ -19,10 +19,6 @@ service = "calibre-web-automated"
 why     = "dashboard-icons has none, and its own logo is under GPL-3.0, whose terms this binary does not take on."
 
 [[generic]]
-service = "decline"
-why     = "lemonfiber's own, with no picture drawn for it."
-
-[[generic]]
 service = "door"
 why     = "lemonfiber's own, with no picture drawn for it."
 

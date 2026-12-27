@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:524c0aa1d2d8e3e9e1bd171b47963602a3bb5511178b69827b173a95595911b1",
+  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:283833b75a177a30eaa070b37cf3adb18b43fe58d37304c8eb60595b109fca91",
   "note": "The case's groups and widgets written into conf.yml, the page Dashy reads, and the panel list read back as written.",
   "request": {"method": "POST", "path": "/lemonfiber/dashboard.show/v1/apply", "accept": "application/json"},
   "response": {

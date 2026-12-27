@@ -22,6 +22,8 @@ listens     = 8989
 health      = { kind = "http", path = "/ping", timeout_s = 90 }
 criticality = "core"
 memory_mib  = 300
+stand_ins   = { "services.sonarr.tv" = "stand-ins/services.sonarr.tv.json", "skyhook.sonarr.tv" = "stand-ins/skyhook.sonarr.tv.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
 reaches     = "television metadata providers"
 asks_for    = "Reads series, season and episode information, artwork and air dates for what is in your library and what you add to it."
 takes_data  = true
@@ -32,19 +34,20 @@ replaces    = "sonarr"
 
 [service.env]
 SONARR__AUTH__APIKEY = { secret = "upstream-key" }
+SONARR__LOG__ANALYTICSENABLED = "False"
 
 [[service]]
 id          = "sonarr-adapter"
 name        = "Sonarr adapter"
-image       = "ghcr.io/lemonfiber/sonarr-adapter"
-digest      = "sha256:272942e8ddfd5cf799a6467734a5253b63226551983a43b2d9fbfa9a71b6914e"
-tag         = "0.19.2"
+image       = "ghcr.io/lemonfiber-plugins/sonarr"
+digest      = "sha256:577ea32ab808f33ae98034cc0b4640ff28568b26b18955df0227f00c9bb145f2"
+tag         = "main-d08656838e35"
 criticality = "core"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.pull and library.curate contracts by calling Sonarr, beside it, with the key lemonfiber minted for it."
 config_path = "/config"
 listens     = 8080
-speaks      = ["indexer.pull@1", "library.curate@1"]
+speaks      = ["indexer.pull@1.1", "library.curate@1.11"]
 fronts      = "sonarr"
 provides    = ["library.curate"]
 upstream    = { api_key = { secret = "upstream-key" } }

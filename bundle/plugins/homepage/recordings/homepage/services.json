@@ -12,8 +12,8 @@
         "services": [
           {
             "description": "Films and television",
-            "href": "http://{{HOMEPAGE_VAR_LAN_HOST}}:8096",
-            "icon": "jellyfin.png",
+            "href": "http://localhost:8096",
+            "icon": "/icons/jellyfin.png",
             "name": "Jellyfin",
             "siteMonitor": "http://jellyfin:8096/health",
             "type": "service",
@@ -22,8 +22,8 @@
           },
           {
             "description": "Ask for something",
-            "href": "http://{{HOMEPAGE_VAR_LAN_HOST}}:5055",
-            "icon": "overseerr.png",
+            "href": "http://localhost:5055",
+            "icon": "/icons/seerr.png",
             "name": "Seerr",
             "siteMonitor": "http://seerr:5055/api/v1/status",
             "type": "service",
@@ -38,8 +38,8 @@
         "services": [
           {
             "description": "Ebooks",
-            "href": "http://{{HOMEPAGE_VAR_LAN_HOST}}:8083",
-            "icon": "calibre-web.png",
+            "href": "http://localhost:8083",
+            "icon": "/icons/generic.png",
             "name": "Calibre-Web",
             "type": "service",
             "weight": 100,
@@ -47,8 +47,8 @@
           },
           {
             "description": "Audiobooks",
-            "href": "http://{{HOMEPAGE_VAR_LAN_HOST}}:13378",
-            "icon": "audiobookshelf.png",
+            "href": "http://localhost:13378",
+            "icon": "/icons/audiobookshelf.png",
             "name": "Audiobookshelf",
             "siteMonitor": "http://audiobookshelf:80/healthcheck",
             "type": "service",
@@ -57,8 +57,8 @@
           },
           {
             "description": "Music",
-            "href": "http://{{HOMEPAGE_VAR_LAN_HOST}}:4533",
-            "icon": "navidrome.png",
+            "href": "http://localhost:4533",
+            "icon": "/icons/navidrome.png",
             "name": "Navidrome",
             "siteMonitor": "http://navidrome:4533/ping",
             "type": "service",
@@ -74,7 +74,7 @@
           {
             "description": "Television",
             "href": "http://localhost:8989",
-            "icon": "sonarr.png",
+            "icon": "/icons/sonarr.png",
             "name": "Sonarr",
             "siteMonitor": "http://sonarr:8989/ping",
             "type": "service",
@@ -84,7 +84,7 @@
           {
             "description": "Film",
             "href": "http://localhost:7878",
-            "icon": "radarr.png",
+            "icon": "/icons/radarr.png",
             "name": "Radarr",
             "siteMonitor": "http://radarr:7878/ping",
             "type": "service",
@@ -94,7 +94,7 @@
           {
             "description": "Music",
             "href": "http://localhost:8686",
-            "icon": "lidarr.png",
+            "icon": "/icons/lidarr.png",
             "name": "Lidarr",
             "siteMonitor": "http://lidarr:8686/ping",
             "type": "service",
@@ -104,7 +104,7 @@
           {
             "description": "Subtitles",
             "href": "http://localhost:6767",
-            "icon": "bazarr.png",
+            "icon": "/icons/bazarr.png",
             "name": "Bazarr",
             "siteMonitor": "http://bazarr:6767/api/system/ping",
             "type": "service",
@@ -114,7 +114,7 @@
           {
             "description": "Books and audiobooks",
             "href": "http://localhost:8787",
-            "icon": "mdi-book-open-variant",
+            "icon": "/icons/bindery.png",
             "name": "Bindery",
             "type": "service",
             "weight": 500,
@@ -129,7 +129,7 @@
           {
             "description": "Indexers",
             "href": "http://localhost:9696",
-            "icon": "prowlarr.png",
+            "icon": "/icons/prowlarr.png",
             "name": "Prowlarr",
             "siteMonitor": "http://prowlarr:9696/ping",
             "type": "service",
@@ -139,7 +139,7 @@
           {
             "description": "Usenet search",
             "href": "http://localhost:5076",
-            "icon": "nzbhydra2.png",
+            "icon": "/icons/nzbhydra2.png",
             "name": "NZBHydra2",
             "type": "service",
             "weight": 200,
@@ -148,7 +148,7 @@
           {
             "description": "Usenet downloads",
             "href": "http://localhost:8085",
-            "icon": "sabnzbd.png",
+            "icon": "/icons/sabnzbd.png",
             "name": "SABnzbd",
             "siteMonitor": "http://sabnzbd:8080/api?mode=version",
             "type": "service",
@@ -158,7 +158,7 @@
           {
             "description": "Torrents, via the VPN",
             "href": "http://localhost:8081",
-            "icon": "qbittorrent.png",
+            "icon": "/icons/qbittorrent.png",
             "name": "qBittorrent",
             "siteMonitor": "http://gluetun:8081/",
             "type": "service",

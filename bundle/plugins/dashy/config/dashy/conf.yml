@@ -1,3 +1,4 @@
+# Written by lemonfiber. This line keeps the file from being bare JSON, which Dashy's page draws nothing from.
 {
   "pageInfo": {
     "title": "Home"
@@ -13,7 +14,7 @@
         {
           "title": "Dashy",
           "description": "This page",
-          "icon": "hl-dashy",
+          "icon": "dashy.png",
           "url": "http://dashy:8080/",
           "statusCheck": true,
           "statusCheckUrl": "http://dashy:8080/healthz"
@@ -21,7 +22,7 @@
         {
           "title": "API",
           "description": "Answers nobody, as this page sets no API",
-          "icon": "hl-dashy",
+          "icon": "dashy.png",
           "url": "http://dashy:8080/",
           "statusCheck": true,
           "statusCheckUrl": "http://dashy:8080/api"
@@ -29,7 +30,7 @@
         {
           "title": "Icons",
           "description": "The folder of icons this page draws from",
-          "icon": "hl-dashy",
+          "icon": "dashy.png",
           "url": "http://dashy:8080/item-icons/",
           "statusCheck": true,
           "statusCheckUrl": "http://dashy:8080/item-icons"

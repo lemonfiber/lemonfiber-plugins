@@ -1,0 +1,10 @@
+{
+  "recorded_from": "lscr.io/linuxserver/sonarr@sha256:44b06045a98bc1f237b9ffefc4b28dab64cb29305e4a2a94875ae93b5224e4cc",
+  "note": "The files of a series a fresh Sonarr does not hold: none.",
+  "request": {"method": "POST", "path": "/lemonfiber/library.curate/v1/files", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": []
+  }
+}
