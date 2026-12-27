@@ -93,6 +93,40 @@ def template_targets() -> list[Case]:
     return cases
 
 
+def stand_ins_judged() -> list[Case]:
+    """Each stand-in a manifest names is laid where lemonfiber judges the manifest, and none
+    of them where it could be run or take another file's place (`ARCH-R950`, `ARCH-R267`)."""
+    outside, hidden, program, reader_file, gone = (
+        "../outside.json", ".github/reader/json.json", "stand-ins/run.py", "targets.json", "stand-ins/gone.json")
+    named = ["stand-ins/a.example.json", hidden, program, reader_file, gone, outside, "stand-ins/link.json"]
+    hosts = ", ".join(f'"h{at}.example" = "{path}"' for at, path in enumerate(named))
+    manifest = f'schema_version = 1\n[[service]]\nid = "komga"\nstand_ins = {{ {hosts} }}\n'
+    cases: list[Case] = []
+    with tempfile.TemporaryDirectory() as box:
+        source = pathlib.Path(box) / "source"
+        for path in named:
+            if path not in (gone, outside, "stand-ins/link.json"):
+                (source / path).parent.mkdir(parents=True, exist_ok=True)
+                (source / path).write_text("theirs", encoding="utf-8")
+        (source.parent / "outside.json").write_text("theirs", encoding="utf-8")
+        (source / "stand-ins/link.json").symlink_to(source.parent / "outside.json")
+        (source / "plugin.toml").write_text(manifest, encoding="utf-8")
+        work = pathlib.Path(box) / "deep" / "work"
+        work.mkdir(parents=True)
+        (work / reader_file).write_text("ours", encoding="utf-8")
+        check.standing_in(source, work)
+        laid = sorted(one.relative_to(work).as_posix() for one in work.rglob("*") if one.is_file())
+        cases.append(("a stand-in the manifest names laid for the reader, and no other file", True,
+                      laid == ["stand-ins/a.example.json", reader_file]))
+        cases.append(("a stand-in named over a file already there left out", True,
+                      (work / reader_file).read_text(encoding="utf-8") == "ours"))
+        cases.append(("a stand-in named outside the tree left out", False,
+                      (work.parent / "outside.json").exists()))
+        listed = [path for path, _ in check.tree.read(source, check.tree.manifest_of(source))]
+        cases.append(("a stand-in is no part of the tree a pin is held to", True, listed == ["plugin.toml"]))
+    return cases
+
+
 def links_refused() -> list[Case]:
     """A fetched revision whose `plugin.toml` or `targets.toml` is a symbolic link is
     refused rather than read where the link points."""
@@ -132,4 +166,4 @@ def links_refused() -> list[Case]:
 
 def cases() -> list[Case]:
     """Every case this module holds."""
-    return [*target_shapes(), *template_targets(), *links_refused()]
+    return [*target_shapes(), *template_targets(), *stand_ins_judged(), *links_refused()]

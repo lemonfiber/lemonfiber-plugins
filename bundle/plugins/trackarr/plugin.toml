@@ -201,7 +201,6 @@ capability = "proxy.front"
 service         = "trackarr"
 hostname        = "trackarr"
 dashboard_group = "Automation"
-dashboard_icon  = "mdi-magnet"
 
 [[wiring]]
 service          = "trackarr-tracker"

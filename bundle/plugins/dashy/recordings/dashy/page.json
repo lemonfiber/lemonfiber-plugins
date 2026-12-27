@@ -1,23 +1,10 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:524c0aa1d2d8e3e9e1bd171b47963602a3bb5511178b69827b173a95595911b1",
+  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:283833b75a177a30eaa070b37cf3adb18b43fe58d37304c8eb60595b109fca91",
   "note": "The page Dashy serves its browser, asked of a fresh instance started from the plugin's own conf.yml: lemonfiber's title, and preventWriteToDisk set, so the page is the one lemonfiber wrote and Dashy holds it against saving.",
   "request": {"method": "GET", "path": "/conf.yml"},
   "response": {
     "status": 200,
     "headers": {"content-type": "text/yaml; charset=utf-8"},
-    "json": {
-      "appConfig": {"disableConfiguration": true, "preventWriteToDisk": true},
-      "pageInfo": {"title": "Home"},
-      "sections": [
-        {
-          "items": [
-            {"description": "This page", "icon": "hl-dashy", "statusCheck": true, "statusCheckUrl": "http://dashy:8080/healthz", "title": "Dashy", "url": "http://dashy:8080/"},
-            {"description": "Answers nobody, as this page sets no API", "icon": "hl-dashy", "statusCheck": true, "statusCheckUrl": "http://dashy:8080/api", "title": "API", "url": "http://dashy:8080/"},
-            {"description": "The folder of icons this page draws from", "icon": "hl-dashy", "statusCheck": true, "statusCheckUrl": "http://dashy:8080/item-icons", "title": "Icons", "url": "http://dashy:8080/item-icons/"}
-          ],
-          "name": "This dashboard"
-        }
-      ]
-    }
+    "body_starts_with": "# Written by lemonfiber. This line keeps the file from being bare JSON, which Dashy's page draws nothing from.\n{\n  \"pageInfo\": {\n    \"title\": \"Home\"\n  },\n  \"appConfig\": {\n    \"preventWriteToDisk\": true,\n    \"disableConfiguration\": true\n  },\n  \"sections\": [\n    {\n      \"name\": \"This dashboard\",\n      \"items\": [\n        {\n          \"title\": \"Dashy\",\n          \"description\": \"This page\",\n          \"icon\": \"dashy.png\",\n          \"url\": \"http://dashy:8080/\",\n          \"statusCheck\": true,\n          \"statusCheckUrl\": \"http://dashy:8080/healthz\"\n        },\n        {\n          \"title\": \"API\",\n          \"description\": \"Answers nobody, as this page sets no API\",\n          \"icon\": \"dashy.png\",\n          \"url\": \"http://dashy:8080/\",\n          \"statusCheck\": true,\n          \"statusCheckUrl\": \"http://dashy:8080/api\"\n        },\n        {\n          \"title\": \"Icons\",\n          \"description\": \"The folder of icons this page draws from\",\n          \"icon\": \"dashy.png\",\n          \"url\": \"http://dashy:8080/item-icons/\",\n          \""
   }
 }

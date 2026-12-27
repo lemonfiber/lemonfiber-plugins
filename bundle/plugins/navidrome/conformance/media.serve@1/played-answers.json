@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/navidrome/navidrome@sha256:3df0fca81d2b81d3ccff31ab654dff091f87925aaf88ff1724fc4a6baed2e04f",
+  "note": "This adapter does not report the plays Navidrome counts, so this is unsupported.",
+  "request": {"method": "POST", "path": "/lemonfiber/media.serve/v1/played", "accept": "application/json"},
+  "response": {
+    "status": 500,
+    "headers": {"content-type": "application/problem+json"},
+    "json": {"detail": "the sessions Navidrome plays and the plays it counts are not reported by this adapter", "type": "unsupported"}
+  }
+}

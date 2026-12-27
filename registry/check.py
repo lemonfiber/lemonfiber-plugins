@@ -184,7 +184,8 @@ def assembled(
     way and nothing executable crosses from there at all.
 
     `carried` names the files of a bundled plugin's tree to copy in place of `fixtures/`:
-    its starting files, the recordings its manifest names and its conformance. `targets`
+    its starting files, the recordings its manifest names and its conformance. Either way
+    each stand-in the manifest names comes with them, from `source`. `targets`
     is the `targets.toml` the reader is asked under: this catalogue's, or the template's
     own where `asked_under_its_own` says so.
     """
@@ -200,6 +201,7 @@ def assembled(
         for path in carried:
             (into / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(tree.contained(source, path), into / path)
+        standing_in(source, into)
         return None
     for name in CARRIED_DIRS:
         _, refused = tree.walked(source, name)
@@ -209,7 +211,33 @@ def assembled(
         if not found.is_dir():
             return f"the revision read has no {name}/ at its root"
         shutil.copytree(found, into / name)
+    standing_in(source, into)
     return None
+
+
+def standing_in(source: pathlib.Path, into: pathlib.Path) -> None:
+    """Each stand-in the manifest at `source` names, copied beneath `into`, where lemonfiber
+    reads it to judge the manifest (ARCH-R950).
+
+    A bundled copy holds none, since a stand-in is for a recording alone and no part of a
+    plugin's tree (ARCH-R267), so each is read from the origin. One is copied only as a new
+    `.json` file outside every hidden folder, so none takes the place of a file already here
+    or sits beside the reader; any other is left out, for lemonfiber to refuse.
+    """
+    try:
+        named = tree.stand_ins(tree.manifest_of(source))
+    except tree.Unreadable:
+        return
+    for path in named:
+        at = into / path
+        if (
+            tree.held_file(source, path)
+            and path.endswith(".json")
+            and not any(part.startswith(".") for part in path.split("/"))
+            and not at.exists()
+        ):
+            at.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(tree.contained(source, path), at)
 
 
 class Unaskable(Exception):

@@ -1,7 +1,7 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:524c0aa1d2d8e3e9e1bd171b47963602a3bb5511178b69827b173a95595911b1",
-  "note": "A status check of a service on the stack's network that the page does not name, asked of Dashy's own endpoint by a caller presenting nothing, on a fresh instance started from the plugin's own conf.yml, which names only Dashy's own addresses. EBLOCKED is the pass: the address is refused before it is asked, where Dashy's own image would have asked it.",
-  "request": {"method": "GET", "path": "/status-check?url=http%3A%2F%2Fsonarr%3A8989%2Fping"},
+  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:283833b75a177a30eaa070b37cf3adb18b43fe58d37304c8eb60595b109fca91",
+  "note": "A status check of Dashy's own robots.txt, which answers whoever asks it and which the page does not name, asked of Dashy's own endpoint by a caller presenting nothing, on a fresh instance started from the plugin's own conf.yml. EBLOCKED is the pass: the address is refused before it is asked, where Dashy's own image asks it and calls it up.",
+  "request": {"method": "GET", "path": "/status-check?url=http%3A%2F%2Fdashy%3A8080%2Frobots.txt"},
   "response": {
     "status": 200,
     "headers": {"content-type": "application/json"},

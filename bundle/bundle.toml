@@ -364,10 +364,9 @@ repository = "https://github.com/lemonfiber/plugin-calibre-web-automated"
 [[plugin]]
 id           = "decline"
 origin       = "https://github.com/lemonfiber/lemonfiber-decline"
-release      = "0.19.2"
-revision     = "2136697c6706d0cd4280580d374075a7cb9ee43e"
-manifest     = "sha256:f90f45948577e49f6964060ef4f00bf7cde57c306f09be060984297c1bed28a9"
-tree         = "sha256:33487430c8f202fc252dd4bd64cb2a24b2d6b47b5717b90a13c39adad1517afc"
+revision     = "07a61cfbf6fe60d46308597a1b58c3290104cb68"
+manifest     = "sha256:23f2a2f58357cfc9e50f7ed25c161cadc34fe29d322bb0ad6033f40f296a69ca"
+tree         = "sha256:a95708bee7639d4d8742b40802434628badb2dfb1032c574d10a51a707869080"
 fills        = ["invite.decline"]
 stage        = "installed"
 profile      = "media"
@@ -376,7 +375,7 @@ last_release = "2026-10-06"
 [[plugin.key]]
 service    = "decline"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@066961551d0894651f8d85aa324448aff9b53422"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@d9ecae6ee4fbc20850c8343c6fbfcf5e96622692"
 repository = "https://github.com/lemonfiber/lemonfiber-decline"
 
 [[plugin]]
@@ -416,9 +415,9 @@ repository = "https://github.com/lemonfiber-plugins/flaresolverr"
 [[plugin]]
 id           = "gluetun"
 origin       = "https://github.com/lemonfiber-plugins/gluetun"
-revision     = "a2475c4b1c38021783754229a48b68e14ec86e90"
-manifest     = "sha256:37c1fd80c27a6de5cfa4c94a216f4d312a0bd3ad69722ecc8f5f9b0a97ed5cda"
-tree         = "sha256:580c7b5b8b69e7c72a0b4d7c34b587d2ac1c7d0620e947dc01ef3a019611b974"
+revision     = "3a20d7dfa1c2cf48c1bc902ccdf06c77078bbf66"
+manifest     = "sha256:4decf7b0b45bc2ff73c8eadcb5c2625233de35f434094911d660d718bad125a3"
+tree         = "sha256:7bc422e25af31eae35fe55145b29dcf5ccc8e0a100d1c1924b8773af183ca98e"
 fills        = ["network.egress-guard"]
 stage        = "installed"
 profile      = "torrent"
@@ -427,16 +426,15 @@ last_release = "2026-07-30"
 [[plugin.key]]
 service    = "gluetun-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@15d4a80a0e2510dac9693b5672dee1c9342a6688"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
 repository = "https://github.com/lemonfiber-plugins/gluetun"
 
 [[plugin]]
 id           = "homepage"
 origin       = "https://github.com/lemonfiber-plugins/homepage"
-release      = "0.19.2"
-revision     = "dd074a2de18fde66fcc20b8c1852074815ec861d"
-manifest     = "sha256:c1af3463e5456c96f8164888b225b7d712ccb830044cc41267f484b2c0d788c9"
-tree         = "sha256:b415899eef282695d6d0176f1543a414a2f53b2714cfa10b798285a6eb086ec4"
+revision     = "5f20bd8ec660d59791f2490ac7160c3cb42e48c7"
+manifest     = "sha256:c0dd643073dc26f05cc30a856c52cc0deb9e9f98b675c7db6a556a0cc1978cf3"
+tree         = "sha256:56a8f26df3d7f70406c9d67ea6e3a4334079f5afcbb233b35999b00df6a532a7"
 fills        = ["dashboard.show"]
 stage        = "installed"
 profile      = "dash"
@@ -445,8 +443,8 @@ last_release = "2026-09-17"
 [[plugin.key]]
 service    = "homepage-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-homepage"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+repository = "https://github.com/lemonfiber-plugins/homepage"
 
 [[plugin]]
 id           = "jellyfin"
@@ -487,20 +485,19 @@ repository = "https://github.com/lemonfiber/plugin-lidarr"
 [[plugin]]
 id           = "navidrome"
 origin       = "https://github.com/lemonfiber-plugins/navidrome"
-release      = "0.19.2"
-revision     = "ed80fb5713aecff5df48621bdda04ac0cfe28c37"
-manifest     = "sha256:a6e0e1ff50156725fcdceeeb2d03a02b016963fd88c0b2f2d506be5fc4e40a1d"
-tree         = "sha256:307fded615546f53df1a8795bfcb0b9406a7afbc96b109d01e01892b02a4c9b5"
+revision     = "9c197b82a2c3c7b2c7b03aa03146bcfafc1bb959"
+manifest     = "sha256:1a8373b4ea11fd0f94c7442b7dd99af8401190d5a4eaa1db99bfc7c73b2e31ce"
+tree         = "sha256:a4c2e044e254a9912b017564fcdef5ffd07bf263d44abeb6565d51f34734ba9a"
 fills        = ["media.serve"]
 stage        = "installed"
 profile      = "media"
-last_release = "2026-09-24"
+last_release = "2026-12-22"
 
 [[plugin.key]]
 service    = "navidrome-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-navidrome"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+repository = "https://github.com/lemonfiber-plugins/navidrome"
 
 [[plugin]]
 id           = "nzbhydra2"
@@ -558,10 +555,9 @@ repository = "https://github.com/lemonfiber/plugin-qbittorrent"
 [[plugin]]
 id           = "radarr"
 origin       = "https://github.com/lemonfiber-plugins/radarr"
-release      = "0.19.2"
-revision     = "95b0c3b9e8a34cd1860d88363274bf628e5098c8"
-manifest     = "sha256:79989a984d3b8389a1adbd5f8270b8e54d307631b340c36e1d7bfadf64b495ae"
-tree         = "sha256:b07c7722d781509778f1c02a95333544930397462925c2c54f92d43ffbb91f8e"
+revision     = "257fff2bbdc21dcc09df289743f0f120c7690e86"
+manifest     = "sha256:dc77b8f9da5227938bdadbd7e114114c9a404a7624dc2f57b77d5d0e8b4216bc"
+tree         = "sha256:ad8077fa1ebb81e046616a9b5e9a48c7ccc7774fec7e91b76925c6669756006e"
 fills        = ["library.curate"]
 stage        = "installed"
 profile      = "movies"
@@ -570,8 +566,8 @@ last_release = "2026-11-16"
 [[plugin.key]]
 service    = "radarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-radarr"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+repository = "https://github.com/lemonfiber-plugins/radarr"
 
 [[plugin]]
 id           = "recyclarr"
@@ -594,9 +590,9 @@ repository = "https://github.com/lemonfiber/plugin-recyclarr"
 [[plugin]]
 id           = "request-gate"
 origin       = "https://github.com/lemonfiber/lemonfiber-request-gate"
-revision     = "1aaa9e4f4f065e1b181f8757ae66f84b063c187d"
-manifest     = "sha256:01442443ea56ed2938d5f17e800542298e05eb4b03c3cb536bf0660feeb8e991"
-tree         = "sha256:3a83e18603e152ef43b59f4bd397663c0755a242a53151ede233b57a70de8e32"
+revision     = "a67ee5252c89ff9f9b4e893b5e6aaa835ebf21ba"
+manifest     = "sha256:77a350df334f5623d9a080d8a52beaf838f068cb0301bb9628f987c1b302f299"
+tree         = "sha256:d25df1abf5a237af656f37593fab685c4ea596c422e8621ad11512910473b29e"
 fills        = ["request.gate"]
 stage        = "installed"
 profile      = "media"
@@ -605,13 +601,13 @@ last_release = "2026-10-06"
 [[plugin.key]]
 service    = "request-gate"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@0cd84957eb2dafd126160cbceafaad8d794ed99e"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@d9ecae6ee4fbc20850c8343c6fbfcf5e96622692"
 repository = "https://github.com/lemonfiber/lemonfiber-request-gate"
 
 [[plugin.key]]
 service    = "request-gate-egress"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@0cd84957eb2dafd126160cbceafaad8d794ed99e"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@d9ecae6ee4fbc20850c8343c6fbfcf5e96622692"
 repository = "https://github.com/lemonfiber/lemonfiber-request-gate"
 
 [[plugin]]
@@ -652,10 +648,9 @@ repository = "https://github.com/lemonfiber-plugins/seerr"
 [[plugin]]
 id           = "sonarr"
 origin       = "https://github.com/lemonfiber-plugins/sonarr"
-release      = "0.19.2"
-revision     = "31fce88e94654b8b778faa62761098b5c1805844"
-manifest     = "sha256:9fcf2c269915b460ee205bff7da117ad93316c8a503331fd3fe4017853970357"
-tree         = "sha256:cd25efdfae1849d6f21d984a53cdd443cd4a60095a2f27405b57bff8df05058a"
+revision     = "d13a1022aad4c9075a7dea6c43cee6ea16b53ba7"
+manifest     = "sha256:d13ea5a094445dcee4d68ba36c815365dd013a9f92311afa2595b26639333882"
+tree         = "sha256:326e58e424072ae4e191ab5fe17f6f451b2e732f633f03ad581faf41643beb6b"
 fills        = ["library.curate"]
 stage        = "installed"
 profile      = "tv"
@@ -664,15 +659,15 @@ last_release = "2026-09-16"
 [[plugin.key]]
 service    = "sonarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-sonarr"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+repository = "https://github.com/lemonfiber-plugins/sonarr"
 
 [[plugin]]
 id           = "trackarr"
 origin       = "https://github.com/lemonfiber-plugins/trackarr"
-revision     = "74763472ad9522bc2506b9f0bb80b02fe4e0bc53"
-manifest     = "sha256:9887ff1bd50ce10d6de89dbdacae907d4d79e9ef14027a00745b9a03eb805a68"
-tree         = "sha256:166dfffb4607f5badf7d3434d0d026b79a56c540d17095750d4c1379af7a527a"
+revision     = "f6ce56d8704c24aad1f1dffb29f4489cfa4dee6b"
+manifest     = "sha256:abeaffd7ac5157521dc99fdc9d295003518075f6edf4766fae9e313628738c92"
+tree         = "sha256:cfd262e74af8c04cbcaa351a46f917e8c09ee2f1da318f2401e1ed46153fe761"
 fills        = ["indexer.source"]
 stage        = "installed"
 profile      = "search"
@@ -720,16 +715,22 @@ repository = "https://github.com/lemonfiber-plugins/autobrr"
 [[offered]]
 id           = "byparr"
 origin       = "https://github.com/lemonfiber-plugins/byparr"
-revision     = "91a3914271f749c4a238228e60f5dfcb2264f5e1"
-manifest     = "sha256:39699f3f10e347bc2a17a185adc82212530154e93c204db716e95f2008729880"
-tree         = "sha256:d2c400c2fe9341c31c1178582862685764beda3e1e92cfd89c391ca8e7310a8e"
+revision     = "20abe2d22f34c2faf01144e4fbc77e41265b0b32"
+manifest     = "sha256:a496354f9716bacb6be2afad85f030aef26b5d45f75a93e24b57646a3cc5a1fa"
+tree         = "sha256:d60e9216cf7ed233bcf3a4d8c7c4ba8c8286738b2f9a37c53edd97a359a1bd3b"
 profile      = "search"
 last_release = "2026-11-05"
 
 [[offered.key]]
+service    = "byparr"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@80dc8ad5222669598eca5b5402850875859f5833"
+repository = "https://github.com/lemonfiber/lemonfiber-byparr"
+
+[[offered.key]]
 service    = "byparr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@15d4a80a0e2510dac9693b5672dee1c9342a6688"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
 repository = "https://github.com/lemonfiber-plugins/byparr"
 
 [[offered]]
@@ -766,24 +767,23 @@ repository = "https://github.com/lemonfiber-plugins/cross-seed"
 [[offered]]
 id           = "dashy"
 origin       = "https://github.com/lemonfiber-plugins/dashy"
-release      = "0.19.2"
-revision     = "f5c5824cb0be578178a88cb84ddc7b47f4332e19"
-manifest     = "sha256:d36a23d97cd109730b38becc9565e7be4490ca1169448cd66d56999e50dda4fb"
-tree         = "sha256:db5c06a7bf85f4360f4a51cc56f7513c0e96742f8e49138e4f3e57c8f0e3bee4"
+revision     = "ac6c55b91d82ec2b5a8a903d8403aaace4b6930d"
+manifest     = "sha256:c275f2b98faa17793e25a5cd807d8d1e247b7387d50d76ad5a8ce591ec256adc"
+tree         = "sha256:65e2c2bd0417940050dcd7b76d8a9c082d74fc09f5487d18e74b5b3d125126d2"
 profile      = "dash"
 last_release = "2026-11-16"
 
 [[offered.key]]
 service    = "dashy"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@9fbdf17326037d0799ff0e3589aff3bc2152f14f"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@80dc8ad5222669598eca5b5402850875859f5833"
 repository = "https://github.com/lemonfiber/lemonfiber-dashy"
 
 [[offered.key]]
 service    = "dashy-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-dashy"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+repository = "https://github.com/lemonfiber-plugins/dashy"
 
 [[offered]]
 id           = "emby"

@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/navidrome/navidrome@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4",
+  "recorded_from": "ghcr.io/navidrome/navidrome@sha256:3df0fca81d2b81d3ccff31ab654dff091f87925aaf88ff1724fc4a6baed2e04f",
   "note": "Not asked: the key it needs is minted by mint, which Navidrome answers unsupported.",
   "request": {"method": "POST", "path": "/lemonfiber/media.serve/v1/answers_to", "accept": "application/json"},
   "response": {

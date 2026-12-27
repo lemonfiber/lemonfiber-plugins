@@ -14,13 +14,15 @@ forms       = ["library", "full"]
 id          = "navidrome"
 name        = "Navidrome"
 image       = "ghcr.io/navidrome/navidrome"
-digest      = "sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4"
-tag         = "0.65.0"
+digest      = "sha256:3df0fca81d2b81d3ccff31ab654dff091f87925aaf88ff1724fc4a6baed2e04f"
+tag         = "0.66.0"
 port        = 4533
 bind        = "lan"
 health      = { kind = "http", path = "/ping", timeout_s = 90 }
 criticality = "enhancing"
 memory_mib  = 100
+stand_ins   = { "www.navidrome.org" = "stand-ins/www.navidrome.org.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
 reaches     = "music metadata providers, and the background collection its sign-in page draws from"
 asks_for    = "Reads artist images, biographies and similar-artist lists for the music in your library — Deezer and ListenBrainz, neither of which needs an account of yours. Its anonymous usage report is the one thing it would send about this machine, and the compose entry turns that off rather than leaving it on."
 takes_data  = true
@@ -36,9 +38,9 @@ ND_ENABLEINSIGHTSCOLLECTOR = "false"
 [[service]]
 id          = "navidrome-adapter"
 name        = "Navidrome adapter"
-image       = "ghcr.io/lemonfiber/navidrome-adapter"
-digest      = "sha256:ec6c8175b71a51351bad6e2fb8c480cc27dc4993936c2921d63595b40d8a3aff"
-tag         = "0.19.2"
+image       = "ghcr.io/lemonfiber-plugins/navidrome"
+digest      = "sha256:d188d7fbe605978c1aa3d042695a96fb5a36e4b9ebe52de16279e4d8c7db8df7"
+tag         = "main-c0f162a1b033"
 criticality = "enhancing"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's owner.claim and media.serve contracts by calling Navidrome, beside it, as the administrator lemonfiber minted for it."

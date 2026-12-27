@@ -43,6 +43,9 @@ PLACEHOLDER = ".gitkeep"
 #: The key every recording a manifest names is written under.
 RECORDING = "fixture"
 
+#: The table a service names the files that stand in for the hosts it reaches under.
+STAND_INS = "stand_ins"
+
 #: How a digest names the algorithm it was taken with.
 DIGEST = "sha256:"
 
@@ -70,6 +73,15 @@ def recordings(manifest: object) -> list[str]:
     if isinstance(manifest, list):
         return [one for value in manifest for one in recordings(value)]
     return []
+
+
+def stand_ins(manifest: dict) -> list[str]:
+    """Every file a manifest's services name to stand in for a host while they are recorded
+    (ARCH-R950), which is no part of the tree."""
+    services = manifest.get("service")
+    tables = [one.get(STAND_INS) for one in services if isinstance(one, dict)] if isinstance(services, list) else []
+    return sorted({path for table in tables if isinstance(table, dict)
+                   for path in table.values() if isinstance(path, str)})
 
 
 def service_ids(manifest: dict) -> list[str]:

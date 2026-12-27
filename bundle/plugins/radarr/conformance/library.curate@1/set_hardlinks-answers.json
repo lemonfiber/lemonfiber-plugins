@@ -1,5 +1,5 @@
 {
-  "recorded_from": "lscr.io/linuxserver/radarr@sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b",
+  "recorded_from": "lscr.io/linuxserver/radarr@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994",
   "note": "Importing by hard link set, every other media-management setting kept.",
   "request": {"method": "POST", "path": "/lemonfiber/library.curate/v1/set_hardlinks", "accept": "application/json"},
   "response": {

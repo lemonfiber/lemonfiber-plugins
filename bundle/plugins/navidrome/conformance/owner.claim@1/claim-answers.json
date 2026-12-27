@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/navidrome/navidrome@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4",
+  "recorded_from": "ghcr.io/navidrome/navidrome@sha256:3df0fca81d2b81d3ccff31ab654dff091f87925aaf88ff1724fc4a6baed2e04f",
   "note": "The first claim of a fresh Navidrome: its first run makes the minted administrator, so the part is ours at once.",
   "request": {"method": "POST", "path": "/lemonfiber/owner.claim/v1/claim", "accept": "application/json"},
   "response": {
