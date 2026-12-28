@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:283833b75a177a30eaa070b37cf3adb18b43fe58d37304c8eb60595b109fca91",
+  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:792fe0dfcbad64a328c82512aa1ebfe773eb123ee11d1b7cf1055955e4d5e438",
   "note": "A status check of Dashy's own /cors-proxy, which the shipped conf.yml does not name, with a headers parameter carrying a Target-URL of an unnamed service, asked by a caller presenting nothing on a fresh instance. EBLOCKED is the pass: the check is refused before it is asked, so the header never reaches the proxy.",
   "request": {"method": "GET", "path": "/status-check?url=http%3A%2F%2Fdashy%3A8080%2Fcors-proxy&headers=%7B%22Target-URL%22%3A%22http%3A%2F%2Fsonarr%3A8989%2Fping%22%7D"},
   "response": {
