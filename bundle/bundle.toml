@@ -804,16 +804,16 @@ repository = "https://github.com/lemonfiber/plugin-emby"
 [[offered]]
 id           = "gatus"
 origin       = "https://github.com/lemonfiber-plugins/gatus"
-revision     = "16952b254700caaf97bc3e7964e5fcb5df974e83"
-manifest     = "sha256:509d697656424567de76a9e0843e2d1ccd55a46cc7f504c50b620a020462df03"
-tree         = "sha256:f46689d62bdaf15c4f3b444d08bc8be512f6a8b1902c09c1ac0683548ecf515b"
+revision     = "da036fe4170710a3fc0f186abf7799fc58341359"
+manifest     = "sha256:e38219688158c9d9d43a91133d618c186adba14f9c732d2643bc8085653fe2b3"
+tree         = "sha256:357175d0527930aa365fe9a84d2a899fb809297848996dc1b6d0f344ac3f6411"
 profile      = "watch"
 last_release = "2026-10-28"
 
 [[offered.key]]
 service    = "gatus-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@82b04d4abb8b2b8d7a2141c30d657f90e4e11f69"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@d088fc7bdfd43b857cd8ca9c00bb7302b8f9e085"
 repository = "https://github.com/lemonfiber-plugins/gatus"
 
 [[offered]]
