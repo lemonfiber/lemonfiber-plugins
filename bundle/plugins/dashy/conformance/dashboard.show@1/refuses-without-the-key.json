@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:283833b75a177a30eaa070b37cf3adb18b43fe58d37304c8eb60595b109fca91",
+  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:792fe0dfcbad64a328c82512aa1ebfe773eb123ee11d1b7cf1055955e4d5e438",
   "note": "Asked without the plugin's key: the kit refuses it before the adapter is reached.",
   "request": {"method": "POST", "path": "/lemonfiber/dashboard.show/v1/apply", "accept": "application/json"},
   "response": {"status": 401}

@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:283833b75a177a30eaa070b37cf3adb18b43fe58d37304c8eb60595b109fca91",
+  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:792fe0dfcbad64a328c82512aa1ebfe773eb123ee11d1b7cf1055955e4d5e438",
   "note": "A status check of Dashy's own /api, which the plugin's shipped conf.yml names and which answers 404 because the page sets no API, asked of Dashy's own endpoint by a caller presenting nothing on a fresh instance, with Dashy answering to its id on the recording network as on the stack. The 404 reported back is the pass: the server asked what the page names and relayed its answer, where an unnamed address is refused before it is asked.",
   "request": {"method": "GET", "path": "/status-check?url=http%3A%2F%2Fdashy%3A8080%2Fapi"},
   "response": {

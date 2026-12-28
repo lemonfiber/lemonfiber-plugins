@@ -766,9 +766,9 @@ repository = "https://github.com/lemonfiber-plugins/cross-seed"
 [[offered]]
 id           = "dashy"
 origin       = "https://github.com/lemonfiber-plugins/dashy"
-revision     = "ac6c55b91d82ec2b5a8a903d8403aaace4b6930d"
-manifest     = "sha256:c275f2b98faa17793e25a5cd807d8d1e247b7387d50d76ad5a8ce591ec256adc"
-tree         = "sha256:65e2c2bd0417940050dcd7b76d8a9c082d74fc09f5487d18e74b5b3d125126d2"
+revision     = "ecf1287cafa6e053df7146ae7407dad5af4ac885"
+manifest     = "sha256:c3640d233e905b017cba64b3a9f65b5964966c768e9d1bc18a626b5d1dc5a2fd"
+tree         = "sha256:bb5bad0e2ef5bf4deb8cd0a6dae04ccfeb029fd79aba5f70382fc558c6a0b4ed"
 profile      = "dash"
 last_release = "2026-11-16"
 
@@ -781,7 +781,7 @@ repository = "https://github.com/lemonfiber/lemonfiber-dashy"
 [[offered.key]]
 service    = "dashy-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@148e3e1bde648f2af987d02f1a4b1741e6c835dd"
 repository = "https://github.com/lemonfiber-plugins/dashy"
 
 [[offered]]
