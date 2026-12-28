@@ -346,10 +346,9 @@ repository = "https://github.com/lemonfiber-plugins/caddy"
 [[plugin]]
 id           = "calibre-web-automated"
 origin       = "https://github.com/lemonfiber-plugins/calibre-web-automated"
-release      = "0.19.2"
-revision     = "c7e98a3a5bfc2df592a5bbeba60dea4dde86a89b"
-manifest     = "sha256:1ed8652aff45ecf6ed2161433afb8612ab6e5123a56912a33fc9b7af58baeb3a"
-tree         = "sha256:67235e4d8f0e58b014983d5f4f2d07842c191c554f4dfd26c7cfb0eb0d6a73b4"
+revision     = "9e25faa8471aa393f6c2a2872e474f0a53408c4e"
+manifest     = "sha256:ba0d85e863657189b122933b01e3b812f3e624feebf1631efbfee668e81fb094"
+tree         = "sha256:c7cedb07e5158060349e18b3b7e541de3357f46d3f8ef610a27770e5ea6e8d36"
 fills        = ["media.serve"]
 stage        = "installed"
 profile      = "media"
@@ -358,8 +357,8 @@ last_release = "2026-02-04"
 [[plugin.key]]
 service    = "calibre-web-automated-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-calibre-web-automated"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@d088fc7bdfd43b857cd8ca9c00bb7302b8f9e085"
+repository = "https://github.com/lemonfiber-plugins/calibre-web-automated"
 
 [[plugin]]
 id           = "decline"
