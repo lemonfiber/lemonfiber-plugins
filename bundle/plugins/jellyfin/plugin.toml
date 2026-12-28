@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e05bcba16c060feddd0cbf387b83fd865d6770bd/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e0aa8f189afa2364a10b9d17ada3425b57330748/contract/plugin-manifest.schema.json
 # Jellyfin, as a first-party lemonfiber plugin (ADR-0041, ADR-0042).
 #
 # Contract: https://github.com/lemonfiber/spec/blob/main/20-architecture/contracts/plugin-manifest.md
@@ -34,6 +34,10 @@ bind        = "loopback"
 health      = { kind = "http", path = "/Users/Public", timeout_s = 120 }
 criticality = "important"
 memory_mib  = 600
+# While it is recorded, repo.jellyfin.org, where it asks for its plugin list at every
+# start, is answered by a stand-in that holds no answer (ARCH-R947, ARCH-R950).
+stand_ins   = { "repo.jellyfin.org" = "stand-ins/repo.jellyfin.org.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
 reaches     = "metadata providers and its own plugin repository"
 asks_for    = "Reads artwork and descriptions for what is in your library, and checks its plugin repository for updates unless you turn that off in its own settings."
 takes_data  = true
@@ -52,17 +56,18 @@ to   = "/cache"
 [[service]]
 id          = "jellyfin-adapter"
 name        = "Jellyfin adapter"
-image       = "ghcr.io/lemonfiber/jellyfin-adapter"
-digest      = "sha256:643b7ae9501c13e6051b035e6757f7642f2d9159a124917e226adb5f0412daf1"
-tag         = "0.19.2"
+image       = "ghcr.io/lemonfiber-plugins/jellyfin"
+digest      = "sha256:efa4edee5d89c817e5a75f05a23bdf36a355bf6c35172a72f8157a48b33327ca"
+tag         = "main-f4ab4d893e1d"
 criticality = "important"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's media.serve and identity.source contracts by calling Jellyfin, beside it, with the key lemonfiber minted for it."
 config_path = "/config"
 listens     = 8080
-speaks      = ["media.serve@1", "identity.source@1"]
+speaks      = ["media.serve@1.9", "identity.source@1"]
 fronts      = "jellyfin"
 provides    = ["media.serve", "identity.source"]
+metrics     = { port = 8080, path = "/metrics", series = ["lemonfiber_jellyfin_streams", "lemonfiber_jellyfin_library_items"] }
 media_types = ["movies", "tv"]
 
 [[proof]]
