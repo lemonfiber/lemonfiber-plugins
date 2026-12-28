@@ -6,6 +6,7 @@
     "http": {
       "http_port": 8080,
       "https_port": 8443,
+      "metrics": {},
       "servers": {
         "srv0": {
           "listen": [
@@ -153,6 +154,31 @@
                       ]
                     }
                   ]
+                }
+              ],
+              "terminal": true
+            }
+          ]
+        },
+        "lemonfiber-metrics": {
+          "listen": [
+            ":9180"
+          ],
+          "automatic_https": {
+            "disable": true
+          },
+          "routes": [
+            {
+              "match": [
+                {
+                  "path": [
+                    "/metrics"
+                  ]
+                }
+              ],
+              "handle": [
+                {
+                  "handler": "metrics"
                 }
               ],
               "terminal": true

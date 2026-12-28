@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/37f7ecfe2364095b34cff7036b16a7350198f98b/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e1984960901177fa0cc53bf6b5e9bb4b9f10b3f9/contract/plugin-manifest.schema.json
 # Gatus, which the bundle neither ships nor offers, standing in for Uptime Kuma as the
 # outside watcher. The adapter this repository builds speaks lemonfiber's status.watch
 # contract in front of it: it tells Gatus lemonfiber's monitors in one file of Gatus's
@@ -36,6 +36,7 @@ asks_for    = "Checks each address, port and name it is told to watch, and recor
 config_path = "/config"
 takes_data  = false
 user_mode   = "uid"
+metrics     = { port = 8080, path = "/metrics", series = ["gatus_results_endpoint_success", "gatus_results_duration_seconds", "gatus_results_total"] }
 
 [service.env]
 GATUS_CONFIG_PATH = "/config"
@@ -44,8 +45,8 @@ GATUS_CONFIG_PATH = "/config"
 id            = "gatus-adapter"
 name          = "Gatus adapter"
 image         = "ghcr.io/lemonfiber-plugins/gatus"
-digest        = "sha256:70b2ca83770f3889bc9e483a0e0581509c79082775f009a1e1b4d08bb62282e2"
-tag           = "main-64a3f889560f"
+digest        = "sha256:6b9784e48646a0a1cd3e1e5d1c0d197cee19ac8a29957647354a2c3001890a66"
+tag           = "main-4a1e8922c0d5"
 criticality   = "enhancing"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's status.watch contract in front of Gatus, beside it: it writes the monitors lemonfiber provisions into lemonfiber.yaml in Gatus's configuration directory, reads what each found from Gatus's API, and checks a job in at its heartbeat."

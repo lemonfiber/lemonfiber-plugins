@@ -342,6 +342,15 @@ def ports_of(service: dict) -> list[object]:
     return [port for port in (service.get("port"), *published) if port is not None]
 
 
+def exporters_of(service: dict) -> proxied.Exporters:
+    """The port a service answers its metrics on, where it publishes nothing from it."""
+    rows = [service, *(row for row in listed(service, "publish") if isinstance(row, dict))]
+    inside = {row.get("listens", row.get("port")) for row in rows}
+    metrics = service.get("metrics")
+    port = metrics.get("port") if isinstance(metrics, dict) else None
+    return frozenset({port} - inside) if isinstance(port, int) else frozenset()
+
+
 def held(register: Register, kind: str, value: object, name: str) -> None:
     """Record that `name` holds `value` of `kind`."""
     register.setdefault((kind, str(value)), set()).add(name)
@@ -364,7 +373,7 @@ def proxy_holdings(reserved: Register, name: str, part: dict, root: pathlib.Path
     services = services_of(part)
     if not any(proxied.PROXY in listed(service, "provides") for service in services):
         return []
-    found, refused = proxied.answered(root, [str(service.get("id")) for service in services])
+    found, refused = proxied.answered(root, {str(service.get("id")): exporters_of(service) for service in services})
     for label, targets in found:
         owners = {owner.get(target) for target in targets}
         held(reserved, "hostname", label, owners.pop() if len(owners) == 1 and None not in owners else name)
