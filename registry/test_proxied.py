@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 
+import parts
 import proxied
 from test_bundle import Case, caddy_config
 
@@ -125,6 +126,49 @@ def folded() -> list[Case]:
     ]
 
 
+EXPORTING = {"listen": [":9180"], "automatic_https": {"disable": True}, "routes": [
+    {"match": [{"path": ["/metrics"]}], "handle": [{"handler": "metrics"}], "terminal": True}]}
+
+
+def exporting(**fields: object) -> str:
+    """Caddy's JSON configuration of a household server beside one that hands out metrics, of `fields`."""
+    return json.dumps({"apps": {"http": {"servers": {
+        "home": {"listen": [":8443"], "routes": [HOSTED]}, "metrics": {**EXPORTING, **fields}}}}})
+
+
+def metered(port: int, **fields: object) -> frozenset[int]:
+    """The ports read as answering metrics alone, of a service declaring them at `port`."""
+    return parts.exporters_of({"port": 80, "listens": 8080, "metrics": {"port": port}, **fields})
+
+
+def metrics_cases() -> list[Case]:
+    """A server handing out metrics on a port the household is not published answers on no host."""
+    ours = frozenset({9180})
+    routed_too = [*EXPORTING["routes"], {"match": [{"path": ["/x"]}], "handle": [{"handler": "reverse_proxy", "upstreams": DOOR}]}]
+    return [
+        ("a Caddy server of metrics on its declared port answers on no host", True,
+         proxied.caddy(exporting(), ours) == [("watch", [])]),
+        ("a Caddy server of metrics on a port nobody declared refused", True, unread(proxied.caddy, exporting())),
+        *((f"a Caddy server of metrics {what} refused", True, unread(lambda text: proxied.caddy(text, ours), exporting(**fields)))
+          for what, fields in (
+              ("listening beside its declared port", {"listen": [":9180", ":8443"]}),
+              ("listening nowhere named", {"listen": []}),
+              ("forwarding beside them", {"routes": routed_too}),
+              ("with a route that also does something else", {"routes": [
+                  {"handle": [{"handler": "metrics"}, {"handler": "file_server"}]}]}),
+              ("with a field not read here", {"errors": {"routes": [{"handle": []}]}}),
+              ("spelling a field otherwise", {"Routes": [{"handle": []}]}),
+          )),
+        ("a metrics port published nowhere is read as one", True, metered(9180) == ours),
+        ("a metrics port the service is reached on is no port of metrics alone", True, metered(8080) == frozenset()),
+        ("a metrics port published further is no port of metrics alone", True,
+         metered(9180, publish=[{"port": 443, "listens": 9180}]) == frozenset()),
+        ("a metrics port published further under its own number is no port of metrics alone", True,
+         metered(9180, publish=[{"port": 9180}]) == frozenset()),
+        ("a service declaring no metrics has no port of them", True, parts.exporters_of({"port": 80}) == frozenset()),
+    ]
+
+
 def cases() -> list[Case]:
     """What a proxy configuration answers on, as the reserved register reads it (ARCH-R269)."""
     caddy = caddy_config(("watch.home.local", "door:8096"), ("bare.home.local", "")).decode()
@@ -209,4 +253,5 @@ def cases() -> list[Case]:
         ("Traefik routers that are not a table refused", True, unread(proxied.traefik, 'http = { routers = 1 }\n')),
         ("a Traefik configuration that is not TOML refused", True, unread(proxied.traefik, "[http")),
         *folded(),
+        *metrics_cases(),
     ]
