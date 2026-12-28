@@ -27,6 +27,7 @@ asks_for    = "Nothing. It answers names on this machine and forwards to the ser
 user_mode   = "uid"
 config_path = "/etc/traefik"
 config_ro   = true
+metrics     = { port = 8082, path = "/metrics", series = ["traefik_entrypoint_requests_total", "traefik_open_connections", "traefik_config_last_reload_success"] }
 
 [[service.publish]]
 port    = 8443
@@ -36,8 +37,8 @@ listens = 8443
 id            = "traefik-adapter"
 name          = "Traefik adapter"
 image         = "ghcr.io/lemonfiber-plugins/traefik"
-digest        = "sha256:9d70783aeaf04ef0570db552d18c595d8a97b94ff74f00cd275902cdd5801b21"
-tag           = "main-0e53964a86e4"
+digest        = "sha256:ec46aadba5f5f8d90fb69a3422586e684b37db5ab2cc01c4518434deefd4813e"
+tag           = "main-6b97d8c284c6"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's proxy.front contract by writing the routes lemonfiber hands it into the dynamic configuration Traefik, beside it, watches and takes up at once."

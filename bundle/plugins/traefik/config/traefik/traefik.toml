@@ -13,6 +13,15 @@ permanent = true
 [entryPoints.websecure]
 address = ":8443"
 
+[entryPoints.metrics]
+address = ":8082"
+
+[metrics]
+addInternals = true
+
+[metrics.prometheus]
+entryPoint = "metrics"
+
 [providers.file]
 filename = "/etc/traefik/dynamic.toml"
 watch = true

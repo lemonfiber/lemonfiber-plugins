@@ -29,6 +29,7 @@ built_on    = { image = "caddy", release = "2.11.9" }
 user_mode   = "uid"
 config_path = "/etc/caddy"
 config_ro   = true
+metrics     = { port = 9180, path = "/metrics", series = ["caddy_http_requests_total", "caddy_http_requests_in_flight", "caddy_config_last_reload_successful"] }
 
 [[service.publish]]
 port    = 443
@@ -46,8 +47,8 @@ to   = "/config"
 id            = "caddy-adapter"
 name          = "Caddy adapter"
 image         = "ghcr.io/lemonfiber-plugins/caddy"
-digest        = "sha256:abb5a9974afed25c34b29cfc28c59143331807d2160b7742e402928b01bc22e8"
-tag           = "main-50fbd8b47f87"
+digest        = "sha256:e5065efac38f2341af2ffc1dd604e6a001679ebcd80000c7d4067e28789a3a13"
+tag           = "main-2376a68d238e"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's proxy.front contract by writing the routes lemonfiber hands it into the JSON configuration Caddy, beside it, reads when it starts."

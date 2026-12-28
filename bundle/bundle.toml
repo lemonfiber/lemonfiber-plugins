@@ -323,9 +323,9 @@ repository = "https://github.com/lemonfiber/plugin-bindery"
 [[plugin]]
 id           = "caddy"
 origin       = "https://github.com/lemonfiber-plugins/caddy"
-revision     = "f16a027eb0ef9f356d11aef00183247ecb2efbce"
-manifest     = "sha256:f2dc84b6713bacc18840bb56c89bacb74f456a9b5f8033ddadf3f96b2ec692eb"
-tree         = "sha256:a1135cc9ad084d6ce3a3c737bd0c892b6e681f824c5d0a59d814bfc53f0289cc"
+revision     = "101855254424ce066ec086ed4a5c2677112cd27e"
+manifest     = "sha256:ca33833f18825910d08f66e8b8894af261a4e9fb01204b6f7987100a565b4d52"
+tree         = "sha256:e953d530b5ab5ea487bccf694b2e18feaa29b0a3018625f8b6a9a16335bb344a"
 fills        = ["proxy.front"]
 stage        = "installed"
 profile      = "proxy"
@@ -340,7 +340,7 @@ repository = "https://github.com/lemonfiber/lemonfiber-caddy"
 [[plugin.key]]
 service    = "caddy-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@d088fc7bdfd43b857cd8ca9c00bb7302b8f9e085"
 repository = "https://github.com/lemonfiber-plugins/caddy"
 
 [[plugin]]
@@ -681,10 +681,9 @@ repository = "https://github.com/lemonfiber-plugins/trackarr"
 [[plugin]]
 id           = "unpackerr"
 origin       = "https://github.com/lemonfiber-plugins/unpackerr"
-release      = "0.19.2"
-revision     = "1cd2edd92f13d80e70483a661d35f6720b787d8f"
-manifest     = "sha256:f214bd48e54304d015daa58f9a7b90bb3347c3010ccec678e460303d4b5a6737"
-tree         = "sha256:2e21d0d98d34acdc62fa88ac2a4eecb4ca94a110f4ca19dc1f09f3ff049698d8"
+revision     = "ef54635d95dc98653b82eb93c763bb61a9d3bded"
+manifest     = "sha256:e76dbb4a831979f5b7b3982f813b3a6557762ed35a0e07ae819008bb27837d90"
+tree         = "sha256:94f31331e9bc76b860587df430eabc67e09a5d01ae1981fc5165d48c3895c7a0"
 fills        = ["archive.extract"]
 stage        = "installed"
 profile      = "tuning"
@@ -693,22 +692,22 @@ last_release = "2026-08-31"
 [[plugin.key]]
 service    = "unpackerr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-unpackerr"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@148e3e1bde648f2af987d02f1a4b1741e6c835dd"
+repository = "https://github.com/lemonfiber-plugins/unpackerr"
 
 [[offered]]
 id           = "autobrr"
 origin       = "https://github.com/lemonfiber-plugins/autobrr"
-revision     = "f31bb44880f915ac07a7134ddbca3ee0a5554d7d"
-manifest     = "sha256:6ae422adc6cb80c66f912e559dece3bf4dfec59f8e7772c0217f0550f4d6d4d2"
-tree         = "sha256:4a0cc2eab97b24d700aea3ac4cb9e8d096fc37598900028cc81599ba8e4fb20a"
+revision     = "09131717b3a82a24a8f78bcf977c87590cd29fbc"
+manifest     = "sha256:a0c304ae659208b91bdbeeac12df1c9da6738c663205a8645f24ca8a3ffb24ee"
+tree         = "sha256:0eee51305fa2bc3c4ec40d788bd48a555419c31acf0cc8327b4b123fc9d36925"
 profile      = "torrent"
-last_release = "2026-12-03"
+last_release = "2026-12-22"
 
 [[offered.key]]
 service    = "autobrr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@549347f39082c19da8c2b44c49a35f735aeb0b89"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@148e3e1bde648f2af987d02f1a4b1741e6c835dd"
 repository = "https://github.com/lemonfiber-plugins/autobrr"
 
 [[offered]]
@@ -803,16 +802,16 @@ repository = "https://github.com/lemonfiber/plugin-emby"
 [[offered]]
 id           = "gatus"
 origin       = "https://github.com/lemonfiber-plugins/gatus"
-revision     = "16952b254700caaf97bc3e7964e5fcb5df974e83"
-manifest     = "sha256:509d697656424567de76a9e0843e2d1ccd55a46cc7f504c50b620a020462df03"
-tree         = "sha256:f46689d62bdaf15c4f3b444d08bc8be512f6a8b1902c09c1ac0683548ecf515b"
+revision     = "da036fe4170710a3fc0f186abf7799fc58341359"
+manifest     = "sha256:e38219688158c9d9d43a91133d618c186adba14f9c732d2643bc8085653fe2b3"
+tree         = "sha256:357175d0527930aa365fe9a84d2a899fb809297848996dc1b6d0f344ac3f6411"
 profile      = "watch"
 last_release = "2026-10-28"
 
 [[offered.key]]
 service    = "gatus-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@82b04d4abb8b2b8d7a2141c30d657f90e4e11f69"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@d088fc7bdfd43b857cd8ca9c00bb7302b8f9e085"
 repository = "https://github.com/lemonfiber-plugins/gatus"
 
 [[offered]]
@@ -865,16 +864,16 @@ repository = "https://github.com/lemonfiber/plugin-nzbget"
 [[offered]]
 id           = "traefik"
 origin       = "https://github.com/lemonfiber-plugins/traefik"
-revision     = "73758dd4266e38d5e18cc51411166d071165210e"
-manifest     = "sha256:c500f85d34e58cce3be66c7562aa987da7c71ccad9df3e3237afa98e5acb26fe"
-tree         = "sha256:d06c57f8b4d3da8443a225f10136989bc3c09928a2f9fff1ca203218e58fbec6"
+revision     = "211007549e5ed33f1715ccfdd0c5b04ca0277571"
+manifest     = "sha256:8c4d04f1a3e7b6a186fb2a0cd4d33a28113f017332a8365d5d4bb2a521d626ba"
+tree         = "sha256:fb661fc6f40005121c64942d28246c2de2db491df56d1daf66dffef88993652d"
 profile      = "proxy"
 last_release = "2026-11-13"
 
 [[offered.key]]
 service    = "traefik-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@148e3e1bde648f2af987d02f1a4b1741e6c835dd"
 repository = "https://github.com/lemonfiber-plugins/traefik"
 
 [[offered]]

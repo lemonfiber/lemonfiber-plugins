@@ -25,6 +25,7 @@ asks_for    = "Nothing. It watches the download directories and extracts archive
 takes_data  = true
 user_mode   = "puid-env"
 replaces    = "unpackerr"
+metrics     = { port = 5656, path = "/metrics", series = ["unpackerr_gauges", "unpackerr_counters"] }
 
 [service.env]
 UMASK                    = { setting = "unpackerr:umask", default = "002" }
@@ -34,9 +35,9 @@ UN_WEBSERVER_LISTEN_ADDR = "0.0.0.0:5656"
 [[service]]
 id            = "unpackerr-adapter"
 name          = "Unpackerr adapter"
-image         = "ghcr.io/lemonfiber/unpackerr-adapter"
-digest        = "sha256:43353eadbbbc33046d11608e87eea2a98824567aef3a85d6b641bd56d7e18855"
-tag           = "0.19.2"
+image         = "ghcr.io/lemonfiber-plugins/unpackerr"
+digest        = "sha256:7bdc704271db4868d4f26fe443d652aebcd0a89b4f4833c3bb05638f215c8e1c"
+tag           = "main-0ff89db3ffd9"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's archive.extract contract by writing the curators lemonfiber hands it into the configuration Unpackerr, beside it, reads, and hears what Unpackerr extracts from the events it posts back."

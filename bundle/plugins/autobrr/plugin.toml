@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/2401851c2b316e057f630d4964012edb0bf08c60/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e1984960901177fa0cc53bf6b5e9bb4b9f10b3f9/contract/plugin-manifest.schema.json
 # autobrr, which the bundle offers and does not ship. The adapter this repository
 # builds speaks lemonfiber's release.announce contract in front of it: it reads what
 # autobrr watches and has done over its API, hands it the destinations lemonfiber
@@ -22,8 +22,8 @@ forms       = ["dl", "hunt", "tv", "movies", "music", "books", "auto", "full"]
 id          = "autobrr"
 name        = "autobrr"
 image       = "ghcr.io/autobrr/autobrr"
-digest      = "sha256:31e3bddf14c9e9ade98610b3f105626dbc67e99b9574e03f3c3866dac01f5fb4"
-tag         = "v1.92.0"
+digest      = "sha256:f2349a4f6065a77123495195e1b6f4055817488f846b0515a749c5d2d5ead0a4"
+tag         = "v1.94.0"
 port        = 7474
 bind        = "loopback"
 listens     = 7474
@@ -34,13 +34,19 @@ reaches     = "the IRC networks your trackers announce on, and the trackers you 
 asks_for    = "Joins each tracker's announce channel with the nick and key you give it, and fetches a release you filter for from its tracker."
 config_path = "/config"
 user_mode   = "uid"
+metrics     = { port = 9074, path = "/metrics", series = ["autobrr_irc_enabled_total", "autobrr_irc_connected_total", "autobrr_irc_healthy_total", "autobrr_filter_enabled_total", "autobrr_release_total", "autobrr_release_push_approved_total", "autobrr_release_push_rejected_total", "autobrr_release_push_error_total"] }
+
+[service.env]
+AUTOBRR__METRICS_ENABLED = "true"
+AUTOBRR__METRICS_HOST    = "0.0.0.0"
+AUTOBRR__METRICS_PORT    = "9074"
 
 [[service]]
 id          = "autobrr-decider"
 name        = "autobrr decider"
 image       = "ghcr.io/autobrr/autobrr"
-digest      = "sha256:31e3bddf14c9e9ade98610b3f105626dbc67e99b9574e03f3c3866dac01f5fb4"
-tag         = "v1.92.0"
+digest      = "sha256:f2349a4f6065a77123495195e1b6f4055817488f846b0515a749c5d2d5ead0a4"
+tag         = "v1.94.0"
 listens     = 7474
 health      = { kind = "http", path = "/api/healthz/liveness", timeout_s = 60 }
 criticality = "optional"
@@ -55,8 +61,8 @@ network     = { internal = true }
 id            = "autobrr-adapter"
 name          = "autobrr adapter"
 image         = "ghcr.io/lemonfiber-plugins/autobrr"
-digest        = "sha256:936eb710e912bbd5abfaeff4f912b12e31050859c5116f6b4509b1a6ac5189c7"
-tag           = "main-091f72b92d13"
+digest        = "sha256:68f7d9224c2ce45236f100f75b296b581da96eb241f61cb6324750c58bd6b0bd"
+tag           = "main-90fc2b16ecfa"
 criticality   = "enhancing"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's release.announce contract in front of autobrr, beside it: it reads what autobrr watches and has done over its API, with a key it makes from the account lemonfiber minted, writes the destinations lemonfiber hands it and the operator's tracker keys into autobrr, and decides a replayed line on the decider beside it, which grabs nothing."
@@ -89,10 +95,9 @@ minted = true
 why    = "The token in the address the decider calls back to for each filter that caught a replayed line, which the adapter hears only with it"
 
 [[secret]]
-id            = "tracker-keys"
-of            = "autobrr-adapter"
-recorded_with = ""
-why           = "Your trackers' announce keys and IRC accounts, one line each as <indexer>.<setting>=<value>, which the adapter writes into autobrr and never says back"
+id  = "tracker-keys"
+of  = "autobrr-adapter"
+why = "Your trackers' announce keys and IRC accounts, one line each as <indexer>.<setting>=<value>, which the adapter writes into autobrr and never says back"
 
 [[proof]]
 id      = "autobrr.answers"
