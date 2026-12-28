@@ -8,6 +8,10 @@ file in any other format or one that does not parse, a host no label can be read
 a route or router that answers on hosts it does not name, an upstream that cannot be
 named, and a key either proxy reads as a field read here without it being spelled as read
 here: both match a key to a field regardless of case.
+
+One Caddy server is read as answering on no host: one listening on nothing but a port its
+service declares for its metrics and publishes nowhere for the household, whose every route
+hands Caddy's own metrics out and does nothing else.
 """
 
 from __future__ import annotations
@@ -32,6 +36,7 @@ BALANCER = "loadBalancer"
 PROVIDER = "@"
 DYNAMIC = "dynamic_upstreams"
 ROUTES = "routes"
+METRICS = [{"handler": "metrics"}]
 
 #: The characters beyond ASCII that Go's simple case folding, by which Caddy's encoding/json
 #: and Traefik's paerser match a key to a field, folds into an ASCII letter.
@@ -52,6 +57,7 @@ TOKEN = re.compile(r"""\s*(?:
 
 Answered = list[tuple[str, list[str]]]
 Hosts = frozenset[str] | None
+Exporters = frozenset[int]
 
 
 class Unread(Exception):
@@ -158,14 +164,43 @@ def caddy_routes(value: object, hosted: bool, found: Answered) -> None:
             caddy_routes(inner, hosted, found)
 
 
-def caddy(text: str) -> Answered:
+def metrics_route(route: object) -> bool:
+    """Whether a Caddy route hands Caddy's own metrics out and does nothing else."""
+    return isinstance(route, dict) and route.keys() <= {"match", "handle", "terminal"} and route.get("handle") == METRICS
+
+
+def metrics_server(server: object, exporters: Exporters) -> bool:
+    """Whether a Caddy server listens on ports of `exporters` alone and hands out metrics alone."""
+    if not isinstance(server, dict) or not server.keys() <= {"listen", "automatic_https", ROUTES}:
+        return False
+    listens, routes = server.get("listen"), server.get(ROUTES)
+    return (
+        isinstance(listens, list) and bool(listens) and all(one in {f":{port}" for port in exporters} for one in listens)
+        and isinstance(routes, list) and bool(routes) and all(map(metrics_route, routes))
+    )
+
+
+def household(read: object, exporters: Exporters) -> object:
+    """Caddy's configuration `read` without each server that hands out metrics alone."""
+    if not exporters or not isinstance(read, dict):
+        return read
+    apps = read.get("apps")
+    http = apps.get("http") if isinstance(apps, dict) else None
+    servers = http.get("servers") if isinstance(http, dict) else None
+    if not isinstance(servers, dict):
+        return read
+    kept = {name: one for name, one in servers.items() if not metrics_server(one, exporters)}
+    return {**read, "apps": {**apps, "http": {**http, "servers": kept}}}
+
+
+def caddy(text: str, exporters: Exporters = frozenset()) -> Answered:
     """Each label Caddy's JSON configuration answers on, with every service it forwards to."""
     try:
         read = json.loads(text)
     except ValueError as error:
         raise Unread(f"it is not JSON: {error}") from error
     found: Answered = []
-    caddy_routes(read, False, found)
+    caddy_routes(household(read, exporters), False, found)
     return found
 
 
@@ -303,7 +338,7 @@ def routing(read: dict, kind: str) -> tuple[dict, dict]:
     return routers, services
 
 
-def traefik(text: str) -> Answered:
+def traefik(text: str, _exporters: Exporters = frozenset()) -> Answered:
     """Each label Traefik's TOML configuration answers on, with every service it forwards to."""
     if TEMPLATE in text:
         raise Unread("it is a template, which Traefik expands before it reads it")
@@ -325,7 +360,7 @@ def traefik(text: str) -> Answered:
 READERS = {CADDY: caddy, TRAEFIK: traefik}
 
 
-def read_file(root: pathlib.Path, path: str) -> Answered:
+def read_file(root: pathlib.Path, path: str, exporters: Exporters = frozenset()) -> Answered:
     """Each label one starting file of a proxy answers on, with every service each forwards
     to. An empty placeholder is no configuration; one holding anything is read as any other."""
     try:
@@ -338,21 +373,22 @@ def read_file(root: pathlib.Path, path: str) -> Answered:
     if reader is None:
         raise Unread(f"it is in no format read for the hosts it answers on, which are {sorted(READERS)}")
     try:
-        return reader(content.decode("utf-8"))
+        return reader(content.decode("utf-8"), exporters)
     except UnicodeDecodeError as why:
         raise Unread(f"it is not UTF-8: {why}") from why
 
 
-def answered(root: pathlib.Path, services: list[str]) -> tuple[Answered, list[str]]:
+def answered(root: pathlib.Path, services: dict[str, Exporters]) -> tuple[Answered, list[str]]:
     """Each label the starting files of `services` in `root` answer on, with every service
-    each forwards to, and every file that cannot be read for it."""
+    each forwards to, and every file that cannot be read for it. Each service is named with
+    the ports it answers its metrics on and publishes nowhere for the household."""
     found: Answered = []
     refused: list[str] = []
-    for service in services:
+    for service, exporters in services.items():
         starting, _ = tree.starting_files(root, service)
         for path in starting:
             try:
-                found += read_file(root, path)
+                found += read_file(root, path, exporters)
             except Unread as why:
                 refused.append(f"the proxy configuration {path} cannot be read for the hosts it answers on: {why}")
     return found, refused
