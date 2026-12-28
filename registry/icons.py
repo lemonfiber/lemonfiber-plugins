@@ -12,7 +12,9 @@ name its wiring gives or its id, or is listed as showing the generic one, and wh
 manifest gives that no picture can have is read as none (ARCH-R313).
 
 `copied_problems` reads each source at its commit and compares the file held here with it,
-so a picture is what its source holds and not only what its digest here says. The rest needs no network.
+so a picture is what its source holds and not only what its digest here says. One the forge
+gave no answer about, or answered that it was too busy or broken to, is asked for again
+after each of `WAITS_S`, and refused only once it is still unread. The rest needs no network.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ import hashlib
 import pathlib
 import re
 import struct
+import time
 import tomllib
 import urllib.error
 import urllib.parse
@@ -52,6 +55,10 @@ MOST_BYTES = 128 * 1024
 #: Where a file of a repository on the forge is served as it is at a commit.
 RAW = "https://raw.githubusercontent.com/"
 TIMEOUT_S = 20
+#: How long is waited before each further round of asking for what is still unread.
+WAITS_S = (5, 20, 60)
+#: The status saying too much was asked, and the first of those saying the forge failed.
+TOO_MANY, FAILED = 429, 500
 SOURCE_FIELDS = ("id", "origin", "commit", "license", "text")
 PICTURE_FIELDS = ("file", "source", "path", "sha256")
 DRAWN_FIELDS = ("file", "from", "sha256")
@@ -208,18 +215,43 @@ def address(source: dict, path: str) -> str:
     return f"{RAW}{source['origin'].removeprefix(parts.FORGE)}/{source['commit']}/{urllib.parse.quote(path)}"
 
 
-def copied_problems(directory: pathlib.Path, fetch: Fetch = fetched) -> list[str]:
+def passing(unread: OSError) -> bool:
+    """Whether what kept a file from being read may be gone when it is asked for again."""
+    return not isinstance(unread, urllib.error.HTTPError) or unread.code == TOO_MANY or unread.code >= FAILED
+
+
+def answers(urls: list[str], fetch: Fetch, wait: Callable[[float], None]) -> dict[str, bytes | OSError]:
+    """What each of `urls` holds, or what last kept it from being read."""
+    found: dict[str, bytes | OSError] = {}
+    asking = urls
+    for waited in (0, *WAITS_S):
+        if waited:
+            wait(waited)
+        for url in asking:
+            try:
+                found[url] = fetch(url)
+            except OSError as unread:
+                found[url] = unread
+        asking = [url for url in asking if isinstance(found[url], OSError) and passing(found[url])]
+        if not asking:
+            break
+    return found
+
+
+def copied_problems(directory: pathlib.Path, fetch: Fetch = fetched,
+                    wait: Callable[[float], None] = time.sleep) -> list[str]:
     """Each picture held here that is not, byte for byte, the file its source holds at its commit."""
     held, said = read(directory)
     if held is None:
         return said
     sources = {row["id"]: row for row in held["source"]}
+    urls = {row["file"]: address(sources[row["source"]], row["path"]) for row in held["picture"]}
+    found = answers(sorted(set(urls.values())), fetch, wait)
     for row in held["picture"]:
         ours = directory / row["file"]
-        try:
-            theirs = fetch(address(sources[row["source"]], row["path"]))
-        except OSError as unread:
-            said.append(f"{row['file']} cannot be read at its source: {unread}")
+        theirs = found[urls[row["file"]]]
+        if isinstance(theirs, OSError):
+            said.append(f"{row['file']} cannot be read at its source: {theirs}")
             continue
         if ours.is_symlink() or not ours.is_file() or ours.read_bytes() != theirs:
             said.append(f"{row['file']} is not what {row['source']} holds at {row['path']}")
