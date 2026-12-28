@@ -56,8 +56,9 @@ env:
   ADAPTER_PIN_BRANCH: release/adapter-pin
   IMAGE_PIN_BRANCH: release/image-pin
   # How long a run keeps building again after losing the race, and the bounds of
-  # the random wait between its tries, in seconds.
-  RETRY_FOR_S: 2400
+  # the random wait between its tries, in seconds. The App's token is minted once and
+  # lives an hour, so this and one more try, and the job's own limit, end before it does.
+  RETRY_FOR_S: 3000
   RETRY_WAIT_MIN_S: 5
   RETRY_WAIT_SPREAD_S: 25
 
@@ -67,7 +68,7 @@ jobs:
       github.ref == 'refs/heads/main'
       && endsWith(github.actor, '[bot]') && endsWith(github.triggering_actor, '[bot]')
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 55
     outputs:
       branch: ${{ env.BRANCH }}
       head: ${{ steps.said.outputs.head }}
