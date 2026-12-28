@@ -5,11 +5,13 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import http.client
 import http.server
 import pathlib
 import struct
 import tempfile
 import threading
+import urllib.error
 from collections.abc import Iterator
 
 import icons
@@ -58,7 +60,7 @@ def plugin(name: str, **wiring: object) -> dict[str, dict]:
 
 
 def said(text: str | None = None, files: dict[str, bytes] | None = None, pinned: dict | None = None,
-         link: str | None = None, fetch: icons.Fetch | None = None) -> str:
+         link: str | None = None, fetch: icons.Fetch | None = None, waits: list[float] | None = None) -> str:
     """What is said of a directory of pictures that holds, but for what is given."""
     laid = {"generic.png": OURS, "generic.svg": b"<svg/>", "licences/x.txt": b"MIT", "app.png": THEIRS,
             "icons.toml": (index() if text is None else text).encode(), **(files or {})}
@@ -71,12 +73,28 @@ def said(text: str | None = None, files: dict[str, bytes] | None = None, pinned:
             (root / link).unlink(missing_ok=True)
             (root / link).symlink_to(root / "generic.png")
         if fetch:
-            return "\n".join(icons.copied_problems(root, fetch))
+            return "\n".join(icons.copied_problems(root, fetch, (waits if waits is not None else []).append))
         return "\n".join(icons.problems(root, pinned or {}))
 
 
 def unanswered(_url: str) -> bytes:
     raise OSError("nobody there")
+
+
+def asked_of(*replies: bytes | OSError | int) -> tuple[str, int, list[float]]:
+    """What is said of a picture whose source gives each of `replies` in turn, a number being
+    the status it refuses with, how often it was asked, and each wait before it was asked again."""
+    left, waits = list(replies), []
+
+    def fetch(url: str) -> bytes:
+        reply = left.pop(0)
+        if isinstance(reply, int):
+            raise urllib.error.HTTPError(url, reply, "no", http.client.HTTPMessage(), None)
+        if isinstance(reply, OSError):
+            raise reply
+        return reply
+
+    return said(fetch=fetch, waits=waits), len(replies) - len(left), waits
 
 
 class Redirecting(http.server.BaseHTTPRequestHandler):
@@ -190,5 +208,12 @@ def cases() -> list[Case]:
          said(index(path="png/my app.png"), fetch=lambda url: spaced.append(url) or THEIRS) == ""
          and spaced == [f"https://raw.githubusercontent.com/x/y/{COMMIT}/png/my%20app.png"]),
         ("a source that does not answer refused", True, "nobody there" in said(fetch=unanswered)),
+        ("a picture is asked for again where its source is too busy, broken or gone quiet", True,
+         [asked_of(reply, THEIRS) for reply in (429, 503, OSError("nobody there"))] == [("", 2, [icons.WAITS_S[0]])] * 3),
+        ("a picture still unread after every wait refused", True,
+         asked_of(*[503] * 9) == ("app.png cannot be read at its source: HTTP Error 503: no", 4, [*icons.WAITS_S])),
+        ("a picture its source says it does not have is not asked for again", True,
+         asked_of(404, THEIRS)[1:] == (1, [])),
+        ("a picture that is not its source's is not asked for again", True, asked_of(OURS, THEIRS)[1:] == (1, [])),
         ("a source that redirects refused, and the redirect not followed", True, "no redirect is followed" in followed()),
     ]
