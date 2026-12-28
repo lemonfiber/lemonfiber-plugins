@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/8ba9849a19d2393f73ee16cd3aced74fac1dcff5/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e1984960901177fa0cc53bf6b5e9bb4b9f10b3f9/contract/plugin-manifest.schema.json
 # Uptime Kuma, as a lemonfiber plugin.
 #
 # Contract: https://github.com/lemonfiber/spec/blob/main/20-architecture/contracts/plugin-manifest.md
@@ -41,8 +41,12 @@ bind   = "loopback"
 # below pins that property so this line cannot quietly go blind.
 health = { kind = "http", path = "/api/entry-page", timeout_s = 90 }
 criticality = "enhancing"
-reaches     = "whatever it is told to watch"
-asks_for    = "Checks each address, port and name it is told to watch, and records each job's check-in."
+# While it is recorded, uptime.kuma.pet, where it asks for its newest version as it
+# starts, is answered by a stand-in holding that answer (ARCH-R947, ARCH-R950).
+stand_ins   = { "uptime.kuma.pet" = "stand-ins/uptime.kuma.pet.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
+reaches     = "whatever it is told to watch, and uptime.kuma.pet for its newest version"
+asks_for    = "Checks each address, port and name it is told to watch, and records each job's check-in. Asks uptime.kuma.pet which version is newest as it starts and every two days, unless you turn that off in its own settings."
 
 # It watches endpoints. It reads no library, so the data root is not mounted and
 # it declares no media type.
@@ -87,8 +91,8 @@ UPTIME_KUMA_DB_TYPE = "sqlite"
 id          = "uptime-kuma-adapter"
 name        = "Uptime Kuma adapter"
 image       = "ghcr.io/lemonfiber-plugins/uptime-kuma"
-digest      = "sha256:4e6376ebfa3217877412179b12a6e8000b12eaeca7c500d62417b9eadf75e9d6"
-tag         = "main-f77c5b14c39f"
+digest      = "sha256:6c12c1e144b832ca481e98fcf17df8f5d9fb755b2f852745c92d2a6ce75fccb3"
+tag         = "main-2bb14bad47ab"
 criticality = "enhancing"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's owner.claim and status.watch contracts in front of Uptime Kuma, beside it: it sets Uptime Kuma up and signs in as the administrator lemonfiber minted for it, reads its monitors, makes, updates and removes the ones lemonfiber provisions, and checks a job in at its heartbeat."

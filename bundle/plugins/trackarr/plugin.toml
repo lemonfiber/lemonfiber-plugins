@@ -69,8 +69,8 @@ hosts    = [{ host = "api.pixhost.to", read_from = ["server/utils/pixhost.ts:8"]
 id          = "trackarr-tracker"
 name        = "Trackarr tracker"
 image       = "ghcr.io/lemonfiber-plugins/trackarr/trackarr-tracker"
-digest      = "sha256:e22aa6184cb0f2adec5e43f2687ac4953e38608b693f47ada47012cac0643a38"
-tag         = "v1.6.2-e04e72ee7194"
+digest      = "sha256:28cdabf247050bc9132a14a4375402f6defb0f129e38723dfe7c839d111e23fb"
+tag         = "v1.6.2-958b6a80a967"
 port        = 6969
 listens     = 8080
 bind        = "lan"
@@ -138,8 +138,8 @@ health      = { kind = "command", run = ["valkey-cli", "ping"] }
 id          = "trackarr-adapter"
 name        = "Trackarr adapter"
 image       = "ghcr.io/lemonfiber-plugins/trackarr"
-digest      = "sha256:2c133c2f2a6d8fdda9658db8526f7a84e45273fb435d53771333aadd2fa9e428"
-tag         = "main-204a171be7be"
+digest      = "sha256:b29f021bddeb7e994adc80aaf00319185574a931e9ea27a29495569c154e3970"
+tag         = "main-958b6a80a967"
 criticality = "enhancing"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's owner.claim and indexer.source contracts in front of Trackarr, beside it: it registers Trackarr's first account, the administrator lemonfiber, while Trackarr holds none, signs in as it, and hands Trackarr's Torznab API on with that administrator's key. The key also uploads torrents as the administrator, past Trackarr's moderation, and it goes nowhere but the stack's own network. It keeps the mark Trackarr sets on a browser that signed in, in its own configuration."

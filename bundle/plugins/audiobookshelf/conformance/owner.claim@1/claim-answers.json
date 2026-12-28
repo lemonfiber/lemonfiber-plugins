@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/advplyr/audiobookshelf@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3",
+  "recorded_from": "ghcr.io/advplyr/audiobookshelf@sha256:2a75a62a6f03133ec03a9464f925269fb97c9ccc2d044a469641d79297cf10ed",
   "note": "The first claim of a fresh Audiobookshelf: its first run makes the minted root, so the part is ours at once.",
   "request": {"method": "POST", "path": "/lemonfiber/owner.claim/v1/claim", "accept": "application/json"},
   "response": {

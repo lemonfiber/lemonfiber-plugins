@@ -1,0 +1,8 @@
+{
+  "recorded_from": "ghcr.io/navidrome/navidrome@sha256:3df0fca81d2b81d3ccff31ab654dff091f87925aaf88ff1724fc4a6baed2e04f",
+  "note": "Its metrics, asked for presenting nothing, on an instance given a password for them. A refusal is the pass: they are answered on the port the household reaches Navidrome at.",
+  "request": {"method": "GET", "path": "/metrics"},
+  "response": {
+    "status": 401
+  }
+}

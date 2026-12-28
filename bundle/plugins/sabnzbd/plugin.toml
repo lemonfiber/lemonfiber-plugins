@@ -32,15 +32,15 @@ replaces    = "sabnzbd"
 [[service]]
 id          = "sabnzbd-adapter"
 name        = "SABnzbd adapter"
-image       = "ghcr.io/lemonfiber/sabnzbd-adapter"
-digest      = "sha256:764af29939619cb095755ae8f890a2f17af78022473548b3b26423571df907a8"
-tag         = "0.19.2"
+image       = "ghcr.io/lemonfiber-plugins/sabnzbd"
+digest      = "sha256:56080ab95aaac152aff4c195c3beedbeb0c74c81fc92baa1ee298e1cec05b8b9"
+tag         = "main-9fcba5712f80"
 criticality = "core"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's download.usenet contract by calling SABnzbd, beside it, with the key lemonfiber minted for it."
 config_path = "/config"
 listens     = 8080
-speaks      = ["download.usenet@1"]
+speaks      = ["download.usenet@1.1"]
 fronts      = "sabnzbd"
 provides    = ["download.usenet"]
 upstream    = { api_key = { secret = "upstream-key" } }

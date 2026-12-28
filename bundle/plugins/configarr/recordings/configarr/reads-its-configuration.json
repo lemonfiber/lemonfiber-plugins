@@ -1,8 +1,8 @@
 {
-  "recorded_from": "ghcr.io/raydak-labs/configarr@sha256:7dcce2a8517f4f9424ce7e198cfd9e3e3779ce499127b8f56668b00f885b9120",
+  "recorded_from": "ghcr.io/raydak-labs/configarr@sha256:e7dcbeaff38558c27da0f7544609912a75e7ec56cb8cbf32cb14f115d5cf0b27",
   "note": "The pinned program, started in the container lemonfiber makes for the service, as the operator's user under its posture with no network, with the starting files and the environment the manifest gives it, reads config.yml and secrets.yml, resolves each !secret and holds the whole to its schema strictly before it turns to the guides; reaching the guides' checkout, which fails for want of a network, is what says the configuration was read and found valid. Only the release line and that step are kept.",
   "run": {
     "args": ["sh", "-c", "node index.js 2>&1 | grep -o -e 'Configarr Version: v[0-9.]*' -e 'Checking Recyclarr repo'"]
   },
-  "result": {"exit": 0, "stdout_starts_with": "Configarr Version: v1.41.1\nChecking Recyclarr repo\n"}
+  "result": {"exit": 0, "stdout_starts_with": "Configarr Version: v1.44.2\nChecking Recyclarr repo\n"}
 }

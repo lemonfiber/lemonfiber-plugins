@@ -1,5 +1,5 @@
 {
-  "recorded_from": "lscr.io/linuxserver/radarr@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994",
+  "recorded_from": "lscr.io/linuxserver/radarr@sha256:70ac2568d013c5dbdd19c4d44096aa21bf6bd4f72df1c0acbb5a032074b3ca3d",
   "note": "The quality profiles a fresh Radarr holds.",
   "request": {"method": "POST", "path": "/lemonfiber/library.curate/v1/quality_profiles", "accept": "application/json"},
   "response": {

@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/vavallee/bindery@sha256:6f07142bec247e27bcbfb764e3f10068f13ba80a879791e3119550e062fd247a",
+  "note": "Bindery is claimed with the administrator lemonfiber minted rather than an account at an outside service, so this is unsupported.",
+  "request": {"method": "POST", "path": "/lemonfiber/owner.claim/v1/opt_out", "accept": "application/json"},
+  "response": {
+    "status": 500,
+    "headers": {"content-type": "application/problem+json"},
+    "json": {"detail": "Bindery is claimed with the administrator lemonfiber minted, which no outside service names", "type": "unsupported"}
+  }
+}

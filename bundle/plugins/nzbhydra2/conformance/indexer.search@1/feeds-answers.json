@@ -1,0 +1,10 @@
+{
+  "recorded_from": "lscr.io/linuxserver/nzbhydra2@sha256:3cdcea6fc97861bb30ef2551884f1c371e08a884c2f75230c7a3a2e14c5f0516",
+  "note": "This adapter does not read the feeds of the indexers NZBHydra2 searches: answered unsupported, and nothing was asked of NZBHydra2.",
+  "request": {"method": "POST", "path": "/lemonfiber/indexer.search/v1/feeds", "accept": "application/json"},
+  "response": {
+    "status": 500,
+    "headers": {"content-type": "application/problem+json"},
+    "json": {"detail": "the feeds of the indexers NZBHydra2 searches are not read by this adapter", "type": "unsupported"}
+  }
+}

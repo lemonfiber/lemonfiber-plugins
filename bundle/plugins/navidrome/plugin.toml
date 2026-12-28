@@ -34,13 +34,15 @@ replaces    = "navidrome"
 ND_MUSICFOLDER             = "/data/media/music"
 ND_DATAFOLDER              = "/config"
 ND_ENABLEINSIGHTSCOLLECTOR = "false"
+ND_PROMETHEUS_ENABLED      = "true"
+ND_PROMETHEUS_PASSWORD     = { secret = "metrics-password" }
 
 [[service]]
 id          = "navidrome-adapter"
 name        = "Navidrome adapter"
 image       = "ghcr.io/lemonfiber-plugins/navidrome"
-digest      = "sha256:d188d7fbe605978c1aa3d042695a96fb5a36e4b9ebe52de16279e4d8c7db8df7"
-tag         = "main-c0f162a1b033"
+digest      = "sha256:5f31c74686e73a7aa003775be455351da5b6f99abc43a722886cc87685c55383"
+tag         = "main-0a85c36671c7"
 criticality = "enhancing"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's owner.claim and media.serve contracts by calling Navidrome, beside it, as the administrator lemonfiber minted for it."
@@ -50,7 +52,8 @@ speaks      = ["owner.claim@1", "media.serve@1"]
 fronts      = "navidrome"
 provides    = ["media.serve"]
 media_types = ["music"]
-upstream    = { username = { secret = "admin-username" }, password = { secret = "admin-password" } }
+upstream    = { username = { secret = "admin-username" }, password = { secret = "admin-password" }, metrics_password = { secret = "metrics-password" } }
+metrics     = { port = 8080, path = "/metrics", series = ["db_model_totals", "media_scan_last", "media_scans"] }
 
 [[secret]]
 id     = "admin-username"
@@ -63,6 +66,25 @@ id     = "admin-password"
 of     = "navidrome"
 minted = true
 why    = "The password of the administrator Navidrome's first run makes, which the adapter in front of it signs in with"
+
+[[secret]]
+id     = "metrics-password"
+of     = "navidrome"
+minted = true
+why    = "The password Navidrome answers its metrics to, on the port the household reaches it at, which the adapter in front of it asks for them with"
+
+[[proof]]
+id      = "navidrome.metrics-guarded"
+service = "navidrome"
+title   = "Navidrome shows its metrics to nobody presenting nothing"
+fixture = "recordings/navidrome/metrics-guarded.json"
+why     = """
+Navidrome answers its metrics on the port the household reaches it at. Only the
+adapter asks for them, with the password lemonfiber minted, and passes on what the
+library holds and when it was scanned.
+"""
+request = { method = "GET", path = "/metrics" }
+expect  = { status = 401 }
 
 [[proof]]
 id      = "navidrome.guarded"

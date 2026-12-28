@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/vavallee/bindery@sha256:6f07142bec247e27bcbfb764e3f10068f13ba80a879791e3119550e062fd247a",
+  "note": "Bindery holds no custom formats, so this is unsupported.",
+  "request": {"method": "POST", "path": "/lemonfiber/library.curate/v1/matched", "accept": "application/json"},
+  "response": {
+    "status": 500,
+    "headers": {"content-type": "application/problem+json"},
+    "json": {"detail": "Bindery holds no custom formats", "type": "unsupported"}
+  }
+}

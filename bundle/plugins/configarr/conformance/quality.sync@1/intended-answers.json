@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/raydak-labs/configarr@sha256:7dcce2a8517f4f9424ce7e198cfd9e3e3779ce499127b8f56668b00f885b9120",
+  "recorded_from": "ghcr.io/raydak-labs/configarr@sha256:e7dcbeaff38558c27da0f7544609912a75e7ec56cb8cbf32cb14f115d5cf0b27",
   "note": "The Balanced television preset asked over Configarr's starting files with the guides its clone held at 1a8f42d7 laid over them from recordings/configarr/files: the 37 custom formats, the WEB-1080p profile with minimum 0 and cutoff 10000, and every score it gives, are what Configarr 1.40.0 synced into a fresh Sonarr from those guides (fixtures/configarr-1.40.0/synced/72dae194fc92bf828f32cde7744e51a1.json); no report is there, so it never ran.",
   "request": {"method": "POST", "path": "/lemonfiber/quality.sync/v1/intended", "accept": "application/json"},
   "response": {

@@ -14,14 +14,16 @@ forms       = ["books", "auto", "full"]
 id          = "bindery"
 name        = "Bindery"
 image       = "ghcr.io/vavallee/bindery"
-digest      = "sha256:3ba46ddae8d66123539761104adc82763ddff70d3c1d934e5f107af287ce04ec"
-tag         = "v1.55.0"
+digest      = "sha256:6f07142bec247e27bcbfb764e3f10068f13ba80a879791e3119550e062fd247a"
+tag         = "v1.57.0"
 port        = 8787
 bind        = "loopback"
 listens     = 8787
 health      = { kind = "http", path = "/", timeout_s = 90 }
 criticality = "core"
 memory_mib  = 150
+stand_ins   = { "openlibrary.org" = "stand-ins/openlibrary.org.json", "services.dnb.de" = "stand-ins/services.dnb.de.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
 reaches     = "book and audiobook metadata providers"
 asks_for    = "Reads author, title and cover information for the books it watches for."
 takes_data  = true
@@ -30,17 +32,18 @@ media_types = ["books"]
 replaces    = "bindery"
 
 [service.env]
-BINDERY_LIBRARY_DIR   = "/data/media/books"
-BINDERY_AUDIOBOOK_DIR = "/data/media/audiobooks"
-BINDERY_DOWNLOAD_DIR  = "/data/downloads"
-BINDERY_API_KEY       = { secret = "api-key" }
+BINDERY_LIBRARY_DIR        = "/data/media/books"
+BINDERY_AUDIOBOOK_DIR      = "/data/media/audiobooks"
+BINDERY_DOWNLOAD_DIR       = "/data/downloads"
+BINDERY_API_KEY            = { secret = "api-key" }
+BINDERY_TELEMETRY_DISABLED = "true"
 
 [[service]]
 id          = "bindery-adapter"
 name        = "Bindery adapter"
-image       = "ghcr.io/lemonfiber/bindery-adapter"
-digest      = "sha256:211fdeb742d342fbc210077d5a49b6e668e8d144d2c65127b8ef42508ccade9d"
-tag         = "0.19.2"
+image       = "ghcr.io/lemonfiber-plugins/bindery"
+digest      = "sha256:56f1862697b541290a801d5d8fef75625b81363f96fbb3aa5454b26a7e77cb30"
+tag         = "main-9f4edc4a87b5"
 criticality = "core"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's owner.claim, indexer.pull, library.curate and books.curate contracts by calling Bindery, beside it, with the key and the administrator lemonfiber minted for it."

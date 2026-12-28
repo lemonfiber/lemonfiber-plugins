@@ -14,14 +14,16 @@ forms       = ["music", "auto", "full"]
 id          = "lidarr"
 name        = "Lidarr"
 image       = "lscr.io/linuxserver/lidarr"
-digest      = "sha256:d5d36bde027db0f0a220998405133b91f2e0bb72126a581677457c05a251d6e4"
-tag         = "3.1.6.5079-ls52"
+digest      = "sha256:a41dc107e2ef71a8f6dd4dffb0e3d996dbdf1861203198f59b8a522953d1e77d"
+tag         = "3.1.6.5079-ls54"
 port        = 8686
 bind        = "loopback"
 listens     = 8686
 health      = { kind = "http", path = "/ping", timeout_s = 90 }
 criticality = "core"
 memory_mib  = 300
+stand_ins   = { "api.lidarr.audio" = "stand-ins/api.lidarr.audio.json", "lidarr.servarr.com" = "stand-ins/lidarr.servarr.com.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
 reaches     = "music metadata providers"
 asks_for    = "Reads artist, album and track information for the music in your library."
 takes_data  = true
@@ -32,22 +34,22 @@ replaces    = "lidarr"
 
 [service.env]
 LIDARR__AUTH__APIKEY = { secret = "upstream-key" }
+LIDARR__LOG__ANALYTICSENABLED = "False"
 
 [[service]]
 id          = "lidarr-adapter"
 name        = "Lidarr adapter"
-image       = "ghcr.io/lemonfiber/lidarr-adapter"
-digest      = "sha256:07e4b61872aced14a0a7a7eb6c700d56a71e02cb4c94316a40c3b753a4a4b1a3"
-tag         = "0.19.2"
+image       = "ghcr.io/lemonfiber-plugins/lidarr"
+digest      = "sha256:e7af686da30d5c18e80b1764185bb3819e1c758802348ca849312eb9de120997"
+tag         = "main-2a8109f88751"
 criticality = "core"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's indexer.pull, library.curate and music.curate contracts by calling Lidarr, beside it, with the key lemonfiber minted for it."
 config_path = "/config"
 listens     = 8080
-speaks      = ["indexer.pull@1", "library.curate@1", "music.curate@1"]
+speaks      = ["indexer.pull@1.1", "library.curate@1.11", "music.curate@1.2"]
 fronts      = "lidarr"
 provides    = ["library.curate", "music.curate"]
-outside     = { "music.curate@1/lookup-answers" = "api.lidarr.audio" }
 upstream    = { api_key = { secret = "upstream-key" } }
 
 [[secret]]

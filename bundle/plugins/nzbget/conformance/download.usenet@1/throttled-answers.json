@@ -1,5 +1,5 @@
 {
-  "recorded_from": "lscr.io/linuxserver/nzbget@sha256:4257ff027ce8974cca69a5d8dc7fb562a54c041953b133537569b025b83fd250",
+  "recorded_from": "lscr.io/linuxserver/nzbget@sha256:e9e77ee1f651ed67d1b05dac6dbbac0e07ef59d0fde0a18b82f11ca5475bcd47",
   "note": "The rates a fresh NZBGet is held to: none, no upload to hold, and no schedule.",
   "request": {"method": "POST", "path": "/lemonfiber/download.usenet/v1/throttled", "accept": "application/json"},
   "response": {

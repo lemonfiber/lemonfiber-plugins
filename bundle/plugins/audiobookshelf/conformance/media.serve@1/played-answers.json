@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/advplyr/audiobookshelf@sha256:2a75a62a6f03133ec03a9464f925269fb97c9ccc2d044a469641d79297cf10ed",
+  "note": "Audiobookshelf's listening sessions and the plays it keeps are not read by this adapter, so this is unsupported.",
+  "request": {"method": "POST", "path": "/lemonfiber/media.serve/v1/played", "accept": "application/json"},
+  "response": {
+    "status": 500,
+    "headers": {"content-type": "application/problem+json"},
+    "json": {"detail": "Audiobookshelf's listening sessions and the plays it keeps are not read by this adapter", "type": "unsupported"}
+  }
+}

@@ -14,16 +14,23 @@ forms       = ["dl", "hunt", "tv", "movies", "music", "books", "auto", "full"]
 id          = "transmission"
 name        = "Transmission"
 image       = "lscr.io/linuxserver/transmission"
-digest      = "sha256:3a8ecd4ebbc9ec657ccddba674a067db20eb28a25d61146698580d724599c7cb"
-tag         = "4.1.4-r0-ls371"
+digest      = "sha256:4b6f09cc5c6664182f957b8fa2096e80e56f53cc9fde2da6ea2ea10a848fd582"
+tag         = "4.1.5-r0-ls377"
 port        = 9091
 bind        = "loopback"
 listens     = 9091
 health      = { kind = "http", path = "/transmission/web/", timeout_s = 60 }
 criticality = "core"
 memory_mib  = 200
-reaches     = "trackers and peers, through the tunnel"
-asks_for    = "Announces to a torrent's trackers and exchanges data with peers, which is what a torrent client is; all of it inside gluetun's network, so it stops when the tunnel does."
+# While it is recorded, it starts over settings that turn off its peer discovery, the DHT
+# and local, which no recording may reach (ARCH-R957), and ip4.transmissionbt.com, where it
+# asks for its own address, is answered by a stand-in that holds no answer (ARCH-R947). An
+# install starts it over the settings it ships.
+recorded_replacements = { "settings.json" = "recording/transmission/settings.json" }
+stand_ins   = { "ip4.transmissionbt.com" = "stand-ins/ip4.transmissionbt.com.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
+reaches     = "trackers and peers, and transmissionbt.com for where to find peers and for its own address, all through the tunnel"
+asks_for    = "Announces to a torrent's trackers and exchanges data with peers, which is what a torrent client is; asks dht.transmissionbt.com for the first peers of its DHT, and ip4.transmissionbt.com for its own address; all of it inside gluetun's network, so it stops when the tunnel does."
 takes_data  = true
 user_mode   = "puid-env"
 network     = { via = "network.egress-guard" }
@@ -36,9 +43,9 @@ FILE__PASS = "/config/rpc-password"
 [[service]]
 id          = "transmission-adapter"
 name        = "Transmission adapter"
-image       = "ghcr.io/lemonfiber/transmission-adapter"
-digest      = "sha256:e17cde3fe3511601cdc3789bc29af2f715c9466e8b1208e6b08455423ad1513c"
-tag         = "0.19.2"
+image       = "ghcr.io/lemonfiber-plugins/transmission"
+digest      = "sha256:2088e0690e113d9b23ad60f4d817fcca6d6866f188a24669416d9255babcbaba"
+tag         = "main-ecb10324ee6a"
 criticality = "core"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's download.torrent contract by calling Transmission, beside it, with the account lemonfiber minted for it."

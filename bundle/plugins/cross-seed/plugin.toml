@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/2401851c2b316e057f630d4964012edb0bf08c60/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e1984960901177fa0cc53bf6b5e9bb4b9f10b3f9/contract/plugin-manifest.schema.json
 # cross-seed, which the bundle offers and does not ship. The adapter this repository
 # builds speaks lemonfiber's torrent.crossseed contract in front of it: it reads
 # cross-seed's record read-only, asks its API with the key lemonfiber minted, and hears
@@ -60,8 +60,8 @@ network     = { internal = true }
 id            = "cross-seed-adapter"
 name          = "cross-seed adapter"
 image         = "ghcr.io/lemonfiber-plugins/cross-seed"
-digest        = "sha256:1c8d1145000d28ce53829b8538419fe32881ed2cf7ba87f36f1a00acbb1fdf8b"
-tag           = "main-6808188f0a7b"
+digest        = "sha256:c973cf4e22a7e8cd5dbfb12ec7891b5c6d5212c8c3e76c0fa0e7bff578bafb93"
+tag           = "main-1a6b37f888ae"
 criticality   = "enhancing"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's torrent.crossseed contract in front of cross-seed, beside it: it writes the torrent client and the indexers lemonfiber hands it into cross-seed's configuration, asks cross-seed over its API with the key lemonfiber minted, reads cross-seed's record read-only, and hears what cross-seed does with each match from the results it posts."

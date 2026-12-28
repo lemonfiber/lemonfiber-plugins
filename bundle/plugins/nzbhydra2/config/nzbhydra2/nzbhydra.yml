@@ -313,7 +313,7 @@ main:
   dereferer: null
   host: "0.0.0.0"
   indexerSelectionAsCheckboxes: false
-  instanceCounterDownloaded: false
+  instanceCounterDownloaded: true
   keepHistory: true
   keepHistoryForWeeks: null
   keepStatsForWeeks: null
@@ -348,7 +348,7 @@ main:
   sslKeyStorePassword: null
   startupBrowser: true
   theme: "grey"
-  updateCheckEnabled: true
+  updateCheckEnabled: false
   updateAutomatically: false
   updateToPrereleases: false
   urlBase: "/"

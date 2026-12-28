@@ -28,9 +28,9 @@ schedule    = { setting = "recyclarr:schedule", default = "@daily" }
 [[service]]
 id            = "recyclarr-adapter"
 name          = "Recyclarr adapter"
-image         = "ghcr.io/lemonfiber/recyclarr-adapter"
-digest        = "sha256:f3ebfc45a9e3cbd9dec93949fb1c341434d0f9e1eda62449075d781af67e1c8a"
-tag           = "0.19.2"
+image         = "ghcr.io/lemonfiber-plugins/recyclarr"
+digest        = "sha256:51f4e881dbd4715acb063ca5dba29f622e5328b985758911bc99d33c9c710322"
+tag           = "main-1b1e2aee62cc"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's quality.sync contract by writing the preset and curator lemonfiber hands it into the configuration Recyclarr, beside it, reads, each curator's key into the secrets file beside it."
