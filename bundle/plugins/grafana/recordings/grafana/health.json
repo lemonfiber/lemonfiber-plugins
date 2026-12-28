@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/lemonfiber/grafana@sha256:ee87a7e95792cd57184df591b65e4e75f6c471f3d65c99e99def536ca70f917a",
+  "note": "Grafana's health, asked of a fresh instance from the pinned image after its first start: its database answering and its release, 13.4.0, so the image started, ran its migrations and carries the Grafana release it is built on.",
+  "request": {"method": "GET", "path": "/api/health"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json; charset=UTF-8"},
+    "json": {"commit": "e360c799eda31299e1a21c9c4054af28750ded35", "database": "ok", "version": "13.4.0"}
+  }
+}
