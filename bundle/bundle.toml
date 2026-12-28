@@ -381,9 +381,9 @@ repository = "https://github.com/lemonfiber/lemonfiber-decline"
 [[plugin]]
 id           = "door"
 origin       = "https://github.com/lemonfiber-plugins/door"
-revision     = "e8c3993f82d96219b1e9ff2552962685283e5cc8"
-manifest     = "sha256:379f4376e715145e1d56b8e00174f380ae5bf27ec58a8f5e72d33b2af5615047"
-tree         = "sha256:ba1b0fa5d8f55a55afb974223d8e0ea00665cef9bbdef36dec75f3e400f6af65"
+revision     = "91a3395a80ccde5f2f52508e40dd91dd900b569d"
+manifest     = "sha256:0fa1f37b6f1c13dc8b97648b5c3554e60df8d1b0fc83f326d482e8f45f99f12d"
+tree         = "sha256:baa610ad305e8bbe96cd97ca3be627311cba3b7cba724c9e97ae9e7c255ef4b6"
 fills        = ["stream.guard"]
 stage        = "installed"
 profile      = "media"
@@ -392,7 +392,7 @@ last_release = "2026-10-03"
 [[plugin.key]]
 service    = "door"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@d5edfb9b4e961857c8e2b9212413907ad086aba6"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@549347f39082c19da8c2b44c49a35f735aeb0b89"
 repository = "https://github.com/lemonfiber/lemonfiber-door"
 
 [[plugin]]
@@ -841,11 +841,11 @@ repository = "https://github.com/lemonfiber/plugin-medusa"
 [[offered]]
 id           = "ntfy"
 origin       = "https://github.com/lemonfiber-plugins/ntfy"
-revision     = "c8d0755e35fb46c71649597f0235100d405b3dd7"
-manifest     = "sha256:737dbe336548146634865be375261f94c8609ca084d1ad0802824298809b1519"
-tree         = "sha256:5b0f7727359782c1f52dff13d3d3951cc1ebc8f7b63bdb458699b066af2daa7b"
+revision     = "8b62df43038d4afb8fd670c6e1a8a1adb10b4cb8"
+manifest     = "sha256:b6bbc24a470520bb80924a48eb382a33c05e81f2fe30e4c66e6af2e211f47196"
+tree         = "sha256:06c488c8914c33597ad188bdf2902fc86de18583255fcd00129eb07813a76c47"
 profile      = "notify"
-last_release = "2026-11-04"
+last_release = "2026-12-22"
 
 [[offered]]
 id           = "nzbget"

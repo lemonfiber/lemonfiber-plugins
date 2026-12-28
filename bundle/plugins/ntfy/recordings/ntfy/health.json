@@ -1,5 +1,5 @@
 {
-  "recorded_from": "docker.io/binwiederhier/ntfy@sha256:1875ddcf815c8a3c981d6d78c67a93452d0abba79b1ab9520b1f5f5238902bd7",
+  "recorded_from": "docker.io/binwiederhier/ntfy@sha256:0d9454429e6ae94723076da75068319e9ad6a9a0d1a4cf73004ba9f21a48e16d",
   "note": "Its health check, asked for presenting nothing on a fresh server holding the starting configuration. An answer is the pass: healthy is what ntfy says once it serves. Taken with the stand-ins the manifest declares for NTFY_BASE_URL, never with an operator's value.",
   "request": {"method": "GET", "path": "/v1/health"},
   "response": {
