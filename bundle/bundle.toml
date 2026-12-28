@@ -766,9 +766,9 @@ repository = "https://github.com/lemonfiber-plugins/cross-seed"
 [[offered]]
 id           = "dashy"
 origin       = "https://github.com/lemonfiber-plugins/dashy"
-revision     = "ecf1287cafa6e053df7146ae7407dad5af4ac885"
-manifest     = "sha256:c3640d233e905b017cba64b3a9f65b5964966c768e9d1bc18a626b5d1dc5a2fd"
-tree         = "sha256:bb5bad0e2ef5bf4deb8cd0a6dae04ccfeb029fd79aba5f70382fc558c6a0b4ed"
+revision     = "cdfdd3289619193c85cf71cc94e4dbf015fcde81"
+manifest     = "sha256:906606ca5a35f380439d66c236177f8e018b63263c30ba7adcf791cfe8545e75"
+tree         = "sha256:cca2e94b7c8b2b6ffb1ee14defc8d9bf5f7a8253f14003c4424b534a36211317"
 profile      = "dash"
 last_release = "2026-11-16"
 
