@@ -1,0 +1,104 @@
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/20dd08267a75753ba909dbf210673da74a1ccf58/contract/plugin-manifest.schema.json
+# Grafana as the metrics renderer, which the bundle offers and does not ship. It runs
+# lemonfiber-grafana's image, Grafana with every setting that would reach off the machine
+# turned off in it (K1-R1, OPS-R93), held inside the stack so none could reach out either.
+# The adapter this repository builds speaks lemonfiber's metrics.render contract in front
+# of it, writing the dashboards and the datasource lemonfiber hands it as Grafana's own
+# read-only provisioning.
+#
+# Contract: https://github.com/lemonfiber/spec/blob/main/20-architecture/contracts/plugin-manifest.md
+
+schema_version = 1
+
+[plugin]
+id          = "grafana"
+name        = "Grafana"
+version     = "0.19.2"
+description = "Draws what your stack's services measure of themselves, on dashboards you can add your own to"
+without_it  = "The dashboards the web surface draws, and no others"
+upstream    = "https://github.com/grafana/grafana"
+license     = "AGPL-3.0-only"
+forms       = ["full"]
+
+[[service]]
+id          = "grafana"
+name        = "Grafana"
+image       = "ghcr.io/lemonfiber/grafana"
+digest      = "sha256:ee87a7e95792cd57184df591b65e4e75f6c471f3d65c99e99def536ca70f917a"
+tag         = "main-deb7b81e1862"
+built_on    = { image = "grafana/grafana", release = "13.4.0" }
+port        = 13000
+listens     = 3000
+bind        = "lan"
+# Measured on a warm machine with the image pulled: its first start runs every database
+# migration before it opens its listener, and answered in 72s.
+health      = { kind = "http", path = "/api/health", timeout_s = 150 }
+criticality = "enhancing"
+memory_mib  = 270
+reaches     = ""
+asks_for    = "Nothing beyond this machine. Its usage report, update checks, news feed, avatars, feedback links, external snapshots and the plugins it would install from grafana.com are turned off, and it is held inside the stack, so none of them would get out if one were turned on. The numbers it draws are kept by lemonfiber itself, on this machine and outside the stack, so installing it asks you to approve core@grafana: it may then ask lemonfiber for those numbers, with a key that opens nothing else. lemonfiber collects them, and answers Grafana, only while `lemonfiber hosting install metrics` keeps that running, so run it once."
+config_path = "/var/lib/grafana"
+user_mode   = "uid"
+network     = { internal = true }
+
+[service.env]
+GF_PATHS_PROVISIONING      = "/var/lib/grafana/provisioning"
+GF_SECURITY_ADMIN_PASSWORD = { secret = "admin-password" }
+GF_SECURITY_SECRET_KEY     = { secret = "secret-key" }
+
+[[service]]
+id            = "grafana-adapter"
+name          = "Grafana adapter"
+image         = "ghcr.io/lemonfiber-plugins/grafana"
+digest        = "sha256:56fce0548a4b3a713914fbacf509e6734f9fc0b4da700a2933416ad9661390f2"
+tag           = "main-1f21473146e0"
+criticality   = "enhancing"
+reaches       = ""
+asks_for      = "Nothing beyond this machine. It answers lemonfiber's metrics.render contract in front of Grafana, beside it: it writes the dashboards and the datasource lemonfiber hands it into Grafana's own directory, signs in to Grafana as its administrator to have it read them and to read back what it holds, and asks lemonfiber once for the certificate Grafana is to trust, which core@grafana covers too."
+config_path   = "/config"
+listens       = 8080
+speaks        = ["metrics.render@1"]
+provides      = ["metrics.render"]
+fronts        = "grafana"
+shares_config = "/grafana"
+posture       = "confined"
+upstream      = { password = { secret = "admin-password" } }
+
+[[secret]]
+id     = "admin-password"
+of     = "grafana"
+minted = true
+why    = "The password Grafana's administrator, admin, signs in with, so it never starts with the one every Grafana ships. The adapter in front of it signs in with it too"
+
+[[secret]]
+id     = "secret-key"
+of     = "grafana"
+minted = true
+why    = "What Grafana encrypts the credentials in its database with, the key it reads lemonfiber's metrics with among them, so they are not encrypted with the one every Grafana ships"
+
+[[proof]]
+id      = "grafana.health"
+service = "grafana"
+title   = "Grafana answers its health with its database and its release"
+fixture = "recordings/grafana/health.json"
+why     = """
+A port answering is not Grafana. Its health names its database as answering and
+the release it is, which says the pinned image started, ran its migrations and
+carries the Grafana release it is built on.
+"""
+request = { method = "GET", path = "/api/health" }
+expect  = { status = 200, json = { "/database" = "ok", "/version" = "13.4.0" } }
+
+[[proof]]
+id      = "grafana.guarded"
+service = "grafana"
+title   = "Grafana shows its organisation to nobody presenting nothing"
+fixture = "recordings/grafana/org-guarded.json"
+why     = """
+Grafana is reached on the household's network. Its dashboards draw what the
+household's services do, so a Grafana that answered a caller presenting
+nothing, as one with anonymous access on would, would show that to every
+device that can reach it.
+"""
+request = { method = "GET", path = "/api/org" }
+expect  = { status = 401 }

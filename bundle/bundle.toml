@@ -804,6 +804,27 @@ subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-relea
 repository = "https://github.com/lemonfiber-plugins/gatus"
 
 [[offered]]
+id           = "grafana"
+origin       = "https://github.com/lemonfiber-plugins/grafana"
+revision     = "de7ec9d37fa4029311fd2bf2bb743fd54110bbcb"
+manifest     = "sha256:e65c7cd68f008628fd90e81c3ddfe77b2ab133221266739dd6164bd56850ea34"
+tree         = "sha256:64384de222f4a87e2a099f48e5560bfdc9a008d6e19347e7d6884d58ecb31745"
+profile      = "dash"
+last_release = "2026-12-08"
+
+[[offered.key]]
+service    = "grafana"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@c406d3736e1c4035187c3d5e26607f939a726c38"
+repository = "https://github.com/lemonfiber/lemonfiber-grafana"
+
+[[offered.key]]
+service    = "grafana-adapter"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@148e3e1bde648f2af987d02f1a4b1741e6c835dd"
+repository = "https://github.com/lemonfiber-plugins/grafana"
+
+[[offered]]
 id           = "medusa"
 origin       = "https://github.com/lemonfiber-plugins/medusa"
 revision     = "84179ec92e577749834ffa34970cfe4ab199df4e"
