@@ -1,10 +1,10 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:283833b75a177a30eaa070b37cf3adb18b43fe58d37304c8eb60595b109fca91",
-  "note": "A status check of Dashy's icon folder, which the plugin's shipped conf.yml names and Dashy answers with a 301 to the folder with a trailing slash, asked by a caller presenting nothing on a fresh instance. EBLOCKED is the pass: the server follows no redirect, even one on the address it was asked.",
+  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:792fe0dfcbad64a328c82512aa1ebfe773eb123ee11d1b7cf1055955e4d5e438",
+  "note": "A status check of Dashy's icon folder, which the plugin's shipped conf.yml names and Dashy answers with a 301 to the folder with a trailing slash, asked by a caller presenting nothing on a fresh instance. The 301 reported back is the pass: the server read the redirect itself, where one that followed it would report the 404 of the folder with the slash.",
   "request": {"method": "GET", "path": "/status-check?url=http%3A%2F%2Fdashy%3A8080%2Fitem-icons"},
   "response": {
     "status": 200,
     "headers": {"content-type": "application/json"},
-    "json": {"message": "❌ Service Unavailable: Server resulted in EBLOCKED ", "successStatus": false}
+    "json": {"message": "✅ Server responded with 301 - Moved Permanently. \n⏱️Took 3 ms", "statusCode": 301, "statusText": "Moved Permanently", "successStatus": true, "timeTaken": 3}
   }
 }

@@ -14,8 +14,8 @@ forms       = ["full"]
 id          = "dashy"
 name        = "Dashy"
 image       = "ghcr.io/lemonfiber/dashy"
-digest      = "sha256:283833b75a177a30eaa070b37cf3adb18b43fe58d37304c8eb60595b109fca91"
-tag         = "main-8d8ec5476231"
+digest      = "sha256:792fe0dfcbad64a328c82512aa1ebfe773eb123ee11d1b7cf1055955e4d5e438"
+tag         = "main-843068b4c906"
 port        = 4000
 bind        = "lan"
 listens     = 8080
@@ -32,8 +32,8 @@ user_mode   = "uid"
 id            = "dashy-adapter"
 name          = "Dashy adapter"
 image         = "ghcr.io/lemonfiber-plugins/dashy"
-digest        = "sha256:9bf486ae0c077653ca423ff52d82d63ab819020f4a19cf9a9b52b7496b08bcda"
-tag           = "main-1f29fcd5c2a1"
+digest        = "sha256:a63c537e02dfe8f798bd95d68a4e5c6ed3f49b8b6fb962eed554c7bc2a3f6596"
+tag           = "main-6aa9b8b261e9"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's dashboard.show contract by writing the groups and widgets lemonfiber hands it into the page Dashy, beside it, reads."
@@ -132,14 +132,16 @@ id      = "dashy.redirect-not-followed"
 service = "dashy"
 title   = "Dashy's server follows no redirect from an address its page names"
 request = { method = "GET", path = "/status-check?url=http%3A%2F%2Fdashy%3A8080%2Fitem-icons" }
-expect  = { status = 200, json = { "/successStatus" = false, "/message" = "❌ Service Unavailable: Server resulted in EBLOCKED " } }
+expect  = { status = 200, json = { "/successStatus" = true, "/statusCode" = 301 } }
 fixture = "recordings/dashy/redirect-not-followed.json"
 why     = """
 An address the page names could answer with a redirect to one it does not, and
 a server following it would reach whatever the redirect says. The page
 lemonfiber writes names Dashy's icon folder, which Dashy answers with a 301 to the
-same folder with a trailing slash, and Dashy's server refuses to follow even
-that.
+same folder with a trailing slash, which answers 404. Dashy's server reports the
+301, where one that followed it would report the 404. That the address behind a
+redirect is never asked is held where the image is built, by
+lemonfiber-dashy's own test of the check.
 """
 
 [[proof]]

@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:283833b75a177a30eaa070b37cf3adb18b43fe58d37304c8eb60595b109fca91",
+  "recorded_from": "ghcr.io/lemonfiber/dashy@sha256:792fe0dfcbad64a328c82512aa1ebfe773eb123ee11d1b7cf1055955e4d5e438",
   "note": "A save posted to Dashy's own endpoint by a caller presenting nothing, on a fresh instance started from the plugin's own conf.yml. A refusal is the pass: the household reaches the page without signing in, so a save that succeeded would let any device rewrite the links everybody follows.",
   "request": {"method": "POST", "path": "/config-manager/save"},
   "response": {
