@@ -251,6 +251,7 @@ def addresses() -> list[Case]:
 
 
 ALIKE = "ghcr.io/lemonfiber-pluginsx/app"
+NESTED = "ghcr.io/lemonfiber-plugins/app/app"
 
 MANIFEST = f"""[plugin]
 id = "app"
@@ -274,6 +275,11 @@ digest = "{{digest}}"
 id = "app-alike"
 image = "{ALIKE}"
 digest = "{{digest}}"
+
+[[service]]
+id = "app-nested"
+image = "{NESTED}"
+digest = "{{digest}}"
 """
 
 
@@ -286,9 +292,10 @@ def read_pins() -> list[Case]:
         (root / "old.toml").write_text(MANIFEST.format(digest=digest).replace('"app', '"old'), encoding="utf-8")
         found = list(platforms.pinned({"app": root / "app", "old": root / "old.toml"}))
     return [
-        ("every upstream image a copy pins is asked, and neither organisation's own is",
+        ("every image of an upstream a copy pins is asked, rebuilt ones too, and no other of ours",
          True, found == [("app/app", IMAGE, digest), ("app/app-alike", ALIKE, digest),
-                         ("old/old", IMAGE, digest), ("old/old-alike", ALIKE, digest)]),
+                         ("app/app-nested", NESTED, digest), ("old/old", IMAGE, digest),
+                         ("old/old-alike", ALIKE, digest), ("old/old-nested", NESTED, digest)]),
     ]
 
 

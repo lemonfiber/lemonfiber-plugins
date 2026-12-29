@@ -17,11 +17,14 @@ built from, so the pin's review covers it:
   `ghcr.io/lemonfiber-plugins/caddy`, built by its own origin (OPS-R86, OPS-R93); an
   adapter published before REPO-R112, `ghcr.io/lemonfiber/<id>-adapter`, was built by
   `lemonfiber/plugin-<id>`, the repository its certificate names, and is its pin's own;
+- `ghcr.io/lemonfiber-plugins/<id>/<service>`, which a plugin's repository builds of an
+  upstream, is built by `lemonfiber-plugins/<id>` (REPO-R112);
 - an image tagged `main-<12 hex>` was built from that commit of its repository's
-  default branch, and one tagged `X.Y.Z` from the commit its tag `vX.Y.Z` names
-  (OPS-R94);
+  default branch, one tagged `X.Y.Z` from the commit its tag `vX.Y.Z` names (OPS-R94),
+  and one built of an upstream, tagged `<release>-<12 hex>`, from the commit it ends in;
 - the tree's workflows call exactly one of lemonfiber/spec's publishing workflows, at a
-  full commit, and that call is the subject. None, or two different calls, is refused:
+  full commit, and that call is the subject: `nested-image.yml` for an image built of an
+  upstream, and one of the others for any other. None, or two different calls, is refused:
   nothing here picks between them.
 
 The rules a pin's keys are held to are here too, for `bundle.py` to apply: each in a shape
@@ -62,6 +65,9 @@ SPEC_WORKFLOWS = "https://github.com/lemonfiber/spec/.github/workflows/"
 #: The workflows of lemonfiber/spec that publish an image and attest it.
 PUBLISHING = ("adapter-release.yml", "first-party-image.yml", "rust-service-release.yml")
 
+#: The one that publishes and attests an image a plugin's repository builds of an upstream.
+NESTED = ("nested-image.yml",)
+
 WORKFLOWS = pathlib.PurePosixPath(".github/workflows")
 
 #: One job calling a workflow of lemonfiber/spec, at a full commit.
@@ -73,11 +79,13 @@ CALLED = re.compile(
 
 #: A subject the train writes: one publishing workflow of lemonfiber/spec at a full commit.
 WRITTEN = re.compile(
-    rf"\A{re.escape(SPEC_WORKFLOWS)}(?:{'|'.join(map(re.escape, PUBLISHING))})@[0-9a-f]{{40}}\Z"
+    rf"\A{re.escape(SPEC_WORKFLOWS)}(?:{'|'.join(map(re.escape, PUBLISHING + NESTED))})@[0-9a-f]{{40}}\Z"
 )
 
 COMMIT_TAG = re.compile(r"\Amain-(?P<prefix>[0-9a-f]{12})\Z")
 RELEASE_TAG = re.compile(r"\A\d+\.\d+\.\d+\Z")
+#: The tag of an image built of an upstream: the upstream's release, then the commit.
+NESTED_TAG = re.compile(r"\A\w[\w.-]*-(?P<prefix>[0-9a-f]{12})\Z", re.ASCII)
 
 
 class Refusal(Exception):
@@ -95,9 +103,9 @@ def builder(pin: dict, image: str) -> str:
     return parts.origin_building(image) or pin["origin"]
 
 
-def called(root: pathlib.Path) -> set[tuple[str, str]]:
-    """Each publishing workflow of lemonfiber/spec the workflows under `root` call, and the
-    commit each call names, read through no symbolic link, or a refusal."""
+def called(root: pathlib.Path, publishing: tuple[str, ...] = PUBLISHING) -> set[tuple[str, str]]:
+    """Each of the `publishing` workflows of lemonfiber/spec the workflows under `root` call, and
+    the commit each call names, read through no symbolic link, or a refusal."""
     files, refused = tree.walked(root, WORKFLOWS.as_posix())
     if refused:
         raise Refusal(f"{WORKFLOWS} cannot be read: {'; '.join(refused)}")
@@ -110,31 +118,33 @@ def called(root: pathlib.Path) -> set[tuple[str, str]]:
         except (tree.Unreadable, OSError) as unread:
             raise Refusal(f"{path} cannot be read: {unread}") from unread
         found |= {(one["file"], one["commit"]) for one in CALLED.finditer(text)
-                  if one["file"] in PUBLISHING}
+                  if one["file"] in publishing}
     return found
 
 
-def subject(calls: set[tuple[str, str]], where: str) -> str:
+def subject(calls: set[tuple[str, str]], where: str, publishing: tuple[str, ...] = PUBLISHING) -> str:
     """The subject the one publishing call in `calls` signs as, or a refusal."""
     if len(calls) != 1:
         said = ", ".join(f"{file}@{commit[:12]}" for file, commit in sorted(calls)) or "none"
         raise Refusal(
             f"{where} calls {len(calls)} publishing workflows of lemonfiber/spec ({said}), "
-            f"and an image's identity is the one of {', '.join(PUBLISHING)} it calls"
+            f"and an image's identity is the one of {', '.join(publishing)} it calls"
         )
     ((file, commit),) = calls
     return f"{SPEC_WORKFLOWS}{file}@{commit}"
 
 
-def built_from(origin: str, tag: str, into: pathlib.Path) -> str:
-    """The commit of `origin` an image tagged `tag` was built from, checked out into `into`."""
-    named = COMMIT_TAG.match(tag)
+def built_from(origin: str, tag: str, into: pathlib.Path, nested: bool = False) -> str:
+    """The commit of `origin` an image tagged `tag` was built from, checked out into `into`;
+    `nested` where the image is one built of an upstream."""
+    named = (NESTED_TAG if nested else COMMIT_TAG).match(tag)
     if named is not None:
         revision = on_default_branch(origin, named["prefix"])
-    elif RELEASE_TAG.match(tag):
+    elif RELEASE_TAG.match(tag) and not nested:
         revision = f"refs/tags/v{tag}"
     else:
-        raise Refusal(f"{origin}: tag {tag!r} is neither main-<12 hex> nor a release")
+        wanted = "<release>-<12 hex>" if nested else "main-<12 hex> nor a release"
+        raise Refusal(f"{origin}: tag {tag!r} is {'not' if nested else 'neither'} {wanted}")
     why = check.fetched(origin, revision, into)
     if why is not None:
         raise Refusal(f"{origin} at {revision}: {why}")
@@ -183,17 +193,19 @@ def manifest_in(root: pathlib.Path, where: str) -> dict:
 
 
 @functools.cache
-def source_of(origin: str, tag: str) -> Source:
-    """What the tree of `origin` an image tagged `tag` was built from says, fetched once a run."""
+def source_of(origin: str, tag: str, nested: bool = False) -> Source:
+    """What the tree of `origin` an image tagged `tag` was built from says, fetched once a run;
+    `nested` where the image is one built of an upstream."""
+    publishing = NESTED if nested else PUBLISHING
     with tempfile.TemporaryDirectory() as box:
         root = pathlib.Path(box) / "source"
-        where = f"{origin} at {built_from(origin, tag, root)[:12]}"
-        return Source(subject(called(root), where), manifest_in(root, where))
+        where = f"{origin} at {built_from(origin, tag, root, nested)[:12]}"
+        return Source(subject(called(root, publishing), where, publishing), manifest_in(root, where))
 
 
 def built_source(pin: dict, service: dict) -> Source:
     """What the tree the image `service` of `pin`'s plugin runs was built from says."""
-    return source_of(builder(pin, service["image"]), str(service.get("tag")))
+    return source_of(builder(pin, service["image"]), str(service.get("tag")), parts.nested(service["image"]))
 
 
 def owned(manifest: dict) -> list[dict]:
@@ -274,16 +286,18 @@ def cases() -> list[tuple[str, bool, bool]]:
     def said(what: str, held: bool) -> None:
         found.append((what, True, held))
 
-    pin = {"id": "dashy", "origin": "https://github.com/lemonfiber-plugins/dashy"}
+    origin = "https://github.com/lemonfiber-plugins/dashy"
+    upstream, adapter = "ghcr.io/lemonfiber/dashy", "ghcr.io/lemonfiber-plugins/dashy"
+    pin = {"id": "dashy", "origin": origin}
     legacy = "ghcr.io/lemonfiber/dashy-adapter"
     said("ghcr.io/lemonfiber/<id> is built by lemonfiber/lemonfiber-<id>",
-         builder(pin, "ghcr.io/lemonfiber/dashy") == "https://github.com/lemonfiber/lemonfiber-dashy")
+         builder(pin, upstream) == "https://github.com/lemonfiber/lemonfiber-dashy")
     said("ghcr.io/lemonfiber-plugins/<id> is built by lemonfiber-plugins/<id>",
-         builder(pin, "ghcr.io/lemonfiber-plugins/dashy") == pin["origin"])
+         builder(pin, adapter) == pin["origin"])
     said("an adapter published before REPO-R112 is built by lemonfiber/plugin-<id>, as its certificate says",
          builder(pin, f"{legacy}:0.19.2") == "https://github.com/lemonfiber/plugin-dashy")
     said("a pin in lemonfiber-plugins publishes the adapter its repository built before it moved",
-         parts.published_of(pin, [{"image": legacy}, {"image": "ghcr.io/lemonfiber/dashy"}]) == [{"image": legacy}])
+         parts.published_of(pin, [{"image": legacy}, {"image": upstream}]) == [{"image": legacy}])
     said("a pin elsewhere publishes no adapter of lemonfiber/plugin-<id>",
          parts.published_of({"id": "dashy", "origin": "https://github.com/someone/dashy"},
                             [{"image": legacy}]) == [])
@@ -294,19 +308,32 @@ def cases() -> list[tuple[str, bool, bool]]:
              for owner, repository in (("lemonfiber", f"lemonfiber-{name}"), ("lemonfiber-plugins", name))]
     elsewhere = {"id": "dashy", "origin": "https://github.com/someone/else"}
     said("a rebuilt upstream and the adapter of one id are built by two repositories, whatever the origin",
-         all(builder(elsewhere, image) == origin for image, origin in clash))
+         all(builder(elsewhere, image) == built_in for image, built_in in clash))
     said("each repository of a clashing id builds the image named for it",
-         all(parts.image_built_by(origin) == image for image, origin in clash))
+         all(parts.image_built_by(built_in) == image for image, built_in in clash))
     said("an image is read by its name, its tag and digest aside",
          builder(pin, f"ghcr.io/lemonfiber-plugins/door:0.19.0@sha256:{'a' * 64}")
          == "https://github.com/lemonfiber-plugins/door")
     said("an image neither organisation builds is an upstream's, and the plugin's origin answers for it",
          [parts.origin_building(image) for image in (
-             "docker.io/library/caddy", "ghcr.io/else/caddy", "ghcr.io/lemonfiber-plugins/x/y",
-             "ghcr.io/lemonfiber-pluginsx/caddy", "registry.example/lemonfiber/caddy")] == [None] * 5
+             "docker.io/library/caddy", "ghcr.io/else/caddy", "ghcr.io/lemonfiber/x/y",
+             "ghcr.io/lemonfiber-plugins/x/y/z", "ghcr.io/lemonfiber-plugins/x/Y",
+             "ghcr.io/lemonfiber-pluginsx/caddy", "registry.example/lemonfiber/caddy")] == [None] * 7
          and builder(pin, "docker.io/library/caddy") == pin["origin"])
+    rebuilt = f"ghcr.io/lemonfiber-plugins/dashy/dashy:4.7.0-{'a' * 12}"
+    said("an image a plugin's repository builds of an upstream is built by that repository",
+         builder(pin, rebuilt) == pin["origin"] and parts.nested(rebuilt))
+    said("an image named after its repository is not one built of an upstream",
+         not any(parts.nested(image) for image in (adapter, upstream)))
+    said("an image built of an upstream is not one its repository publishes at its release",
+         parts.published_of(pin, [{"image": rebuilt}, {"image": adapter}])
+         == [{"image": adapter}])
+    said("the tag of an image built of an upstream ends in its commit",
+         [ends["prefix"] if (ends := NESTED_TAG.match(tag)) else None for tag in (
+             f"v1.6.3-ls378-{'b' * 12}", f"4.7.0-{'c' * 12}", "4.7.0", "b" * 12)]
+         == ["b" * 12, "c" * 12, None, None])
     said("a repository building no image by the rule builds none",
-         [parts.image_built_by(origin) for origin in (
+         [parts.image_built_by(other) for other in (
              "https://github.com/lemonfiber/spec", "https://github.com/else/caddy",
              "https://gitlab.com/lemonfiber-plugins/caddy",
              "https://github.com/lemonfiber-plugins/caddy.git")] == [None] * 4)
@@ -345,8 +372,18 @@ def cases() -> list[tuple[str, bool, bool]]:
                 got = None
         said(what, got == wanted)
 
+    both = {release_file: release, "nested.yml": release.replace("adapter-release", "nested-image")}
+    with tempfile.TemporaryDirectory() as box:
+        root = pathlib.Path(box)
+        (root / WORKFLOWS).mkdir(parents=True)
+        for name, text in both.items():
+            (root / WORKFLOWS / name).write_text(text, encoding="utf-8")
+        said("each image of a tree that publishes both kinds is signed as its own workflow",
+             [subject(called(root, kind), "the tree", kind) for kind in (PUBLISHING, NESTED)]
+             == [f"{SPEC_WORKFLOWS}{file}@{commit}" for file in ("adapter-release.yml", *NESTED)])
+
     said("a subject the train writes is read as one",
-         written(f"{SPEC_WORKFLOWS}first-party-image.yml@{commit}"))
+         all(written(f"{SPEC_WORKFLOWS}{file}@{commit}") for file in PUBLISHING + NESTED))
     said("a subject naming another workflow, a branch or another repository is not",
          not any(written(one) for one in (
              f"{SPEC_WORKFLOWS}gates.yml@{commit}",
@@ -380,10 +417,15 @@ def cases() -> list[tuple[str, bool, bool]]:
              called(nested) == set())
 
     try:
-        built_from("https://github.com/lemonfiber-plugins/dashy", "latest", pathlib.Path("unused"))
+        built_from(origin, "latest", pathlib.Path("unused"))
         said("a tag that names no revision is refused", False)
     except Refusal:
         said("a tag that names no revision is refused", True)
+    try:
+        built_from(origin, "4.7.0", pathlib.Path("unused"), nested=True)
+        said("an image built of an upstream whose tag names no commit is refused", False)
+    except Refusal:
+        said("an image built of an upstream whose tag names no commit is refused", True)
     return found
 
 

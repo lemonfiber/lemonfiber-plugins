@@ -889,7 +889,7 @@ def self_test() -> int:
     import test_targets
 
     failures = 0
-    kept, keyed.source_of = keyed.source_of, lambda origin, tag: keyed.Source(test_keyed.SUBJECT, {})
+    kept, keyed.source_of = keyed.source_of, lambda origin, tag, nested=False: keyed.Source(test_keyed.SUBJECT, {})
     try:
         cases = (*shapes(), *pairs(), *held_copies(), *moves(), *bindings(), *vector(), *escapes(),
                  *test_stack.cases(), *test_images.cases(), *trees_held(), *test_proxied.cases(),

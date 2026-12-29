@@ -76,15 +76,34 @@ def adapters_of(services: list[dict]) -> list[dict]:
     return [one for one in services if listed(one, "speaks")]
 
 
+def segments_of(image: str) -> list[str]:
+    """The registry, owner and names `image` is made of, its tag and digest aside, or none where
+    it is no image reference."""
+    found = REFERENCE.fullmatch(image.partition("@")[0])
+    return found.group(1).split("/") if found else []
+
+
+def nested(image: str) -> bool:
+    """Whether `image` is one a plugin's repository builds of an upstream for one of its services,
+    `ghcr.io/lemonfiber-plugins/<id>/<service>` (REPO-R112)."""
+    match segments_of(image):
+        case [registry, owner, name, service]:
+            return (registry, owner) == (REGISTRY, PLUGINS_ORG) and all(NAME.match(one) for one in (name, service))
+        case _:
+            return False
+
+
 def origin_building(image: str) -> str | None:
     """The origin of the repository either organisation builds `image` in, its tag and digest
     aside, or none where it is an upstream's (REPO-R112): `ghcr.io/lemonfiber/lemonfiber` in
-    `lemonfiber/lemonfiber`, `ghcr.io/lemonfiber/<id>` in `lemonfiber/lemonfiber-<id>` and
-    `ghcr.io/lemonfiber-plugins/<id>` in `lemonfiber-plugins/<id>`. An adapter published before
-    REPO-R112, `ghcr.io/lemonfiber/<id>-adapter`, was built in `lemonfiber/plugin-<id>`, which is
-    the repository its certificate names."""
-    found = REFERENCE.fullmatch(image.partition("@")[0])
-    segments = found.group(1).split("/") if found else []
+    `lemonfiber/lemonfiber`, `ghcr.io/lemonfiber/<id>` in `lemonfiber/lemonfiber-<id>`, and
+    `ghcr.io/lemonfiber-plugins/<id>` and `ghcr.io/lemonfiber-plugins/<id>/<service>` in
+    `lemonfiber-plugins/<id>`. An adapter published before REPO-R112,
+    `ghcr.io/lemonfiber/<id>-adapter`, was built in `lemonfiber/plugin-<id>`, which is the
+    repository its certificate names."""
+    if nested(image):
+        return f"{FORGE}{PLUGINS_ORG}/{segments_of(image)[2]}"
+    segments = segments_of(image)
     if len(segments) != 3 or segments[0] != REGISTRY or not NAME.match(segments[2]):
         return None
     _, owner, name = segments
@@ -121,10 +140,12 @@ def legacy_origin(pin: dict) -> str | None:
 
 
 def published_of(pin: dict, services: list[dict]) -> list[dict]:
-    """The services running an image the pin's own origin builds, which it publishes at its tag,
-    or built there before it moved (OPS-R86, OPS-R93)."""
+    """The services running the image the pin's own origin publishes at its tag, or built there
+    before it moved (OPS-R86, OPS-R93). One it builds of an upstream is tagged at that upstream's
+    release instead."""
     own = {pin["origin"], legacy_origin(pin)} - {None}
-    return [one for one in services if origin_building(str(one.get("image", ""))) in own]
+    images = ((one, str(one.get("image", ""))) for one in services)
+    return [one for one, image in images if origin_building(image) in own and not nested(image)]
 
 
 def filled_by(services: list[dict]) -> set[str]:

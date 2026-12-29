@@ -138,12 +138,15 @@ aside:
 | `ghcr.io/lemonfiber/lemonfiber` | `lemonfiber/lemonfiber` |
 | `ghcr.io/lemonfiber/<id>` | `lemonfiber/lemonfiber-<id>` |
 | `ghcr.io/lemonfiber-plugins/<id>` | `lemonfiber-plugins/<id>` |
+| `ghcr.io/lemonfiber-plugins/<id>/<service>` | `lemonfiber-plugins/<id>` |
 
 Any other image is an upstream's. So the plugin `caddy` may run two images
 lemonfiber builds: `ghcr.io/lemonfiber/caddy`, the upstream rebuilt in
 `lemonfiber/lemonfiber-caddy`, and `ghcr.io/lemonfiber-plugins/caddy`, its
 adapter, built in its own repository. The same holds for `dashy`, `medusa` and
-`door`. The train writes each image's key naming the repository that builds it,
+`door`. The last is an image a plugin's repository builds of an upstream for one of
+its services, signed as `nested-image.yml` and tagged at the upstream's release and
+the commit. The train writes each image's key naming the repository that builds it,
 and a part whose service of its id still runs the image its `Dockerfile` builds
 on, rather than the one its origin builds, ships nothing (ARCH-R285).
 
@@ -274,9 +277,9 @@ service by is not the one the pinned manifest does, naming both. The bump
 refuses to move a pin to such a revision.
 
 At schema 2, and for a part and an offered plugin alike: an upstream image a
-pinned plugin's service runs, any image neither organisation builds, whose
-pinned digest is not an index carrying both `linux/arm64` and `linux/amd64`
-(F2-R6). `registry/platforms.py` asks each digest of its registry with an
+pinned plugin's service runs, any image neither organisation builds and any a
+plugin's repository builds of an upstream, whose pinned digest is not an index
+carrying both `linux/arm64` and `linux/amd64` (F2-R6). `registry/platforms.py` asks each digest of its registry with an
 anonymous pull token, and refuses it naming the image, the digest and why: a
 single-platform image, a platform missing, a media type it does not know, or a
 registry that cannot be reached, answers an error or limits the rate. Every

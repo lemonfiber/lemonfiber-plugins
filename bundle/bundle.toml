@@ -673,9 +673,21 @@ profile      = "search"
 last_release = "2026-12-21"
 
 [[plugin.key]]
+service    = "trackarr"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/nested-image.yml@4ca775370903bbbe4c6b625f24cfde13ee7f45c1"
+repository = "https://github.com/lemonfiber-plugins/trackarr"
+
+[[plugin.key]]
 service    = "trackarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
 subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@80dc8ad5222669598eca5b5402850875859f5833"
+repository = "https://github.com/lemonfiber-plugins/trackarr"
+
+[[plugin.key]]
+service    = "trackarr-tracker"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/nested-image.yml@15d4a80a0e2510dac9693b5672dee1c9342a6688"
 repository = "https://github.com/lemonfiber-plugins/trackarr"
 
 [[plugin]]
