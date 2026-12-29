@@ -1,0 +1,18 @@
+{
+  "recorded_from": "docker.io/louislam/uptime-kuma@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+  "note": "The case's heartbeat held and a tag no monitor holds retired in one call, over one sign-in: the heartbeat was retired by the case before, so a push monitor is made and tagged and its id answered, and the other tag is answered gone.",
+  "request": {"method": "POST", "path": "/lemonfiber/status.watch/v1/provision_all", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": [
+      {
+        "came_to": {
+          "held": {"id": "2", "instead": null}
+        },
+        "tag": "lemonfiber:job:conformance"
+      },
+      {"came_to": "gone", "tag": "lemonfiber:job:conformance-gone"}
+    ]
+  }
+}
