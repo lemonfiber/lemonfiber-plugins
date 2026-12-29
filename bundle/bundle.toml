@@ -323,9 +323,9 @@ repository = "https://github.com/lemonfiber/plugin-bindery"
 [[plugin]]
 id           = "caddy"
 origin       = "https://github.com/lemonfiber-plugins/caddy"
-revision     = "101855254424ce066ec086ed4a5c2677112cd27e"
-manifest     = "sha256:ca33833f18825910d08f66e8b8894af261a4e9fb01204b6f7987100a565b4d52"
-tree         = "sha256:e953d530b5ab5ea487bccf694b2e18feaa29b0a3018625f8b6a9a16335bb344a"
+revision     = "199e5e056a0c4398071f3cc0ba266137b8e005db"
+manifest     = "sha256:e1ff8013fdd06c53f8b6165ba0eb8e324c75732f2c4c6589c89cf08fffc59e66"
+tree         = "sha256:cf6dee9ca5dd0394a37e599a65fe2016a6d21c847f61b6f8ddae34750babe4e6"
 fills        = ["proxy.front"]
 stage        = "installed"
 profile      = "proxy"
@@ -340,7 +340,7 @@ repository = "https://github.com/lemonfiber/lemonfiber-caddy"
 [[plugin.key]]
 service    = "caddy-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@d088fc7bdfd43b857cd8ca9c00bb7302b8f9e085"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
 repository = "https://github.com/lemonfiber-plugins/caddy"
 
 [[plugin]]
@@ -380,9 +380,9 @@ repository = "https://github.com/lemonfiber/lemonfiber-decline"
 [[plugin]]
 id           = "door"
 origin       = "https://github.com/lemonfiber-plugins/door"
-revision     = "91a3395a80ccde5f2f52508e40dd91dd900b569d"
-manifest     = "sha256:0fa1f37b6f1c13dc8b97648b5c3554e60df8d1b0fc83f326d482e8f45f99f12d"
-tree         = "sha256:baa610ad305e8bbe96cd97ca3be627311cba3b7cba724c9e97ae9e7c255ef4b6"
+revision     = "3386396c373fa3b76577fbbd7a1f4785af2e13ea"
+manifest     = "sha256:64f2a51503623f98ef252cbd6fc26b6ea285a97f028465a95c41a46743febc92"
+tree         = "sha256:27647437ff0b680e4748b5d0168ea137cbfc56d5e9ba1f2ca2f7cc0d883bb887"
 fills        = ["stream.guard"]
 stage        = "installed"
 profile      = "media"
@@ -391,7 +391,7 @@ last_release = "2026-10-03"
 [[plugin.key]]
 service    = "door"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@549347f39082c19da8c2b44c49a35f735aeb0b89"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/first-party-image.yml@148e3e1bde648f2af987d02f1a4b1741e6c835dd"
 repository = "https://github.com/lemonfiber/lemonfiber-door"
 
 [[plugin]]

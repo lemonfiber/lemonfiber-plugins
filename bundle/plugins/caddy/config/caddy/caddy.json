@@ -2,6 +2,32 @@
   "admin": {
     "disabled": true
   },
+  "logging": {
+    "logs": {
+      "default": {
+        "encoder": {
+          "format": "filter",
+          "wrap": {
+            "format": "json"
+          },
+          "fields": {
+            "request>uri": {
+              "filter": "delete"
+            },
+            "request>headers>Referer": {
+              "filter": "delete"
+            },
+            "resp_headers>Location": {
+              "filter": "delete"
+            },
+            "headers>Location": {
+              "filter": "delete"
+            }
+          }
+        }
+      }
+    }
+  },
   "apps": {
     "http": {
       "http_port": 8080,
