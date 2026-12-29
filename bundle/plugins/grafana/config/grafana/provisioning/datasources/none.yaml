@@ -1,3 +1,0 @@
-# Names no datasource. lemonfiber's is written into lemonfiber.yaml, beside this file, by
-# its adapter once lemonfiber hands it one.
-apiVersion: 1
