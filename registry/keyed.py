@@ -85,7 +85,7 @@ WRITTEN = re.compile(
 COMMIT_TAG = re.compile(r"\Amain-(?P<prefix>[0-9a-f]{12})\Z")
 RELEASE_TAG = re.compile(r"\A\d+\.\d+\.\d+\Z")
 #: The tag of an image built of an upstream: the upstream's release, then the commit.
-NESTED_TAG = re.compile(r"\A[A-Za-z0-9_][A-Za-z0-9._-]*-(?P<prefix>[0-9a-f]{12})\Z")
+NESTED_TAG = re.compile(r"\A\w[\w.-]*-(?P<prefix>[0-9a-f]{12})\Z", re.ASCII)
 
 
 class Refusal(Exception):
@@ -286,16 +286,18 @@ def cases() -> list[tuple[str, bool, bool]]:
     def said(what: str, held: bool) -> None:
         found.append((what, True, held))
 
-    pin = {"id": "dashy", "origin": "https://github.com/lemonfiber-plugins/dashy"}
+    origin = "https://github.com/lemonfiber-plugins/dashy"
+    upstream, adapter = "ghcr.io/lemonfiber/dashy", "ghcr.io/lemonfiber-plugins/dashy"
+    pin = {"id": "dashy", "origin": origin}
     legacy = "ghcr.io/lemonfiber/dashy-adapter"
     said("ghcr.io/lemonfiber/<id> is built by lemonfiber/lemonfiber-<id>",
-         builder(pin, "ghcr.io/lemonfiber/dashy") == "https://github.com/lemonfiber/lemonfiber-dashy")
+         builder(pin, upstream) == "https://github.com/lemonfiber/lemonfiber-dashy")
     said("ghcr.io/lemonfiber-plugins/<id> is built by lemonfiber-plugins/<id>",
-         builder(pin, "ghcr.io/lemonfiber-plugins/dashy") == pin["origin"])
+         builder(pin, adapter) == pin["origin"])
     said("an adapter published before REPO-R112 is built by lemonfiber/plugin-<id>, as its certificate says",
          builder(pin, f"{legacy}:0.19.2") == "https://github.com/lemonfiber/plugin-dashy")
     said("a pin in lemonfiber-plugins publishes the adapter its repository built before it moved",
-         parts.published_of(pin, [{"image": legacy}, {"image": "ghcr.io/lemonfiber/dashy"}]) == [{"image": legacy}])
+         parts.published_of(pin, [{"image": legacy}, {"image": upstream}]) == [{"image": legacy}])
     said("a pin elsewhere publishes no adapter of lemonfiber/plugin-<id>",
          parts.published_of({"id": "dashy", "origin": "https://github.com/someone/dashy"},
                             [{"image": legacy}]) == [])
@@ -306,9 +308,9 @@ def cases() -> list[tuple[str, bool, bool]]:
              for owner, repository in (("lemonfiber", f"lemonfiber-{name}"), ("lemonfiber-plugins", name))]
     elsewhere = {"id": "dashy", "origin": "https://github.com/someone/else"}
     said("a rebuilt upstream and the adapter of one id are built by two repositories, whatever the origin",
-         all(builder(elsewhere, image) == origin for image, origin in clash))
+         all(builder(elsewhere, image) == built_in for image, built_in in clash))
     said("each repository of a clashing id builds the image named for it",
-         all(parts.image_built_by(origin) == image for image, origin in clash))
+         all(parts.image_built_by(built_in) == image for image, built_in in clash))
     said("an image is read by its name, its tag and digest aside",
          builder(pin, f"ghcr.io/lemonfiber-plugins/door:0.19.0@sha256:{'a' * 64}")
          == "https://github.com/lemonfiber-plugins/door")
@@ -322,16 +324,16 @@ def cases() -> list[tuple[str, bool, bool]]:
     said("an image a plugin's repository builds of an upstream is built by that repository",
          builder(pin, rebuilt) == pin["origin"] and parts.nested(rebuilt))
     said("an image named after its repository is not one built of an upstream",
-         not any(parts.nested(image) for image in ("ghcr.io/lemonfiber-plugins/dashy", "ghcr.io/lemonfiber/dashy")))
+         not any(parts.nested(image) for image in (adapter, upstream)))
     said("an image built of an upstream is not one its repository publishes at its release",
-         parts.published_of(pin, [{"image": rebuilt}, {"image": "ghcr.io/lemonfiber-plugins/dashy"}])
-         == [{"image": "ghcr.io/lemonfiber-plugins/dashy"}])
+         parts.published_of(pin, [{"image": rebuilt}, {"image": adapter}])
+         == [{"image": adapter}])
     said("the tag of an image built of an upstream ends in its commit",
          [ends["prefix"] if (ends := NESTED_TAG.match(tag)) else None for tag in (
              f"v1.6.3-ls378-{'b' * 12}", f"4.7.0-{'c' * 12}", "4.7.0", "b" * 12)]
          == ["b" * 12, "c" * 12, None, None])
     said("a repository building no image by the rule builds none",
-         [parts.image_built_by(origin) for origin in (
+         [parts.image_built_by(other) for other in (
              "https://github.com/lemonfiber/spec", "https://github.com/else/caddy",
              "https://gitlab.com/lemonfiber-plugins/caddy",
              "https://github.com/lemonfiber-plugins/caddy.git")] == [None] * 4)
@@ -415,12 +417,12 @@ def cases() -> list[tuple[str, bool, bool]]:
              called(nested) == set())
 
     try:
-        built_from("https://github.com/lemonfiber-plugins/dashy", "latest", pathlib.Path("unused"))
+        built_from(origin, "latest", pathlib.Path("unused"))
         said("a tag that names no revision is refused", False)
     except Refusal:
         said("a tag that names no revision is refused", True)
     try:
-        built_from("https://github.com/lemonfiber-plugins/dashy", "4.7.0", pathlib.Path("unused"), nested=True)
+        built_from(origin, "4.7.0", pathlib.Path("unused"), nested=True)
         said("an image built of an upstream whose tag names no commit is refused", False)
     except Refusal:
         said("an image built of an upstream whose tag names no commit is refused", True)
