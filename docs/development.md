@@ -277,9 +277,9 @@ service by is not the one the pinned manifest does, naming both. The bump
 refuses to move a pin to such a revision.
 
 At schema 2, and for a part and an offered plugin alike: an upstream image a
-pinned plugin's service runs, any image neither organisation builds, whose
-pinned digest is not an index carrying both `linux/arm64` and `linux/amd64`
-(F2-R6). `registry/platforms.py` asks each digest of its registry with an
+pinned plugin's service runs, any image neither organisation builds and any a
+plugin's repository builds of an upstream, whose pinned digest is not an index
+carrying both `linux/arm64` and `linux/amd64` (F2-R6). `registry/platforms.py` asks each digest of its registry with an
 anonymous pull token, and refuses it naming the image, the digest and why: a
 single-platform image, a platform missing, a media type it does not know, or a
 registry that cannot be reached, answers an error or limits the rate. Every

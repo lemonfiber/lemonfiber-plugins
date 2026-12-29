@@ -2,11 +2,11 @@
 """Hold every upstream image a bundled plugin pins to both platforms (F2-R6).
 
 Every `[[service]]` of every plugin the bundle pins, as a part or offered, names an image
-and the digest it runs. Where the image is an upstream's, one neither organisation builds
-under `ghcr.io/lemonfiber/` or `ghcr.io/lemonfiber-plugins/` (REPO-R112), whose images are
-held to both platforms where they are built, that digest is asked of its registry with an
-anonymous pull token and has to be an index, an OCI image index or a Docker manifest list,
-carrying both `linux/amd64` and `linux/arm64`.
+and the digest it runs. Where the image is an upstream's, or one a plugin's repository
+builds of an upstream, `ghcr.io/lemonfiber-plugins/<id>/<service>` (REPO-R112), that digest
+is asked of its registry with an anonymous pull token and has to be an index, an OCI image
+index or a Docker manifest list, carrying both `linux/amd64` and `linux/arm64`. Any other
+image either organisation builds is held to both platforms where it is built.
 
 A pin is refused naming the image, the digest and why: a single-platform image, a
 platform missing, a media type this does not know, a registry that cannot be reached,
@@ -246,12 +246,13 @@ def refusal(fetch: Fetch, clock: Callable[[], float], deadline: float, image: st
 
 
 def pinned(held: dict[str, pathlib.Path]) -> Iterator[tuple[str, str, object]]:
-    """Each upstream image a copy's services name: where, the image and its digest."""
+    """Each image of an upstream a copy's services name, as published or built again by a
+    plugin's repository: where, the image and its digest."""
     for name, path in sorted(held.items()):
         text = path.read_bytes() if path.is_file() else tree.contained(path, tree.MANIFEST).read_bytes()
         for service in bundle.parsed(text).get("service", []):
             image = service.get("image") if isinstance(service, dict) else None
-            if isinstance(image, str) and parts.origin_building(image) is None:
+            if isinstance(image, str) and (parts.origin_building(image) is None or parts.nested(image)):
                 yield f"{name}/{service.get('id')}", image, service.get("digest")
 
 
