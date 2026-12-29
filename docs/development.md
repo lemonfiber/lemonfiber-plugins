@@ -138,12 +138,15 @@ aside:
 | `ghcr.io/lemonfiber/lemonfiber` | `lemonfiber/lemonfiber` |
 | `ghcr.io/lemonfiber/<id>` | `lemonfiber/lemonfiber-<id>` |
 | `ghcr.io/lemonfiber-plugins/<id>` | `lemonfiber-plugins/<id>` |
+| `ghcr.io/lemonfiber-plugins/<id>/<service>` | `lemonfiber-plugins/<id>` |
 
 Any other image is an upstream's. So the plugin `caddy` may run two images
 lemonfiber builds: `ghcr.io/lemonfiber/caddy`, the upstream rebuilt in
 `lemonfiber/lemonfiber-caddy`, and `ghcr.io/lemonfiber-plugins/caddy`, its
 adapter, built in its own repository. The same holds for `dashy`, `medusa` and
-`door`. The train writes each image's key naming the repository that builds it,
+`door`. The last is an image a plugin's repository builds of an upstream for one of
+its services, signed as `nested-image.yml` and tagged at the upstream's release and
+the commit. The train writes each image's key naming the repository that builds it,
 and a part whose service of its id still runs the image its `Dockerfile` builds
 on, rather than the one its origin builds, ships nothing (ARCH-R285).
 
