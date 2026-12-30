@@ -630,9 +630,9 @@ repository = "https://github.com/lemonfiber/plugin-sabnzbd"
 [[plugin]]
 id           = "seerr"
 origin       = "https://github.com/lemonfiber-plugins/seerr"
-revision     = "c614819fd2223a35d5bb68cf2b5260684255ba4f"
-manifest     = "sha256:a09e868721fd164d600344a8425953c2255a2af0a4b0636de2d79cb3e92c42fa"
-tree         = "sha256:5aca6fc4c227585d13464f9e26e045dfbb3dd246028e22d7ee7eb78441895582"
+revision     = "4d0c6dc3770038f252def995ba2f6aab79fc3a86"
+manifest     = "sha256:11a21c6abdf19481f590f2a964fd262a1029e470248d0aa17e1bf7972f068f9e"
+tree         = "sha256:884b08bc6ffc80d5f7025cd66444bc93301c4d288d0ee505856f77240f78a42a"
 fills        = ["request.intake"]
 stage        = "installed"
 profile      = "media"
@@ -641,7 +641,7 @@ last_release = "2026-09-28"
 [[plugin.key]]
 service    = "seerr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@82b04d4abb8b2b8d7a2141c30d657f90e4e11f69"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
 repository = "https://github.com/lemonfiber-plugins/seerr"
 
 [[plugin]]
@@ -814,16 +814,16 @@ repository = "https://github.com/lemonfiber/plugin-emby"
 [[offered]]
 id           = "gatus"
 origin       = "https://github.com/lemonfiber-plugins/gatus"
-revision     = "da036fe4170710a3fc0f186abf7799fc58341359"
-manifest     = "sha256:e38219688158c9d9d43a91133d618c186adba14f9c732d2643bc8085653fe2b3"
-tree         = "sha256:357175d0527930aa365fe9a84d2a899fb809297848996dc1b6d0f344ac3f6411"
+revision     = "534d7ee72721cfbbc2439d828cedeb245be74a8e"
+manifest     = "sha256:f96da106c67fb78aac9424443b4e792b7048b71deea1793388635741cf9a2566"
+tree         = "sha256:e6d2be7799ad085f63d0d2481f00a4031a0c14f35b856d5d260ce68e3ab76f1f"
 profile      = "watch"
 last_release = "2026-10-28"
 
 [[offered.key]]
 service    = "gatus-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@d088fc7bdfd43b857cd8ca9c00bb7302b8f9e085"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
 repository = "https://github.com/lemonfiber-plugins/gatus"
 
 [[offered]]
@@ -907,14 +907,14 @@ repository = "https://github.com/lemonfiber/plugin-transmission"
 [[offered]]
 id           = "uptime-kuma"
 origin       = "https://github.com/lemonfiber-plugins/uptime-kuma"
-revision     = "07b7203c1d4c414877022f435bfa6dcc18941107"
-manifest     = "sha256:49a313c5efd53bbe53883c9969c36d69fe92bf75575c8f66beaec573fd2b853e"
-tree         = "sha256:147549eecee7c9a7841ad978ca4b94c9f2c050372c6cbf51e86e9f667b7cd361"
+revision     = "ab0956ce644173d98a6e822d05bebfb8bbad4e07"
+manifest     = "sha256:e9bb7805f5c6b73d95b4467a3cb37384b3ce15084fb73c52ea61267ae83ec24f"
+tree         = "sha256:7dff6c570d63709c953e39f3eb38d542c1b7d4b49af96e209536f99a01b9023b"
 profile      = "watch"
 last_release = "2026-12-01"
 
 [[offered.key]]
 service    = "uptime-kuma-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@82b04d4abb8b2b8d7a2141c30d657f90e4e11f69"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
 repository = "https://github.com/lemonfiber-plugins/uptime-kuma"
