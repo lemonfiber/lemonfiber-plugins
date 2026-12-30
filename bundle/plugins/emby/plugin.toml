@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e05bcba16c060feddd0cbf387b83fd865d6770bd/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/f72605ee9635e13b9a8c7753cd4dac2e9514b293/contract/plugin-manifest.schema.json
 # Emby, as a lemonfiber plugin.
 #
 # Contract: https://github.com/lemonfiber/spec/blob/main/20-architecture/contracts/plugin-manifest.md
@@ -24,15 +24,22 @@ forms       = ["library", "full"]
 id          = "emby"
 name        = "Emby"
 image       = "docker.io/emby/embyserver"
-digest      = "sha256:3313223be3d014300d53f75e4d3ea891848125b9a36058dca366d6333af5d808"
-tag         = "4.11.0.22"
+digest      = "sha256:71bbeb6916beea15ccd81c4ea85de0b5e83bce3ee8584dc66a313aef16df3a09"
+tag         = "4.11.0.28"
 port        = 8097
 bind        = "loopback"
 health      = { kind = "http", path = "/System/Info/Public", timeout_s = 120 }
 criticality = "important"
 memory_mib  = 600
-reaches     = "metadata providers, Emby's own servers and an address lookup service"
-asks_for    = "Reads artwork and descriptions for what is in your library, checks Emby's servers for plugins, updates and any Emby Premiere key, and looks up its own address on the internet unless remote access is turned off in its own settings."
+# While it is recorded, each host it asks as it starts is answered by a stand-in that
+# holds no answer (ARCH-R947, ARCH-R950), and the SSDP searches and IGMP reports it sends
+# are dropped (ARCH-R959): the setting that stops them lives in Emby's database, which
+# Emby makes at its first start, so nothing can set it before one.
+discovery   = { udp = ["239.255.255.250:1900"], igmp = ["224.0.0.22"] }
+stand_ins   = { "api.github.com" = "stand-ins/api.github.com.json", "api.ipify.org" = "stand-ins/api.ipify.org.json", "api64.ipify.org" = "stand-ins/api64.ipify.org.json", "connect.emby.media" = "stand-ins/connect.emby.media.json", "www.mb3admin.com" = "stand-ins/www.mb3admin.com.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
+reaches     = "metadata providers, Emby's own servers, GitHub for its release list, and an address lookup service"
+asks_for    = "Reads artwork and descriptions for what is in your library, checks Emby's servers for plugins, updates and any Emby Premiere key, reads Emby's release list at GitHub, and looks up its own address on the internet unless remote access is turned off in its own settings."
 takes_data  = true
 media_types = ["movies", "tv"]
 config_path = "/config"
@@ -44,15 +51,15 @@ shape       = "render"
 [[service]]
 id          = "emby-adapter"
 name        = "Emby adapter"
-image       = "ghcr.io/lemonfiber/emby-adapter"
-digest      = "sha256:d951e0d59211c1cc6256a957f95098397f490dd8ffa5a35987b3794b8d68ddae"
-tag         = "0.19.2"
+image       = "ghcr.io/lemonfiber-plugins/emby"
+digest      = "sha256:fd4abc231f9a35155769bd07934ec007fb38a95031037bf222dcface8d759ebd"
+tag         = "main-aeec3de17f4b"
 criticality = "important"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's media.serve and identity.source contracts by calling Emby, beside it, with the administrator's account lemonfiber minted for it."
 config_path = "/config"
 listens     = 8080
-speaks      = ["media.serve@1", "identity.source@1"]
+speaks      = ["media.serve@1.3", "identity.source@1.3"]
 fronts      = "emby"
 provides    = ["media.serve", "identity.source"]
 media_types = ["movies", "tv"]
