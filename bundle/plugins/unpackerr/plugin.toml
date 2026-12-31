@@ -36,8 +36,8 @@ UN_WEBSERVER_LISTEN_ADDR = "0.0.0.0:5656"
 id            = "unpackerr-adapter"
 name          = "Unpackerr adapter"
 image         = "ghcr.io/lemonfiber-plugins/unpackerr"
-digest        = "sha256:7bdc704271db4868d4f26fe443d652aebcd0a89b4f4833c3bb05638f215c8e1c"
-tag           = "main-0ff89db3ffd9"
+digest        = "sha256:aaa74ecd87366007e3ff4add697d50925296d8eda110082b6b910904a4c1ff01"
+tag           = "main-972c3afdd28e"
 criticality   = "optional"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's archive.extract contract by writing the curators lemonfiber hands it into the configuration Unpackerr, beside it, reads, and hears what Unpackerr extracts from the events it posts back."
@@ -48,6 +48,12 @@ fronts        = "unpackerr"
 provides      = ["archive.extract"]
 shares_config = "/unpackerr"
 posture       = "confined"
+
+[[ask]]
+service    = "unpackerr"
+capability = "library.curate"
+native     = "servarr"
+each       = true
 
 [[proof]]
 id      = "unpackerr.metrics"

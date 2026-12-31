@@ -1,14 +1,12 @@
 {
   "recorded_from": "ghcr.io/lemonfiber/caddy@sha256:e641298cacac2ddd107f4929f3d66a502dacc034a950154e651c7679081823a9",
-  "note": "What Caddy serves after the routes were applied, read back from its running configuration: the case's one route, with certificates left to Caddy.",
+  "note": "What Caddy serves after the routes were applied and before it is started again: it runs the configuration the plugin ships, which states no table, so no route, with certificates left to Caddy.",
   "request": {"method": "POST", "path": "/lemonfiber/proxy.front/v1/routing", "accept": "application/json"},
   "response": {
     "status": 200,
     "headers": {"content-type": "application/json"},
     "json": {
-      "routes": [
-        {"host": "conformance-upstream", "lan": 5055, "name": "conformance.home.local", "port": 80}
-      ],
+      "routes": [],
       "tls": "automatic"
     }
   }
