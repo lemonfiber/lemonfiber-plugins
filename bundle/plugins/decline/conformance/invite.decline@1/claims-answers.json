@@ -1,0 +1,13 @@
+{
+  "recorded_from": "ghcr.io/lemonfiber/decline@sha256:f2e36754351d4e96a6fd4ab64a62f987038c2c03722f96aa383a4bde1f31c5ad",
+  "note": "Every claim and every one-time code used, where nobody was invited while it was recorded.",
+  "request": {"method": "POST", "path": "/lemonfiber/invite.decline/v1/claims", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": {
+      "claims": [],
+      "codes": []
+    }
+  }
+}

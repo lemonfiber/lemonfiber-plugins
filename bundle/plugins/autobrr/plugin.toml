@@ -61,8 +61,8 @@ network     = { internal = true }
 id            = "autobrr-adapter"
 name          = "autobrr adapter"
 image         = "ghcr.io/lemonfiber-plugins/autobrr"
-digest        = "sha256:68f7d9224c2ce45236f100f75b296b581da96eb241f61cb6324750c58bd6b0bd"
-tag           = "main-90fc2b16ecfa"
+digest        = "sha256:84b39a09251534789f2867adabd48734d29bd0206bad1ae968b10ec2183961d8"
+tag           = "main-a1b0272b1eb2"
 criticality   = "enhancing"
 reaches       = ""
 asks_for      = "Nothing beyond this machine. It answers lemonfiber's release.announce contract in front of autobrr, beside it: it reads what autobrr watches and has done over its API, with a key it makes from the account lemonfiber minted, writes the destinations lemonfiber hands it and the operator's tracker keys into autobrr, and decides a replayed line on the decider beside it, which grabs nothing."
@@ -98,6 +98,24 @@ why    = "The token in the address the decider calls back to for each filter tha
 id  = "tracker-keys"
 of  = "autobrr-adapter"
 why = "Your trackers' announce keys and IRC accounts, one line each as <indexer>.<setting>=<value>, which the adapter writes into autobrr and never says back"
+
+[[ask]]
+service    = "autobrr"
+capability = "download.usenet"
+native     = ["sabnzbd", "nzbget"]
+each       = true
+
+[[ask]]
+service    = "autobrr"
+capability = "download.torrent"
+native     = ["qbittorrent", "transmission"]
+each       = true
+
+[[ask]]
+service    = "autobrr"
+capability = "library.curate"
+native     = "servarr"
+each       = true
 
 [[proof]]
 id      = "autobrr.answers"

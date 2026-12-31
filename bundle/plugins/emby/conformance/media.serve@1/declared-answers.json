@@ -1,5 +1,5 @@
 {
-  "recorded_from": "docker.io/emby/embyserver@sha256:3313223be3d014300d53f75e4d3ea891848125b9a36058dca366d6333af5d808",
+  "recorded_from": "docker.io/emby/embyserver@sha256:71bbeb6916beea15ccd81c4ea85de0b5e83bce3ee8584dc66a313aef16df3a09",
   "note": "What a guard in front of Emby enforces and where it serves each item, answered without asking Emby. The guard asks the adapter about each item, and the adapter asks Emby with the member's own token. The stream and the browser's playlist carry a fresh play session for each play, which Emby writes into every segment it lists.",
   "request": {"method": "POST", "path": "/lemonfiber/media.serve/v1/declared", "accept": "application/json"},
   "response": {
@@ -24,7 +24,7 @@
           "space": "item"
         },
         {
-          "exempt": ["(?i)^(?:/emby|/mediabrowser)?/Videos/(?:ActiveEncodings|MergeVersions)(?:/|$)"],
+          "exempt": ["(?i)^(?:/emby|/mediabrowser)?/Videos/(?:ActiveEncodings(?:/Delete)?|MergeVersions)/?$"],
           "item": "^[0-9]{1,19}$",
           "naming": [
             {"held": "refused", "parameter": "ItemId"},
@@ -80,7 +80,7 @@
         "path": "/lemonfiber/media.serve/v1/may?space={space}&item={item}",
         "to": "adapter"
       },
-      "refused": ["(?i)^(?:/emby|/mediabrowser)?/(?:Artists|Genres|GameGenres|MusicGenres|Persons|Studios)/[^/]+/Images(?:/|$)", "(?i)^(?:/emby|/mediabrowser)?/Sync/JobItems/[^/]+/(?:File|AdditionalFiles)(?:/|$)"],
+      "refused": ["(?i)^(?:/emby|/mediabrowser)?/(?:Artists|Genres|GameGenres|MusicGenres|Persons|Studios)/[^/]+/Images(?:/|$)", "(?i)^(?:/emby|/mediabrowser)?/Sync/JobItems/[^/]+/(?:File|AdditionalFiles)(?:/|$)", "(?i)^(?:/emby|/mediabrowser)?/Startup(?:/|$)", "(?i)^(?:/emby|/mediabrowser)?/(?:Items/File|Reports/Items)(?:/|$)"],
       "token": {
         "headers": ["X-MediaBrowser-Token"],
         "parameters": ["api_key", "X-Emby-Token"],

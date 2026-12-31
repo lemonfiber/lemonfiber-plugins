@@ -66,7 +66,7 @@
         "path": "/Items/{item}",
         "to": "upstream"
       },
-      "refused": ["(?i)^(?:/emby|/mediabrowser)?/(?:Artists|Genres|MusicGenres|Persons|Studios)/[^/]+/Images(?:/|$)", "(?i)^(?:/emby|/mediabrowser)?/Branding/Splashscreen/?$"],
+      "refused": ["(?i)^(?:/emby|/mediabrowser)?/(?:Artists|Genres|MusicGenres|Persons|Studios)/[^/]+/Images(?:/|$)", "(?i)^(?:/emby|/mediabrowser)?/Branding/Splashscreen/?$", "(?i)^(?:/emby|/mediabrowser)?/Startup(?:/|$)"],
       "token": {
         "parameters": ["ApiKey", "api_key"],
         "presented": {

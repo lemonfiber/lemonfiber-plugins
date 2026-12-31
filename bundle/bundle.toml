@@ -363,9 +363,9 @@ repository = "https://github.com/lemonfiber-plugins/calibre-web-automated"
 [[plugin]]
 id           = "decline"
 origin       = "https://github.com/lemonfiber/lemonfiber-decline"
-revision     = "07a61cfbf6fe60d46308597a1b58c3290104cb68"
-manifest     = "sha256:23f2a2f58357cfc9e50f7ed25c161cadc34fe29d322bb0ad6033f40f296a69ca"
-tree         = "sha256:a95708bee7639d4d8742b40802434628badb2dfb1032c574d10a51a707869080"
+revision     = "3f30ae4bee340e032475b2466d9b61e200b0030a"
+manifest     = "sha256:95552e2acb99a25c4b61bb61cec07fe202dcc1352f0a8b6321b085ca8324be01"
+tree         = "sha256:ccc7b75728d51d8c173cbf7c001b7892e8a636230bda9bd977afbe67566f2aca"
 fills        = ["invite.decline"]
 stage        = "installed"
 profile      = "media"
@@ -374,7 +374,7 @@ last_release = "2026-10-06"
 [[plugin.key]]
 service    = "decline"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@d9ecae6ee4fbc20850c8343c6fbfcf5e96622692"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
 repository = "https://github.com/lemonfiber/lemonfiber-decline"
 
 [[plugin]]
@@ -448,10 +448,9 @@ repository = "https://github.com/lemonfiber-plugins/homepage"
 [[plugin]]
 id           = "jellyfin"
 origin       = "https://github.com/lemonfiber-plugins/jellyfin"
-release      = "0.19.2"
-revision     = "e0186ef34efd07ac095dc42229851b2d0ccee359"
-manifest     = "sha256:91fce95280150296f0a886dcfccea4a9712a1ab3c114bea85cfbfa08c2c1dd0b"
-tree         = "sha256:07bf056e05768c23d6331513e697696805525a12925ddbedc51bddf63a14bbb8"
+revision     = "461a8afb05c9123356ddbe455b8e8da2f891c912"
+manifest     = "sha256:4769f136cd7e3fd4cc06d350d94d38ccd3a4957578c1064632af4984c9e7db86"
+tree         = "sha256:67d68ea6831ef96cc6c603571630af78f258e6cb12b45bc93185e5ffcbd847fc"
 fills        = ["identity.source", "media.serve"]
 stage        = "installed"
 profile      = "media"
@@ -460,8 +459,8 @@ last_release = "2026-09-15"
 [[plugin.key]]
 service    = "jellyfin-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-jellyfin"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
+repository = "https://github.com/lemonfiber-plugins/jellyfin"
 
 [[plugin]]
 id           = "lidarr"
@@ -710,16 +709,16 @@ repository = "https://github.com/lemonfiber-plugins/unpackerr"
 [[offered]]
 id           = "autobrr"
 origin       = "https://github.com/lemonfiber-plugins/autobrr"
-revision     = "09131717b3a82a24a8f78bcf977c87590cd29fbc"
-manifest     = "sha256:a0c304ae659208b91bdbeeac12df1c9da6738c663205a8645f24ca8a3ffb24ee"
-tree         = "sha256:0eee51305fa2bc3c4ec40d788bd48a555419c31acf0cc8327b4b123fc9d36925"
+revision     = "2079e5a615d9e4dd316c9e4e9075df72849b8a05"
+manifest     = "sha256:295edce3fc331259d768a4e2fb2d65030fc95d88288fe63f3a564228729d3f46"
+tree         = "sha256:e349efdf91132955ee3b366c4caf1f87916290f6f3e0e2b395c5a1403446369f"
 profile      = "torrent"
 last_release = "2026-12-22"
 
 [[offered.key]]
 service    = "autobrr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@148e3e1bde648f2af987d02f1a4b1741e6c835dd"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
 repository = "https://github.com/lemonfiber-plugins/autobrr"
 
 [[offered]]
@@ -762,16 +761,16 @@ repository = "https://github.com/lemonfiber/plugin-configarr"
 [[offered]]
 id           = "cross-seed"
 origin       = "https://github.com/lemonfiber-plugins/cross-seed"
-revision     = "90c19d387bcc78d8b8cf4419f39b704741c88e32"
-manifest     = "sha256:984ccb21778935e7034c9f46bb363b701affaef58a5f57ccbb618884fba988c9"
-tree         = "sha256:53e2eb3de514cef3b8f6b0e1d704974e8d25f02a8dd85f0965b4bc38d35f5b3f"
+revision     = "2574ea22bfcca23e83d3637cfb59884e4d107fd5"
+manifest     = "sha256:44b0d32ad53b38f251c5ffe92f8bdb281cf298d06aa9b0f714b1bcae2ac4551e"
+tree         = "sha256:fc79d16513877c0ed5d03e86b68a77d4b01e1c23c6d1cfb63b35362290ef9a5b"
 profile      = "torrent"
 last_release = "2026-12-11"
 
 [[offered.key]]
 service    = "cross-seed-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@82b04d4abb8b2b8d7a2141c30d657f90e4e11f69"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
 repository = "https://github.com/lemonfiber-plugins/cross-seed"
 
 [[offered]]
@@ -798,18 +797,17 @@ repository = "https://github.com/lemonfiber-plugins/dashy"
 [[offered]]
 id           = "emby"
 origin       = "https://github.com/lemonfiber-plugins/emby"
-release      = "0.19.2"
-revision     = "4202545c53cf0027c07db8427bd0b363b54ae8f2"
-manifest     = "sha256:b6f9afa8231673278b180b144a13589dc92448c313ffef983c36dd8f9f791d6f"
-tree         = "sha256:ce0bb33450bedd0dc77764e01deab7adbfebc9550c8f72131bdc65bb37fd6e1c"
+revision     = "c566f81c38f6b21fc98d0a4f30c3fcd15c39aa90"
+manifest     = "sha256:b9d04f8e7c222adbd98696afa11a61b76b6a70434e53775875ff0c295e3215ac"
+tree         = "sha256:039cc15f75abce5a2b96187e5c9fad56aedf845710676aa48848cd9e693db51c"
 profile      = "media"
 last_release = "2026-10-20"
 
 [[offered.key]]
 service    = "emby-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-emby"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
+repository = "https://github.com/lemonfiber-plugins/emby"
 
 [[offered]]
 id           = "gatus"
