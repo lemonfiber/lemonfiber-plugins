@@ -55,7 +55,7 @@ def cases() -> list[Case]:
     manifest = bundle.parsed(naming(BUILT_FOR))
 
     def said(built: dict, asked: dict = manifest) -> list[str]:
-        with reading(lambda origin, tag: keyed.Source("", built)):
+        with reading(lambda origin, tag, nested=False: keyed.Source("", built)):
             return fronted.problems(pin, asked)
 
     rebuilt = said(bundle.parsed(naming(REBUILT)))
@@ -80,7 +80,7 @@ def cases() -> list[Case]:
         kept, check.holds = check.holds, lambda source, carried=None: (True, [])
         try:
             for which, built in asked.items():
-                with reading(lambda origin, tag, built=built: keyed.Source(test_keyed.SUBJECT, built)):
+                with reading(lambda origin, tag, nested=False, built=built: keyed.Source(test_keyed.SUBJECT, built)):
                     moves[which] = test_bundle.refuses(
                         lambda: bundle.moved_tree(pin, "f" * 40, held, read))
                     with test_bundle.served(root / "revision", pin["origin"]):

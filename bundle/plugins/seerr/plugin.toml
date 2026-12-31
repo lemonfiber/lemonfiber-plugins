@@ -22,6 +22,8 @@ listens     = 5055
 health      = { kind = "http", path = "/api/v1/status", timeout_s = 90 }
 criticality = "important"
 memory_mib  = 250
+stand_ins   = { "api.themoviedb.org" = "stand-ins/api.themoviedb.org.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
 reaches     = "the metadata provider it lists titles from"
 asks_for    = "Reads the catalogue the household browses and requests from, and the artwork beside it."
 config_path = "/app/config"
@@ -29,8 +31,9 @@ user_mode   = "uid"
 replaces    = "seerr"
 
 [service.env]
-LOG_LEVEL = { setting = "seerr:log-level", default = "info" }
-API_KEY   = { secret = "upstream-key" }
+LOG_LEVEL                  = { setting = "seerr:log-level", default = "info" }
+API_KEY                    = { secret = "upstream-key" }
+NPM_CONFIG_UPDATE_NOTIFIER = "false"
 
 [service.egress]
 read_at = "v3.5.2"
@@ -78,8 +81,8 @@ hosts    = [{ host = "artworks.thetvdb.com", read_from = ["server/routes/imagepr
 id          = "seerr-adapter"
 name        = "Seerr adapter"
 image       = "ghcr.io/lemonfiber-plugins/seerr"
-digest      = "sha256:9f374ee5407064786a0cd1304887b302b745853073c272d615cd0335e111f1e5"
-tag         = "main-670a87dd7e6e"
+digest      = "sha256:012ba0b5c9cc8ceca0c6c77720254aa38855d62366a914f3b7383f3bb65c78cc"
+tag         = "main-574879d03fad"
 criticality = "important"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's request.intake contract by calling Seerr, beside it, with the key lemonfiber minted for it."
