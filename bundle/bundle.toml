@@ -363,9 +363,9 @@ repository = "https://github.com/lemonfiber-plugins/calibre-web-automated"
 [[plugin]]
 id           = "decline"
 origin       = "https://github.com/lemonfiber/lemonfiber-decline"
-revision     = "07a61cfbf6fe60d46308597a1b58c3290104cb68"
-manifest     = "sha256:23f2a2f58357cfc9e50f7ed25c161cadc34fe29d322bb0ad6033f40f296a69ca"
-tree         = "sha256:a95708bee7639d4d8742b40802434628badb2dfb1032c574d10a51a707869080"
+revision     = "3f30ae4bee340e032475b2466d9b61e200b0030a"
+manifest     = "sha256:95552e2acb99a25c4b61bb61cec07fe202dcc1352f0a8b6321b085ca8324be01"
+tree         = "sha256:ccc7b75728d51d8c173cbf7c001b7892e8a636230bda9bd977afbe67566f2aca"
 fills        = ["invite.decline"]
 stage        = "installed"
 profile      = "media"
@@ -374,7 +374,7 @@ last_release = "2026-10-06"
 [[plugin.key]]
 service    = "decline"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@d9ecae6ee4fbc20850c8343c6fbfcf5e96622692"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/rust-service-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
 repository = "https://github.com/lemonfiber/lemonfiber-decline"
 
 [[plugin]]
@@ -448,10 +448,9 @@ repository = "https://github.com/lemonfiber-plugins/homepage"
 [[plugin]]
 id           = "jellyfin"
 origin       = "https://github.com/lemonfiber-plugins/jellyfin"
-release      = "0.19.2"
-revision     = "e0186ef34efd07ac095dc42229851b2d0ccee359"
-manifest     = "sha256:91fce95280150296f0a886dcfccea4a9712a1ab3c114bea85cfbfa08c2c1dd0b"
-tree         = "sha256:07bf056e05768c23d6331513e697696805525a12925ddbedc51bddf63a14bbb8"
+revision     = "461a8afb05c9123356ddbe455b8e8da2f891c912"
+manifest     = "sha256:4769f136cd7e3fd4cc06d350d94d38ccd3a4957578c1064632af4984c9e7db86"
+tree         = "sha256:67d68ea6831ef96cc6c603571630af78f258e6cb12b45bc93185e5ffcbd847fc"
 fills        = ["identity.source", "media.serve"]
 stage        = "installed"
 profile      = "media"
@@ -460,8 +459,8 @@ last_release = "2026-09-15"
 [[plugin.key]]
 service    = "jellyfin-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-jellyfin"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
+repository = "https://github.com/lemonfiber-plugins/jellyfin"
 
 [[plugin]]
 id           = "lidarr"

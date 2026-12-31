@@ -17,8 +17,10 @@
         },
         "claimed": true,
         "id": "<redacted>",
-        "last_seen": 1794763096,
-        "name": "admin"
+        "last_seen": 1798573241,
+        "last_signed_in": 1798573241,
+        "name": "admin",
+        "tells_password": true
       }
     ]
   }

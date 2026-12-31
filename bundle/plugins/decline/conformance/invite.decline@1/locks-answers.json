@@ -1,0 +1,14 @@
+{
+  "recorded_from": "ghcr.io/lemonfiber/decline@sha256:f2e36754351d4e96a6fd4ab64a62f987038c2c03722f96aa383a4bde1f31c5ad",
+  "note": "Every account the media server locked, where none was locked while it was recorded.",
+  "request": {"method": "POST", "path": "/lemonfiber/invite.decline/v1/locks", "accept": "application/json"},
+  "response": {
+    "status": 200,
+    "headers": {"content-type": "application/json"},
+    "json": {
+      "locks": [],
+      "unlooked_since": null,
+      "unread": []
+    }
+  }
+}
