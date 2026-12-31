@@ -263,8 +263,8 @@ digest = "sha256:bffdba18a6f9c3fa24e277aa237bad3905a4f86e41e62577692f909015de56d
 
 [egress]
 image = "ghcr.io/lemonfiber/egress"
-tag = "main-b8c3f2b42d26"
-digest = "sha256:e90ae7b1aa9858ce19577a510cf08d86bd45be069dd314940f6436d84fe2fd8d"
+tag = "main-772327f25d6a"
+digest = "sha256:9750c46fedb6ff6e394dd08351a4f4c4366db115a2484f26fe3277c019f82401"
 
 [[plugin]]
 id           = "audiobookshelf"
