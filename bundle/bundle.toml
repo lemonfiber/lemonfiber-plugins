@@ -323,9 +323,9 @@ repository = "https://github.com/lemonfiber/plugin-bindery"
 [[plugin]]
 id           = "caddy"
 origin       = "https://github.com/lemonfiber-plugins/caddy"
-revision     = "199e5e056a0c4398071f3cc0ba266137b8e005db"
-manifest     = "sha256:e1ff8013fdd06c53f8b6165ba0eb8e324c75732f2c4c6589c89cf08fffc59e66"
-tree         = "sha256:cf6dee9ca5dd0394a37e599a65fe2016a6d21c847f61b6f8ddae34750babe4e6"
+revision     = "1ff6e547f7e95acceb81e99801425e3ef233656a"
+manifest     = "sha256:351f39bf24bc65e9d360b69fe9f3902c38f4f5495646328b83171bbffd7b135e"
+tree         = "sha256:385e6316f1ac8fa6bece15fc3ce4a3a7d9d47881515d46601831576b53cd1c26"
 fills        = ["proxy.front"]
 stage        = "installed"
 profile      = "proxy"
@@ -692,9 +692,9 @@ repository = "https://github.com/lemonfiber-plugins/trackarr"
 [[plugin]]
 id           = "unpackerr"
 origin       = "https://github.com/lemonfiber-plugins/unpackerr"
-revision     = "ef54635d95dc98653b82eb93c763bb61a9d3bded"
-manifest     = "sha256:e76dbb4a831979f5b7b3982f813b3a6557762ed35a0e07ae819008bb27837d90"
-tree         = "sha256:94f31331e9bc76b860587df430eabc67e09a5d01ae1981fc5165d48c3895c7a0"
+revision     = "029e842348e0193b6611d49b6780000db47aff72"
+manifest     = "sha256:d49e3c46dc4a744707c52cedd912366e80de8701f022870b88c05af46b7b9de7"
+tree         = "sha256:7de89c6aca3505c95f2500bae8147b5189d3fa82f3f2b8dec27838fba150042d"
 fills        = ["archive.extract"]
 stage        = "installed"
 profile      = "tuning"
@@ -703,7 +703,7 @@ last_release = "2026-08-31"
 [[plugin.key]]
 service    = "unpackerr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@148e3e1bde648f2af987d02f1a4b1741e6c835dd"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@fde719a3ebb0a24c136ae9d1f4d1a05ae9e40022"
 repository = "https://github.com/lemonfiber-plugins/unpackerr"
 
 [[offered]]
