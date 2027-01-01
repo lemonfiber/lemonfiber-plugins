@@ -1,0 +1,10 @@
+{
+  "recorded_from": "ghcr.io/gotson/komga@sha256:6c2a967bbe9acefd05933b2eb498f34afe96a83c6f7f8ab0acb512a1bb3ab50f",
+  "note": "Unauthenticated read of the library list. A LAN-bound service that answered this would be publishing the shape of somebody's collection to the network.",
+  "request": {"method": "GET", "path": "/api/v1/libraries"},
+  "response": {
+    "status": 401,
+    "headers": {"content-type": "application/json"},
+    "json": {"error": "Unauthorized", "message": "Unauthorized", "path": "/api/v1/libraries", "status": 401, "timestamp": "2026-10-31T18:17:44.121+00:00"}
+  }
+}
