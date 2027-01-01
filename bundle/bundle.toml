@@ -813,6 +813,21 @@ subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-relea
 repository = "https://github.com/lemonfiber-plugins/gatus"
 
 [[offered]]
+id           = "komga"
+origin       = "https://github.com/lemonfiber-plugins/komga"
+revision     = "4a41d0fea00715c19db3631fb7aea785868a0273"
+manifest     = "sha256:ee82412e007fa9b2420bd4dc4e5b6b498acfe0ba3f34139c7bb33314c3c7a3ba"
+tree         = "sha256:e043129d6d96155ddd79c4eb2b6f06dc66a0296ffb113714d4ace9f2afa913b7"
+profile      = "media"
+last_release = "2026-12-08"
+
+[[offered.key]]
+service    = "komga-adapter"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@e6ee498c0484584b055544a49c9dc0211730a8a5"
+repository = "https://github.com/lemonfiber-plugins/komga"
+
+[[offered]]
 id           = "medusa"
 origin       = "https://github.com/lemonfiber-plugins/medusa"
 release      = "0.19.2"
