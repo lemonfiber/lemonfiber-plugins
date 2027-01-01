@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/ec4b88684f89800a0b5be485ea3c8fedb5e64dce/contract/plugin-manifest.schema.json
+#:schema https://raw.githubusercontent.com/lemonfiber/lemonfiber/e1984960901177fa0cc53bf6b5e9bb4b9f10b3f9/contract/plugin-manifest.schema.json
 schema_version = 1
 
 [plugin]
@@ -24,8 +24,10 @@ listens     = 8081
 health      = { kind = "http", path = "/login/", timeout_s = 90 }
 criticality = "core"
 memory_mib  = 300
-reaches     = "television metadata providers"
-asks_for    = "Reads series, season and episode information, artwork and air dates for what is in your library and what you add to it."
+stand_ins   = { "api4.thetvdb.com" = "stand-ins/api4.thetvdb.com.json", "raw.githubusercontent.com" = "stand-ins/raw.githubusercontent.com.json", "thexem.info" = "stand-ins/thexem.info.json" }
+trusts      = "/app/medusa/ext/certifi/cacert.pem"
+reaches     = "television metadata providers, TheXEM, and the lists Medusa's own project keeps on GitHub"
+asks_for    = "Reads series, season and episode information, artwork and air dates for what is in your library and what you add to it. It also reads the names a series goes by from TheXEM, and from Medusa's project on GitHub the same, each network's time zone and the indexers known to be broken."
 takes_data  = true
 user_mode   = "uid"
 media_types = ["tv"]
@@ -34,15 +36,15 @@ native      = "medusa"
 [[service]]
 id          = "medusa-adapter"
 name        = "Medusa adapter"
-image       = "ghcr.io/lemonfiber/medusa-adapter"
-digest      = "sha256:1b436867394da8facc037045263c8659a002eeeeace718955de3df141db14b47"
-tag         = "0.19.2"
+image       = "ghcr.io/lemonfiber-plugins/medusa"
+digest      = "sha256:10e22f5884b66ece773c458da1eec49777d784ee0f486c4b6d4098edfd587b2f"
+tag         = "main-f8b7776e1203"
 criticality = "core"
 reaches     = "TVmaze's API at api.tvmaze.com, only while the operator sets medusa:thetvdb-lookup to tvmaze, and TheTVDB's API at api4.thetvdb.com, only while the operator switches it on"
 asks_for    = "It answers lemonfiber's indexer.pull and library.curate contracts by calling Medusa, beside it, with the key and the account lemonfiber minted for it, and asks nothing beyond this machine unless the operator switches medusa:thetvdb-lookup on. Set to tvmaze, it asks TVmaze, with no key and nothing about the operator or their library, which show has a series' TheTVDB id and that show's name, year and seasons, for a series Medusa does not hold, so a household can request that series; that information is TVmaze's, under CC BY-SA 4.0. Set to on, it signs in to TheTVDB with the operator's own key, and PIN where the key needs one, and asks it the same. Switched off, as it is until the operator turns it on, a series Medusa does not hold cannot be requested."
 config_path = "/config"
 listens     = 8080
-speaks      = ["indexer.pull@1", "library.curate@1"]
+speaks      = ["indexer.pull@1", "library.curate@1.5"]
 fronts      = "medusa"
 provides    = ["library.curate"]
 upstream    = { api_key = { secret = "upstream-key" }, username = { secret = "web-username" }, password = { secret = "web-password" } }

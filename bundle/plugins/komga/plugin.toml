@@ -66,8 +66,8 @@ config_path = "/config"
 id          = "komga-adapter"
 name        = "Komga adapter"
 image       = "ghcr.io/lemonfiber-plugins/komga"
-digest      = "sha256:034945a9978d0572a729c50780b8fd3fb76d22e5f1f9974ec7cb8d0643969fc1"
-tag         = "main-46d76d1634c5"
+digest      = "sha256:d0af1561a511d443774eb096580e17446269905d3e43445a41fd712f5e01d3f4"
+tag         = "main-70bcd39018b4"
 criticality = "enhancing"
 reaches     = ""
 asks_for    = "Nothing beyond this machine. It answers lemonfiber's owner.claim and media.serve contracts by calling Komga, beside it, as the administrator lemonfiber minted for it."
@@ -90,6 +90,10 @@ id     = "admin-password"
 of     = "komga"
 minted = "password"
 why    = "The password of the administrator Komga is claimed for, which the adapter in front of it signs in with"
+
+[[ask]]
+service    = "komga"
+capability = "proxy.front"
 
 # A list, and one entry, because wiring is a fact about a service rather than
 # about a plugin (ARCH-R127). This plugin declares two services, so the entry
