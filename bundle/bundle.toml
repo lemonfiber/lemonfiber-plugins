@@ -827,16 +827,16 @@ repository = "https://github.com/lemonfiber-plugins/gatus"
 [[offered]]
 id           = "komga"
 origin       = "https://github.com/lemonfiber-plugins/komga"
-revision     = "4a41d0fea00715c19db3631fb7aea785868a0273"
-manifest     = "sha256:ee82412e007fa9b2420bd4dc4e5b6b498acfe0ba3f34139c7bb33314c3c7a3ba"
-tree         = "sha256:e043129d6d96155ddd79c4eb2b6f06dc66a0296ffb113714d4ace9f2afa913b7"
+revision     = "0fa1b7d557fea1996889283ba38003ea6ba6377f"
+manifest     = "sha256:868d5120f749721bb052fa82f7dac7aec6c3f0d425e9750689cc165897bbac99"
+tree         = "sha256:d9acc78431cc0c6f3ecbf7baedba5a0834621acf040bc95b83ab63acee004623"
 profile      = "media"
 last_release = "2026-12-08"
 
 [[offered.key]]
 service    = "komga-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@e6ee498c0484584b055544a49c9dc0211730a8a5"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@3d9dec412935e39e2aa9a215a2c8e0b6e0697447"
 repository = "https://github.com/lemonfiber-plugins/komga"
 
 [[offered]]
