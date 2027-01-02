@@ -287,20 +287,25 @@ repository = "https://github.com/lemonfiber/plugin-audiobookshelf"
 [[plugin]]
 id           = "bazarr"
 origin       = "https://github.com/lemonfiber-plugins/bazarr"
-release      = "0.19.2"
-revision     = "38677aa049a1cd6e9e628f381084cd0efc60d4e8"
-manifest     = "sha256:37b9251bdbfb94d62531f2a6549cd2f73fe57592a6c2fae5f47eaf32f510e60e"
-tree         = "sha256:20f9860dbd2cf3154a8fa8fb5e1475df5bcd788e4a4701a587fa21d283197357"
+revision     = "6ef179e988cec9e35953bc023fa1dc528d6d0e6d"
+manifest     = "sha256:1b3c8a4fae135ac5560183f49aa30dbe20d89d17700e74fb6639858463ac4c64"
+tree         = "sha256:00a4783995ce3af8fb519eb1d74859c2986992e83d5e9783e6e38dac92b84359"
 fills        = ["subtitles.fetch"]
 stage        = "installed"
 profile      = "subs"
 last_release = "2026-09-26"
 
 [[plugin.key]]
+service    = "bazarr"
+issuer     = "https://token.actions.githubusercontent.com"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/nested-image.yml@148e3e1bde648f2af987d02f1a4b1741e6c835dd"
+repository = "https://github.com/lemonfiber-plugins/bazarr"
+
+[[plugin.key]]
 service    = "bazarr-adapter"
 issuer     = "https://token.actions.githubusercontent.com"
-subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@066961551d0894651f8d85aa324448aff9b53422"
-repository = "https://github.com/lemonfiber/plugin-bazarr"
+subject    = "https://github.com/lemonfiber/spec/.github/workflows/adapter-release.yml@3d9dec412935e39e2aa9a215a2c8e0b6e0697447"
+repository = "https://github.com/lemonfiber-plugins/bazarr"
 
 [[plugin]]
 id           = "bindery"
