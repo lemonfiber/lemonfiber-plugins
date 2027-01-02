@@ -14,8 +14,8 @@ forms       = ["library", "full"]
 id            = "decline"
 name          = "Decline service"
 image         = "ghcr.io/lemonfiber/decline"
-digest        = "sha256:f2e36754351d4e96a6fd4ab64a62f987038c2c03722f96aa383a4bde1f31c5ad"
-tag           = "main-7139772a431c"
+digest        = "sha256:c8084635eed4dc83acd59c4653ce5fdc661cf4e5e98702e27f11e4cdad2e2d88"
+tag           = "main-6467a4f1f76c"
 port          = 5056
 bind          = "lan"
 listens       = 8080
@@ -29,7 +29,8 @@ posture       = "confined"
 replaces      = "decline"
 provides      = ["invite.decline"]
 contract      = 8081
-speaks        = ["invite.decline@1.1"]
+speaks        = ["invite.decline@1.2"]
+offers        = { "invite.decline@1" = { operations = ["apply_invitations", "claim", "claims", "held", "hold", "lapses", "locks", "page", "refusals"] } }
 
 [[proof]]
 id      = "decline.health-names-its-key"
