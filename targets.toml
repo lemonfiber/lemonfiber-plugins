@@ -17,4 +17,4 @@
 # asks it about every registration and every pinned plugin, so every verdict it
 # reports is this build's own.
 
-commit = "f72605ee9635e13b9a8c7753cd4dac2e9514b293"
+commit = "addea45b2f3cd778db4371c22b031a4b53de24e4"
